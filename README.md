@@ -14,6 +14,10 @@
   <img src="https://img.shields.io/badge/Anchor-0.32.1-orange" alt="Anchor" />
 </p>
 
+<p align="center">
+  <strong><a href="https://njord.cryptuon.com/">🌐 Site</a> · <a href="https://docs.cryptuon.com/njord/">📚 Docs</a> · <a href="https://github.com/cryptuon">🔬 Cryptuon Research</a></strong>
+</p>
+
 ---
 
 Njord is a decentralized affiliate marketing protocol on **Solana** that replaces opaque middlemen with transparent smart contracts. Companies fund campaigns with on-chain escrow, affiliates earn commissions settled in seconds, and independent bridge operators bring the whole world in through fiat on/off ramps.
@@ -174,7 +178,7 @@ flowchart LR
 ## Quick Start (Developers)
 
 ```bash
-git clone https://github.com/njord-protocol/njord.git
+git clone https://github.com/cryptuon/njord.git
 cd njord
 pnpm install
 pnpm build
@@ -195,3 +199,13 @@ For security concerns, email support@cryptuon.com or open a private security adv
 ## License
 
 [MIT](LICENSE)
+
+---
+
+## Part of Cryptuon Research
+
+`njord` is one of [20 open-source blockchain-infrastructure projects](https://www.cryptuon.com/projects) from **[Cryptuon Research](https://www.cryptuon.com)** — blockchain theory, shipped as protocols.
+
+**Related projects:** [Mentat](https://mentat.cryptuon.com/) · [Moby Market](https://mobymarket.cryptuon.com/) · [Sarpoy](https://sarpoy.cryptuon.com/)
+
+Docs: [docs.cryptuon.com/njord](https://docs.cryptuon.com/njord/) · Contact: [contact@cryptuon.com](mailto:contact@cryptuon.com)

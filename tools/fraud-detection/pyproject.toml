@@ -4,6 +4,17 @@ version = "0.1.0"
 description = "ML-powered fraud detection for Njord Protocol bridge operators"
 readme = "README.md"
 requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Cryptuon Research", email = "contact@cryptuon.com" }]
+keywords = ["solana", "affiliate-marketing", "fraud-detection", "machine-learning", "defi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Office/Business :: Financial",
+]
 dependencies = [
     "httpx>=0.28.1",
     "numpy>=2.4.0",
@@ -12,6 +23,12 @@ dependencies = [
     "redis>=7.1.0",
     "scikit-learn>=1.8.0",
 ]
+
+[project.urls]
+Homepage = "https://njord.cryptuon.com/"
+Documentation = "https://docs.cryptuon.com/njord/"
+Repository = "https://github.com/cryptuon/njord"
+Issues = "https://github.com/cryptuon/njord/issues"
 
 [project.scripts]
 njord-fraud = "njord_fraud_detection.cli:main"

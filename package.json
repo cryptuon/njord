@@ -3,10 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "description": "Njord Protocol - Decentralized Affiliate Marketing on Solana",
+  "homepage": "https://njord.cryptuon.com/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/njord-protocol/njord.git"
+    "url": "https://github.com/cryptuon/njord.git"
   },
+  "bugs": {
+    "url": "https://github.com/cryptuon/njord/issues"
+  },
+  "author": "Cryptuon Research <contact@cryptuon.com>",
   "license": "MIT",
   "scripts": {
     "build": "pnpm -r build",

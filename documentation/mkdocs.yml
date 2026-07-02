@@ -1,8 +1,10 @@
 site_name: Njord Protocol
 site_description: Decentralized Affiliate Marketing on Solana — Where Every Click Pays. Instantly. On-Chain.
 site_url: https://docs.cryptuon.com/njord/
+site_author: Cryptuon Research
 repo_url: https://github.com/cryptuon/njord
 repo_name: cryptuon/njord
+edit_uri: edit/main/documentation/docs/
 
 theme:
   name: material
@@ -53,12 +55,15 @@ markdown_extensions:
       permalink: true
 
 extra:
+  homepage: https://njord.cryptuon.com/
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/cryptuon/njord
+    - icon: fontawesome/solid/globe
+      link: https://njord.cryptuon.com/
   generator: false
 
 extra_javascript:
   - https://unpkg.com/mermaid@10/dist/mermaid.min.js
 
-copyright: Njord Protocol — Built on Solana — support@cryptuon.com
+copyright: © 2026 Cryptuon Research · <a href="https://www.cryptuon.com">Cryptuon</a>
