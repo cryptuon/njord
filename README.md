@@ -4,7 +4,7 @@
 
 <h1 align="center">Njord Protocol</h1>
 
-<h3 align="center"><em>Where Every Click Pays. Instantly. On-Chain.</em></h3>
+<h3 align="center"><em>Programmable USDC payment rails. Pay per verified action. Settled on-chain in ~3 seconds.</em></h3>
 
 <p align="center">
   <a href="https://explorer.solana.com/address/Hm5WfS2KL4UPaUqVJ3vadCuPMCftw2oybqvpDr7fn9Hv?cluster=devnet"><img src="https://img.shields.io/badge/Solana-Devnet%20Live-blueviolet?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOTcuNyAzMTEuNyI+PHBhdGggZD0iTTY0LjYgMjM3LjlhMTIuMiAxMi4yIDAgMCAxIDguNi0zLjZoMzA5LjVhNi4xIDYuMSAwIDAgMSA0LjMgMTAuNGwtNTggNTguNGExMi4yIDEyLjIgMCAwIDEtOC42IDMuNkg0LjlhNi4xIDYuMSAwIDAgMS00LjMtMTAuNHoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNjQuNiA4LjhhMTIuNiAxMi42IDAgMCAxIDguNi0zLjZoMzA5LjVhNi4xIDYuMSAwIDAgMSA0LjMgMTAuNGwtNTggNTguNGExMi4yIDEyLjIgMCAwIDEtOC42IDMuNkg0LjlBNi4xIDYuMSAwIDAgMSAuNiA2Ny4ybDU4LTU4LjR6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTMzMy4xIDEyMC4xYTEyLjIgMTIuMiAwIDAgMC04LjYtMy42SDEzLjlhNi4xIDYuMSAwIDAgMC00LjMgMTAuNGw1OCA1OC40YTEyLjIgMTIuMiAwIDAgMCA4LjYgMy42aDMxMC42YTYuMSA2LjEgMCAwIDAgNC4zLTEwLjR6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Solana Devnet" /></a>
@@ -20,9 +20,21 @@
 
 ---
 
-Njord is a decentralized affiliate marketing protocol on **Solana** that replaces opaque middlemen with transparent smart contracts. Companies fund campaigns with on-chain escrow, affiliates earn commissions settled in seconds, and independent bridge operators bring the whole world in through fiat on/off ramps.
+Njord is an on-chain protocol on **Solana** for **paying per verified action**. A funder deposits USDC into a campaign escrow; when a verified action is recorded on-chain, the program calculates the payout, deducts the fee, and releases funds to the earner's wallet in ~3 seconds for ~$0.00025 — no invoice, no middleman, no human approving each transfer.
+
+Today that primitive powers **decentralized affiliate marketing**: companies fund campaigns, affiliates earn commissions settled in seconds, and independent bridge operators bring the whole world in through fiat on/off ramps.
 
 **No more NET-90 payment terms. No more black-box tracking. No more trust issues.**
+
+---
+
+## Why this matters for the agent economy
+
+Strip Njord down to its core and you get **escrow + verified action + automatic settlement** — the exact payment leg autonomous software needs in 2026. As the "AI agent economy" takes shape (the x402 / HTTP-402 pattern, stablecoin rails, sub-second settlement), agents and backends increasingly need to **pay per action, per conversion, or per API call without a person approving each transfer**.
+
+That is what Njord's escrow does. A funded budget an agent can't overspend, payment triggered by a verified event (`record_attribution` → payout), and settlement fast and cheap enough to sit inside a request/response loop. "Affiliate" becomes "agent"; "conversion" becomes "completed action"; the same machinery settles it.
+
+To be clear about scope: the **shipped product today is human affiliate marketing on devnet**. The agent-native `pay-per-action` API, x402 adapter, and programmatic budget guardrails are on the [roadmap](ROADMAP.md), not yet live. We build in the open and flag what's real versus planned.
 
 ---
 
@@ -98,6 +110,22 @@ sequenceDiagram
 
 ---
 
+## What you can build on Njord
+
+Njord is a general **pay-per-verified-action** settlement layer. Some of what that enables:
+
+| Use case | Who funds | What triggers payout |
+|----------|-----------|----------------------|
+| **Affiliate marketing** *(live today)* | A company | A verified purchase or signup attributed to an affiliate |
+| **Pay-per-conversion referrals** | A SaaS company | A verified paid conversion |
+| **Bounties & task rewards** | A DAO or company | A verified completed task |
+| **Autonomous agents paying for actions** *(roadmap)* | An agent operator | An agent reports a completed action against a pre-funded budget — pay-per-call, pay-per-result |
+| **Agent-to-agent settlement** *(roadmap)* | One agent's budget | Another agent completes a requested action (x402-style) |
+
+The escrow, attribution, and payout instructions are the same across all of these — the difference is only *who* funds the budget and *what* counts as a verified action.
+
+---
+
 ## Why Njord?
 
 | | Traditional Networks | Njord Protocol |
@@ -146,6 +174,7 @@ flowchart LR
 | I want to... | Go here |
 |-------------|---------|
 | Explore the network | [**Dashboard** →](https://njord.cryptuon.com) |
+| See where Njord is headed | [**Roadmap** →](ROADMAP.md) |
 | Read the full documentation | [**Documentation** →](documentation/docs/index.md) |
 | Understand how it works | [How It Works →](documentation/docs/how-it-works.md) |
 | Start as an affiliate | [For Affiliates →](documentation/docs/for-affiliates.md) |
