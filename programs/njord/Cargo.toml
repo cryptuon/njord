@@ -7,7 +7,7 @@ authors.workspace = true
 homepage.workspace = true
 repository.workspace = true
 documentation.workspace = true
-description = "Njord - Decentralized Affiliate Marketing Protocol"
+description = "Pay-per-verified-action USDC escrow on Solana (Anchor), built for affiliate marketing. Devnet only, unaudited."
 keywords = ["solana", "affiliate-marketing", "escrow", "defi", "anchor"]
 categories = ["cryptography::cryptocurrencies"]
 

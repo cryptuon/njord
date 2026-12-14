@@ -2,7 +2,7 @@
   "name": "njord",
   "version": "0.1.0",
   "private": true,
-  "description": "Njord Protocol - Decentralized Affiliate Marketing on Solana",
+  "description": "Pay-per-verified-action USDC escrow on Solana (Anchor), built for affiliate marketing. Devnet only, unaudited.",
   "homepage": "https://njord.cryptuon.com/",
   "repository": {
     "type": "git",
