@@ -258,6 +258,11 @@ pub fn withdraw_campaign_funds(ctx: Context<WithdrawCampaignFunds>) -> Result<()
     let cpi_ctx = CpiContext::new_with_signer(cpi_program, cpi_accounts, signer);
     token::transfer(cpi_ctx, remaining)?;
 
+    // Record the withdrawal so a second call cannot withdraw `budget - spent`
+    // again and drain funds still owed to pending attributions.
+    let campaign = &mut ctx.accounts.campaign;
+    campaign.budget = campaign.spent;
+
     msg!(
         "Withdrew {} tokens from campaign {}",
         remaining,
