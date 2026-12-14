@@ -44,12 +44,8 @@ export interface CampaignRegistration {
 export function useAffiliate(): UseAffiliateResult {
   const { client, indexerUrl } = useNjordContext();
   const wallet = useWallet();
-  const {
-    myAffiliate,
-    myAffiliateLoading,
-    setMyAffiliate,
-    setMyAffiliateLoading,
-  } = useNjordStore();
+  const { myAffiliate, myAffiliateLoading, setMyAffiliate, setMyAffiliateLoading } =
+    useNjordStore();
 
   const [error, setError] = useState<string | null>(null);
   const [earnings, setEarnings] = useState({ total: 0, pending: 0, released: 0 });
@@ -110,9 +106,7 @@ export function useAffiliate(): UseAffiliateResult {
       if (!client) throw new Error("Client not initialized");
 
       const campaign =
-        typeof params.campaign === "string"
-          ? new PublicKey(params.campaign)
-          : params.campaign;
+        typeof params.campaign === "string" ? new PublicKey(params.campaign) : params.campaign;
 
       const result = await client.registerAffiliate({ campaign });
       return result.registrationPda.toBase58();
@@ -219,15 +213,13 @@ export function useAffiliate(): UseAffiliateResult {
       const { data, errors } = await response.json();
       if (errors) throw new Error(errors[0].message);
 
-      const regs: CampaignRegistration[] = data.affiliate.registrations.map(
-        (r: any) => ({
-          campaignPubkey: r.campaign.pubkey,
-          campaignName: r.campaign.name,
-          status: r.status,
-          totalEarned: Number(r.totalEarned),
-          createdAt: new Date(r.createdAt),
-        })
-      );
+      const regs: CampaignRegistration[] = data.affiliate.registrations.map((r: any) => ({
+        campaignPubkey: r.campaign.pubkey,
+        campaignName: r.campaign.name,
+        status: r.status,
+        totalEarned: Number(r.totalEarned),
+        createdAt: new Date(r.createdAt),
+      }));
 
       setRegistrations(regs);
     } catch (err) {

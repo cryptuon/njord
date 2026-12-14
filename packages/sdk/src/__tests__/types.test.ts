@@ -174,9 +174,7 @@ describe("Constants", () => {
     });
 
     it("decreases as tier increases", () => {
-      expect(HOLD_PERIODS[AffiliateTier.New]).toBeGreaterThan(
-        HOLD_PERIODS[AffiliateTier.Verified]
-      );
+      expect(HOLD_PERIODS[AffiliateTier.New]).toBeGreaterThan(HOLD_PERIODS[AffiliateTier.Verified]);
       expect(HOLD_PERIODS[AffiliateTier.Verified]).toBeGreaterThan(
         HOLD_PERIODS[AffiliateTier.Trusted]
       );
@@ -195,15 +193,9 @@ describe("Constants", () => {
     });
 
     it("increases as tier increases", () => {
-      expect(MIN_STAKES[AffiliateTier.New]).toBeLessThan(
-        MIN_STAKES[AffiliateTier.Verified]
-      );
-      expect(MIN_STAKES[AffiliateTier.Verified]).toBeLessThan(
-        MIN_STAKES[AffiliateTier.Trusted]
-      );
-      expect(MIN_STAKES[AffiliateTier.Trusted]).toBeLessThan(
-        MIN_STAKES[AffiliateTier.Elite]
-      );
+      expect(MIN_STAKES[AffiliateTier.New]).toBeLessThan(MIN_STAKES[AffiliateTier.Verified]);
+      expect(MIN_STAKES[AffiliateTier.Verified]).toBeLessThan(MIN_STAKES[AffiliateTier.Trusted]);
+      expect(MIN_STAKES[AffiliateTier.Trusted]).toBeLessThan(MIN_STAKES[AffiliateTier.Elite]);
     });
   });
 
@@ -219,9 +211,7 @@ describe("Constants", () => {
       expect(BRIDGE_MIN_STAKES[BridgeTier.Bronze]).toBeLessThan(
         BRIDGE_MIN_STAKES[BridgeTier.Silver]
       );
-      expect(BRIDGE_MIN_STAKES[BridgeTier.Silver]).toBeLessThan(
-        BRIDGE_MIN_STAKES[BridgeTier.Gold]
-      );
+      expect(BRIDGE_MIN_STAKES[BridgeTier.Silver]).toBeLessThan(BRIDGE_MIN_STAKES[BridgeTier.Gold]);
       expect(BRIDGE_MIN_STAKES[BridgeTier.Gold]).toBeLessThan(
         BRIDGE_MIN_STAKES[BridgeTier.Platinum]
       );

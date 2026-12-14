@@ -3,11 +3,7 @@ import { describe, it, expect } from "vitest";
 describe("Indexer", () => {
   describe("Configuration", () => {
     it("validates environment variables", () => {
-      const requiredEnvVars = [
-        "DATABASE_URL",
-        "SOLANA_RPC_URL",
-        "NJORD_PROGRAM_ID",
-      ];
+      const requiredEnvVars = ["DATABASE_URL", "SOLANA_RPC_URL", "NJORD_PROGRAM_ID"];
 
       // Test that we can check for env vars
       requiredEnvVars.forEach((envVar) => {
@@ -43,14 +39,7 @@ describe("Indexer", () => {
           fields: ["id", "wallet", "tier", "totalEarnings", "createdAt"],
         },
         Attribution: {
-          fields: [
-            "id",
-            "campaignId",
-            "affiliateId",
-            "actionValue",
-            "commission",
-            "status",
-          ],
+          fields: ["id", "campaignId", "affiliateId", "actionValue", "commission", "status"],
         },
       };
 
@@ -78,11 +67,7 @@ describe("Indexer", () => {
     });
 
     it("defines expected mutation types", () => {
-      const mutationTypes = [
-        "createCampaign",
-        "updateCampaign",
-        "registerAffiliate",
-      ];
+      const mutationTypes = ["createCampaign", "updateCampaign", "registerAffiliate"];
 
       expect(mutationTypes).toContain("createCampaign");
     });

@@ -18,16 +18,12 @@ interface Config {
 
 function loadConfig(): Config {
   return {
-    databaseUrl:
-      process.env.DATABASE_URL ?? "postgres://localhost:5432/njord_indexer",
+    databaseUrl: process.env.DATABASE_URL ?? "postgres://localhost:5432/njord_indexer",
     solanaRpc: process.env.SOLANA_RPC ?? "https://api.devnet.solana.com",
-    programId:
-      process.env.PROGRAM_ID ?? "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
+    programId: process.env.PROGRAM_ID ?? "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
     apiPort: parseInt(process.env.API_PORT ?? "4000"),
     apiHost: process.env.API_HOST ?? "0.0.0.0",
-    startSlot: process.env.START_SLOT
-      ? parseInt(process.env.START_SLOT)
-      : undefined,
+    startSlot: process.env.START_SLOT ? parseInt(process.env.START_SLOT) : undefined,
   };
 }
 
@@ -153,9 +149,7 @@ async function checkStatus() {
   const config = loadConfig();
 
   try {
-    const response = await fetch(
-      `http://localhost:${config.apiPort}/health`
-    );
+    const response = await fetch(`http://localhost:${config.apiPort}/health`);
     const status = await response.json();
 
     console.log("Indexer Status:");
@@ -163,13 +157,11 @@ async function checkStatus() {
     console.log(`API Health: ${status.status === "healthy" ? "OK" : "UNHEALTHY"}`);
 
     // Query GraphQL for global stats
-    const gqlResponse = await fetch(
-      `http://localhost:${config.apiPort}/graphql`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          query: `
+    const gqlResponse = await fetch(`http://localhost:${config.apiPort}/graphql`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query: `
             query {
               globalStats {
                 totalCampaigns
@@ -181,9 +173,8 @@ async function checkStatus() {
               }
             }
           `,
-        }),
-      }
-    );
+      }),
+    });
 
     const gqlData = await gqlResponse.json();
     if (gqlData.data?.globalStats) {

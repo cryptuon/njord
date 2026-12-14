@@ -234,7 +234,10 @@ export class EventHandler {
       })
       .onConflictDoNothing();
 
-    this.logger.info({ affiliate: data.affiliate, campaign: data.campaign }, "Affiliate registered");
+    this.logger.info(
+      { affiliate: data.affiliate, campaign: data.campaign },
+      "Affiliate registered"
+    );
   }
 
   /**

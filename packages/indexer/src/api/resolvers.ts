@@ -14,10 +14,7 @@ export function createResolvers(db: Database) {
   return {
     Query: {
       // Campaign queries
-      campaign: async (
-        _: unknown,
-        { id, pubkey }: { id?: string; pubkey?: string }
-      ) => {
+      campaign: async (_: unknown, { id, pubkey }: { id?: string; pubkey?: string }) => {
         const [result] = await db
           .select()
           .from(campaigns)
@@ -80,8 +77,8 @@ export function createResolvers(db: Database) {
             id
               ? eq(affiliates.id, id)
               : pubkey
-              ? eq(affiliates.pubkey, pubkey)
-              : eq(affiliates.wallet, wallet!)
+                ? eq(affiliates.pubkey, pubkey)
+                : eq(affiliates.wallet, wallet!)
           )
           .limit(1);
         return result;
@@ -89,11 +86,7 @@ export function createResolvers(db: Database) {
 
       affiliates: async (
         _: unknown,
-        {
-          tier,
-          limit = 20,
-          offset = 0,
-        }: { tier?: string; limit?: number; offset?: number }
+        { tier, limit = 20, offset = 0 }: { tier?: string; limit?: number; offset?: number }
       ) => {
         const conditions = [];
         if (tier) conditions.push(eq(affiliates.tier, tier.toLowerCase()));
@@ -123,10 +116,7 @@ export function createResolvers(db: Database) {
       },
 
       // Attribution queries
-      attribution: async (
-        _: unknown,
-        { id, pubkey }: { id?: string; pubkey?: string }
-      ) => {
+      attribution: async (_: unknown, { id, pubkey }: { id?: string; pubkey?: string }) => {
         const [result] = await db
           .select()
           .from(attributions)
@@ -162,8 +152,7 @@ export function createResolvers(db: Database) {
         if (affiliateId) conditions.push(eq(attributions.affiliateId, affiliateId));
         if (bridgeId) conditions.push(eq(attributions.bridgeId, bridgeId));
         if (status) conditions.push(eq(attributions.status, status.toLowerCase()));
-        if (startDate)
-          conditions.push(gte(attributions.createdAt, new Date(startDate)));
+        if (startDate) conditions.push(gte(attributions.createdAt, new Date(startDate)));
         if (endDate) conditions.push(lte(attributions.createdAt, new Date(endDate)));
 
         const [nodes, [{ total }]] = await Promise.all([
@@ -202,8 +191,8 @@ export function createResolvers(db: Database) {
             id
               ? eq(bridges.id, id)
               : pubkey
-              ? eq(bridges.pubkey, pubkey)
-              : eq(bridges.operator, operator!)
+                ? eq(bridges.pubkey, pubkey)
+                : eq(bridges.operator, operator!)
           )
           .limit(1);
         return result;
@@ -247,10 +236,7 @@ export function createResolvers(db: Database) {
       },
 
       // Challenge queries
-      challenge: async (
-        _: unknown,
-        { id, pubkey }: { id?: string; pubkey?: string }
-      ) => {
+      challenge: async (_: unknown, { id, pubkey }: { id?: string; pubkey?: string }) => {
         const [result] = await db
           .select()
           .from(challenges)
@@ -276,8 +262,7 @@ export function createResolvers(db: Database) {
         }
       ) => {
         const conditions = [];
-        if (attributionId)
-          conditions.push(eq(challenges.attributionId, attributionId));
+        if (attributionId) conditions.push(eq(challenges.attributionId, attributionId));
         if (challenger) conditions.push(eq(challenges.challenger, challenger));
         if (status) conditions.push(eq(challenges.status, status.toLowerCase()));
 
@@ -342,9 +327,7 @@ export function createResolvers(db: Database) {
           })
           .from(campaigns);
 
-        const [affiliateStats] = await db
-          .select({ total: count() })
-          .from(affiliates);
+        const [affiliateStats] = await db.select({ total: count() }).from(affiliates);
 
         const [bridgeStats] = await db.select({ total: count() }).from(bridges);
 
@@ -374,9 +357,7 @@ export function createResolvers(db: Database) {
           totalCommissions: String(attributionStats.commissions),
           totalChallenges: challengeStats.total,
           challengeSuccessRate:
-            challengeStats.resolved > 0
-              ? challengeStats.upheld / challengeStats.resolved
-              : 0,
+            challengeStats.resolved > 0 ? challengeStats.upheld / challengeStats.resolved : 0,
         };
       },
     },
@@ -396,7 +377,11 @@ export function createResolvers(db: Database) {
 
         const affiliateIds = regs.map((r) => r.affiliateId);
         if (affiliateIds.length === 0) {
-          return { nodes: [], totalCount: 0, pageInfo: { hasNextPage: false, hasPreviousPage: false } };
+          return {
+            nodes: [],
+            totalCount: 0,
+            pageInfo: { hasNextPage: false, hasPreviousPage: false },
+          };
         }
 
         const nodes = await db
@@ -534,10 +519,7 @@ export function createResolvers(db: Database) {
       },
 
       challenges: async (parent: { id: string }) => {
-        return db
-          .select()
-          .from(challenges)
-          .where(eq(challenges.attributionId, parent.id));
+        return db.select().from(challenges).where(eq(challenges.attributionId, parent.id));
       },
     },
 
@@ -588,10 +570,7 @@ export function createResolvers(db: Database) {
         return {
           todayVolume: String(stats.todayVolume),
           todayAttributions: stats.todayAttributions,
-          fraudRate:
-            stats.totalAttributions > 0
-              ? stats.slashed / stats.totalAttributions
-              : 0,
+          fraudRate: stats.totalAttributions > 0 ? stats.slashed / stats.totalAttributions : 0,
           averageFraudScore: stats.averageFraudScore,
         };
       },

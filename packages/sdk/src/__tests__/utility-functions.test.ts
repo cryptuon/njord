@@ -59,18 +59,14 @@ describe("Utility Functions", () => {
       const hash1 = client.hashCustomer(input);
       const hash2 = client.hashCustomer(input);
 
-      expect(Buffer.from(hash1).toString("hex")).toBe(
-        Buffer.from(hash2).toString("hex")
-      );
+      expect(Buffer.from(hash1).toString("hex")).toBe(Buffer.from(hash2).toString("hex"));
     });
 
     it("produces different hashes for different inputs", () => {
       const hash1 = client.hashCustomer("customer1");
       const hash2 = client.hashCustomer("customer2");
 
-      expect(Buffer.from(hash1).toString("hex")).not.toBe(
-        Buffer.from(hash2).toString("hex")
-      );
+      expect(Buffer.from(hash1).toString("hex")).not.toBe(Buffer.from(hash2).toString("hex"));
     });
 
     it("handles empty string", () => {
@@ -100,9 +96,7 @@ describe("Utility Functions", () => {
       const hash1 = client.hashCustomer("Customer");
       const hash2 = client.hashCustomer("customer");
 
-      expect(Buffer.from(hash1).toString("hex")).not.toBe(
-        Buffer.from(hash2).toString("hex")
-      );
+      expect(Buffer.from(hash1).toString("hex")).not.toBe(Buffer.from(hash2).toString("hex"));
     });
 
     it("handles whitespace differences", () => {
@@ -110,12 +104,8 @@ describe("Utility Functions", () => {
       const hash2 = client.hashCustomer(" customer");
       const hash3 = client.hashCustomer("customer ");
 
-      expect(Buffer.from(hash1).toString("hex")).not.toBe(
-        Buffer.from(hash2).toString("hex")
-      );
-      expect(Buffer.from(hash1).toString("hex")).not.toBe(
-        Buffer.from(hash3).toString("hex")
-      );
+      expect(Buffer.from(hash1).toString("hex")).not.toBe(Buffer.from(hash2).toString("hex"));
+      expect(Buffer.from(hash1).toString("hex")).not.toBe(Buffer.from(hash3).toString("hex"));
     });
   });
 

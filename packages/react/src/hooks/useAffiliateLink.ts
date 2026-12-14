@@ -144,9 +144,7 @@ export interface TrackConversionParams {
   metadata?: Record<string, unknown>;
 }
 
-export function useConversionTracking(
-  bridgeApiUrl: string
-): UseConversionTrackingResult {
+export function useConversionTracking(bridgeApiUrl: string): UseConversionTrackingResult {
   const { getStoredRef, clearStoredRef } = useAffiliateLink();
   const [isTracking, setIsTracking] = React.useState(false);
 

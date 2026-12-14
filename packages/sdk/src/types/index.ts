@@ -261,24 +261,24 @@ export const USDC_DECIMALS = 6;
 export const BASIS_POINTS = 10000;
 
 export const HOLD_PERIODS = {
-  [AffiliateTier.New]: 7 * 24 * 60 * 60,      // 7 days
+  [AffiliateTier.New]: 7 * 24 * 60 * 60, // 7 days
   [AffiliateTier.Verified]: 3 * 24 * 60 * 60, // 3 days
-  [AffiliateTier.Trusted]: 24 * 60 * 60,      // 24 hours
-  [AffiliateTier.Elite]: 0,                    // Real-time
+  [AffiliateTier.Trusted]: 24 * 60 * 60, // 24 hours
+  [AffiliateTier.Elite]: 0, // Real-time
 } as const;
 
 export const MIN_STAKES = {
   [AffiliateTier.New]: 0,
-  [AffiliateTier.Verified]: 100,    // 100 NJORD
-  [AffiliateTier.Trusted]: 1_000,   // 1,000 NJORD
-  [AffiliateTier.Elite]: 10_000,    // 10,000 NJORD
+  [AffiliateTier.Verified]: 100, // 100 NJORD
+  [AffiliateTier.Trusted]: 1_000, // 1,000 NJORD
+  [AffiliateTier.Elite]: 10_000, // 10,000 NJORD
 } as const;
 
 export const BRIDGE_MIN_STAKES = {
-  [BridgeTier.Bronze]: 10_000,      // 10,000 NJORD
-  [BridgeTier.Silver]: 50_000,      // 50,000 NJORD
-  [BridgeTier.Gold]: 200_000,       // 200,000 NJORD
-  [BridgeTier.Platinum]: 500_000,   // 500,000 NJORD
+  [BridgeTier.Bronze]: 10_000, // 10,000 NJORD
+  [BridgeTier.Silver]: 50_000, // 50,000 NJORD
+  [BridgeTier.Gold]: 200_000, // 200,000 NJORD
+  [BridgeTier.Platinum]: 500_000, // 500,000 NJORD
 } as const;
 
 // ============== Governance Enums ==============
@@ -407,9 +407,9 @@ export const GOVERNANCE_SEEDS = {
 // ============== Governance Constants ==============
 
 export const GOVERNANCE_CONSTANTS = {
-  MIN_LOCK_DURATION: 7 * 24 * 60 * 60,       // 1 week
+  MIN_LOCK_DURATION: 7 * 24 * 60 * 60, // 1 week
   MAX_LOCK_DURATION: 4 * 365 * 24 * 60 * 60, // 4 years
-  DEFAULT_VOTING_PERIOD: 3 * 24 * 60 * 60,   // 3 days
-  DEFAULT_TIMELOCK_DELAY: 24 * 60 * 60,      // 24 hours
-  DEFAULT_QUORUM_BPS: 400,                    // 4%
+  DEFAULT_VOTING_PERIOD: 3 * 24 * 60 * 60, // 3 days
+  DEFAULT_TIMELOCK_DELAY: 24 * 60 * 60, // 24 hours
+  DEFAULT_QUORUM_BPS: 400, // 4%
 } as const;

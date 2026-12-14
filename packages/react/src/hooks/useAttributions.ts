@@ -97,26 +97,22 @@ export function useAttributions(): UseAttributionsResult {
         const { data, errors } = await response.json();
         if (errors) throw new Error(errors[0].message);
 
-        const attrList: AttributionData[] = data.attributions.nodes.map(
-          (a: any) => ({
-            pubkey: a.pubkey,
-            campaignId: a.campaignId?.pubkey,
-            affiliateId: a.affiliateId?.pubkey,
-            bridgeId: a.bridgeId?.pubkey,
-            actionValue: Number(a.actionValue),
-            commission: Number(a.commission),
-            status: a.status,
-            fraudScore: a.fraudScore,
-            releaseTime: a.releaseTime ? new Date(a.releaseTime) : undefined,
-            createdAt: new Date(a.createdAt),
-          })
-        );
+        const attrList: AttributionData[] = data.attributions.nodes.map((a: any) => ({
+          pubkey: a.pubkey,
+          campaignId: a.campaignId?.pubkey,
+          affiliateId: a.affiliateId?.pubkey,
+          bridgeId: a.bridgeId?.pubkey,
+          actionValue: Number(a.actionValue),
+          commission: Number(a.commission),
+          status: a.status,
+          fraudScore: a.fraudScore,
+          releaseTime: a.releaseTime ? new Date(a.releaseTime) : undefined,
+          createdAt: new Date(a.createdAt),
+        }));
 
         setAttributions(attrList);
       } catch (err) {
-        setAttributionsError(
-          err instanceof Error ? err.message : "Failed to fetch attributions"
-        );
+        setAttributionsError(err instanceof Error ? err.message : "Failed to fetch attributions");
       }
     },
     [indexerUrl, setAttributions, setAttributionsLoading, setAttributionsError]

@@ -209,8 +209,7 @@ export class NjordBridge extends EventEmitter {
 
   private updateAverageFraudScore(newScore: number): void {
     const total = this.stats.totalAttributions;
-    this.stats.averageFraudScore =
-      (this.stats.averageFraudScore * (total - 1) + newScore) / total;
+    this.stats.averageFraudScore = (this.stats.averageFraudScore * (total - 1) + newScore) / total;
   }
 
   // ============== Payment Webhook Handling ==============

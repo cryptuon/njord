@@ -61,10 +61,7 @@ describe("Webhook Signature Verification", () => {
         payload: { payment: { entity: { id: "pay_123" } } },
       });
 
-      const expectedSignature = crypto
-        .createHmac("sha256", secret)
-        .update(payload)
-        .digest("hex");
+      const expectedSignature = crypto.createHmac("sha256", secret).update(payload).digest("hex");
 
       expect(expectedSignature).toBeDefined();
       expect(expectedSignature.length).toBe(64);
@@ -290,10 +287,7 @@ describe("Payment Verification", () => {
       const secret = "razorpay_key_secret";
 
       const body = `${orderId}|${paymentId}`;
-      const expectedSignature = crypto
-        .createHmac("sha256", secret)
-        .update(body)
-        .digest("hex");
+      const expectedSignature = crypto.createHmac("sha256", secret).update(body).digest("hex");
 
       expect(expectedSignature).toBeDefined();
       expect(expectedSignature.length).toBe(64);
@@ -305,15 +299,9 @@ describe("Payment Verification", () => {
       const secret = "razorpay_key_secret";
 
       const body = `${orderId}|${paymentId}`;
-      const signature = crypto
-        .createHmac("sha256", secret)
-        .update(body)
-        .digest("hex");
+      const signature = crypto.createHmac("sha256", secret).update(body).digest("hex");
 
-      const expectedSignature = crypto
-        .createHmac("sha256", secret)
-        .update(body)
-        .digest("hex");
+      const expectedSignature = crypto.createHmac("sha256", secret).update(body).digest("hex");
 
       expect(signature).toBe(expectedSignature);
     });

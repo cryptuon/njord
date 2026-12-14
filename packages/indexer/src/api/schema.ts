@@ -4,20 +4,11 @@ export const typeDefs = gql`
   type Query {
     # Campaign queries
     campaign(id: ID, pubkey: String): Campaign
-    campaigns(
-      company: String
-      isActive: Boolean
-      limit: Int
-      offset: Int
-    ): CampaignConnection!
+    campaigns(company: String, isActive: Boolean, limit: Int, offset: Int): CampaignConnection!
 
     # Affiliate queries
     affiliate(id: ID, pubkey: String, wallet: String): Affiliate
-    affiliates(
-      tier: AffiliateTier
-      limit: Int
-      offset: Int
-    ): AffiliateConnection!
+    affiliates(tier: AffiliateTier, limit: Int, offset: Int): AffiliateConnection!
 
     # Attribution queries
     attribution(id: ID, pubkey: String): Attribution
@@ -34,12 +25,7 @@ export const typeDefs = gql`
 
     # Bridge queries
     bridge(id: ID, pubkey: String, operator: String): Bridge
-    bridges(
-      tier: BridgeTier
-      isActive: Boolean
-      limit: Int
-      offset: Int
-    ): BridgeConnection!
+    bridges(tier: BridgeTier, isActive: Boolean, limit: Int, offset: Int): BridgeConnection!
 
     # Challenge queries
     challenge(id: ID, pubkey: String): Challenge
@@ -52,12 +38,7 @@ export const typeDefs = gql`
     ): ChallengeConnection!
 
     # Analytics queries
-    dailyStats(
-      campaignId: ID
-      bridgeId: ID
-      startDate: String!
-      endDate: String!
-    ): [DailyStat!]!
+    dailyStats(campaignId: ID, bridgeId: ID, startDate: String!, endDate: String!): [DailyStat!]!
 
     # Global stats
     globalStats: GlobalStats!

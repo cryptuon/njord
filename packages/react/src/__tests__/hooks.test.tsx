@@ -263,9 +263,7 @@ describe("useAffiliateLink", () => {
       url.searchParams.set("njord_c", campaignId);
       url.searchParams.set("njord_a", affiliateId);
 
-      expect(url.toString()).toBe(
-        "https://example.com/?njord_c=campaign123&njord_a=affiliate456"
-      );
+      expect(url.toString()).toBe("https://example.com/?njord_c=campaign123&njord_a=affiliate456");
     });
   });
 

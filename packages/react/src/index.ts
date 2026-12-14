@@ -2,11 +2,7 @@
 // React hooks and components for Njord Protocol integration
 
 // Context and Provider
-export {
-  NjordProvider,
-  useNjordContext,
-  useNjordClient,
-} from "./context";
+export { NjordProvider, useNjordContext, useNjordClient } from "./context";
 export type { NjordContextState, NjordProviderProps } from "./context";
 
 // Hooks
@@ -34,12 +30,7 @@ export type {
 
 // Store
 export { useNjordStore } from "./store";
-export type {
-  NjordState,
-  CampaignData,
-  AffiliateData,
-  AttributionData,
-} from "./store";
+export type { NjordState, CampaignData, AffiliateData, AttributionData } from "./store";
 
 // Re-export commonly used types from SDK
 export {

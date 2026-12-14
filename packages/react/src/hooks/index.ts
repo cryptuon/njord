@@ -9,15 +9,9 @@ export type {
 } from "./useAffiliate";
 
 export { useAttributions } from "./useAttributions";
-export type {
-  UseAttributionsResult,
-  FetchAttributionsParams,
-} from "./useAttributions";
+export type { UseAttributionsResult, FetchAttributionsParams } from "./useAttributions";
 
-export {
-  useAffiliateLink,
-  useConversionTracking,
-} from "./useAffiliateLink";
+export { useAffiliateLink, useConversionTracking } from "./useAffiliateLink";
 export type {
   AffiliateLinkParams,
   UseAffiliateLinkResult,

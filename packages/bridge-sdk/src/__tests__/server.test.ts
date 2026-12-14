@@ -203,9 +203,7 @@ describe("Customer Hash Generation", () => {
       hash2[i % 32] ^= encoded[i];
     }
 
-    expect(Buffer.from(hash1).toString("hex")).toBe(
-      Buffer.from(hash2).toString("hex")
-    );
+    expect(Buffer.from(hash1).toString("hex")).toBe(Buffer.from(hash2).toString("hex"));
   });
 
   it("generates different hashes for different inputs", () => {
@@ -223,9 +221,7 @@ describe("Customer Hash Generation", () => {
     const hash1 = createHash("customer_123");
     const hash2 = createHash("customer_456");
 
-    expect(Buffer.from(hash1).toString("hex")).not.toBe(
-      Buffer.from(hash2).toString("hex")
-    );
+    expect(Buffer.from(hash1).toString("hex")).not.toBe(Buffer.from(hash2).toString("hex"));
   });
 
   it("generates 32-byte hash", () => {
@@ -257,9 +253,7 @@ describe("Nonce Generation", () => {
     crypto.getRandomValues(nonce1);
     crypto.getRandomValues(nonce2);
 
-    expect(Buffer.from(nonce1).toString("hex")).not.toBe(
-      Buffer.from(nonce2).toString("hex")
-    );
+    expect(Buffer.from(nonce1).toString("hex")).not.toBe(Buffer.from(nonce2).toString("hex"));
   });
 });
 

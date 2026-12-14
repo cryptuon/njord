@@ -78,10 +78,12 @@ export class BridgeServer {
 
     // Security middleware
     app.use(helmet());
-    app.use(cors({
-      origin: corsOrigins ?? "*",
-      methods: ["GET", "POST"],
-    }));
+    app.use(
+      cors({
+        origin: corsOrigins ?? "*",
+        methods: ["GET", "POST"],
+      })
+    );
 
     // Logging
     app.use(pinoHttp({ logger: this.logger }));
@@ -170,7 +172,17 @@ export class BridgeServer {
         });
       }
 
-      const { provider, campaignId, affiliateId, amount, currency, customerId, successUrl, cancelUrl, productName } = parsed.data;
+      const {
+        provider,
+        campaignId,
+        affiliateId,
+        amount,
+        currency,
+        customerId,
+        successUrl,
+        cancelUrl,
+        productName,
+      } = parsed.data;
 
       try {
         if (provider === "stripe" && this.stripeHandler) {
@@ -207,9 +219,7 @@ export class BridgeServer {
 
     // Webhook routes
     if (this.stripeHandler) {
-      const stripeRouter = this.stripeHandler.createRouter(
-        this.handlePaymentWebhook.bind(this)
-      );
+      const stripeRouter = this.stripeHandler.createRouter(this.handlePaymentWebhook.bind(this));
       app.use("/webhooks/stripe", stripeRouter);
     }
 
@@ -271,12 +281,7 @@ export class BridgeServer {
     }
   }
 
-  private errorHandler(
-    err: Error,
-    req: Request,
-    res: Response,
-    next: NextFunction
-  ): void {
+  private errorHandler(err: Error, req: Request, res: Response, next: NextFunction): void {
     this.logger.error({ err }, "Unhandled error");
     res.status(500).json({ error: "Internal server error" });
   }

@@ -25,9 +25,7 @@ export class NjordListener {
       commitment: config.commitment ?? "confirmed",
     });
     this.programId =
-      typeof config.programId === "string"
-        ? new PublicKey(config.programId)
-        : config.programId;
+      typeof config.programId === "string" ? new PublicKey(config.programId) : config.programId;
     this.parser = new NjordEventParser(this.programId);
     this.logger = pino({ name: "njord-listener" });
     this.lastProcessedSlot = config.startSlot ?? 0;
@@ -51,10 +49,7 @@ export class NjordListener {
     }
 
     this.isRunning = true;
-    this.logger.info(
-      { programId: this.programId.toBase58() },
-      "Starting event listener"
-    );
+    this.logger.info({ programId: this.programId.toBase58() }, "Starting event listener");
 
     // Subscribe to program logs
     this.subscriptionId = this.connection.onLogs(
@@ -204,10 +199,7 @@ export class NjordListener {
    * Emit event to all handlers
    */
   private async emitEvent(event: NjordEvent): Promise<void> {
-    this.logger.debug(
-      { type: event.type, signature: event.signature },
-      "Emitting event"
-    );
+    this.logger.debug({ type: event.type, signature: event.signature }, "Emitting event");
 
     for (const handler of this.handlers) {
       try {

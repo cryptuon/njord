@@ -212,10 +212,7 @@ export const dailyStats = pgTable(
   },
   (table) => ({
     dateIdx: index("daily_stats_date_idx").on(table.date),
-    dateCampaignIdx: uniqueIndex("daily_stats_date_campaign_idx").on(
-      table.date,
-      table.campaignId
-    ),
+    dateCampaignIdx: uniqueIndex("daily_stats_date_campaign_idx").on(table.date, table.campaignId),
   })
 );
 

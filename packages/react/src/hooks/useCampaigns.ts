@@ -151,10 +151,7 @@ export function useCampaigns(): UseCampaignsResult {
     async (params: CreateCampaignParams): Promise<string> => {
       if (!client) throw new Error("Client not initialized");
 
-      const mint =
-        typeof params.mint === "string"
-          ? new PublicKey(params.mint)
-          : params.mint;
+      const mint = typeof params.mint === "string" ? new PublicKey(params.mint) : params.mint;
 
       const result = await client.createCampaign({
         name: params.name,

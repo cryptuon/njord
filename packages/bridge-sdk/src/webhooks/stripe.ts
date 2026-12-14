@@ -30,11 +30,7 @@ export class StripeWebhookHandler implements WebhookHandler {
 
   verify(payload: string | Buffer, signature: string): boolean {
     try {
-      this.stripe.webhooks.constructEvent(
-        payload,
-        signature,
-        this.webhookSecret
-      );
+      this.stripe.webhooks.constructEvent(payload, signature, this.webhookSecret);
       return true;
     } catch (err) {
       this.logger?.warn({ err }, "Stripe webhook verification failed");
@@ -44,15 +40,13 @@ export class StripeWebhookHandler implements WebhookHandler {
 
   parse(payload: string | Buffer, signature: string): PaymentEvent | null {
     try {
-      const event = this.stripe.webhooks.constructEvent(
-        payload,
-        signature,
-        this.webhookSecret
-      );
+      const event = this.stripe.webhooks.constructEvent(payload, signature, this.webhookSecret);
 
       // Only process successful payments
-      if (event.type !== "checkout.session.completed" &&
-          event.type !== "payment_intent.succeeded") {
+      if (
+        event.type !== "checkout.session.completed" &&
+        event.type !== "payment_intent.succeeded"
+      ) {
         return null;
       }
 
@@ -65,9 +59,10 @@ export class StripeWebhookHandler implements WebhookHandler {
         return null;
       }
 
-      const amount = "amount_received" in data
-        ? data.amount_received
-        : (data as Stripe.Checkout.Session).amount_total;
+      const amount =
+        "amount_received" in data
+          ? data.amount_received
+          : (data as Stripe.Checkout.Session).amount_total;
 
       return {
         id: data.id,
@@ -126,10 +121,7 @@ export class StripeWebhookHandler implements WebhookHandler {
 
         try {
           await onPayment(paymentEvent);
-          this.logger?.info(
-            { paymentId: paymentEvent.id },
-            "Stripe payment processed"
-          );
+          this.logger?.info({ paymentId: paymentEvent.id }, "Stripe payment processed");
           res.status(200).json({ received: true, processed: true });
         } catch (err) {
           this.logger?.error({ err, paymentId: paymentEvent.id }, "Payment processing failed");

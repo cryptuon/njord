@@ -113,8 +113,7 @@ export const useNjordStore = create<NjordState>((set, get) => ({
 
   setCampaignsLoading: (loading) => set({ campaignsLoading: loading }),
 
-  setCampaignsError: (error) =>
-    set({ campaignsError: error, campaignsLoading: false }),
+  setCampaignsError: (error) => set({ campaignsError: error, campaignsLoading: false }),
 
   addCampaign: (campaign) =>
     set((state) => {
@@ -143,8 +142,7 @@ export const useNjordStore = create<NjordState>((set, get) => ({
 
   setAffiliatesLoading: (loading) => set({ affiliatesLoading: loading }),
 
-  setAffiliatesError: (error) =>
-    set({ affiliatesError: error, affiliatesLoading: false }),
+  setAffiliatesError: (error) => set({ affiliatesError: error, affiliatesLoading: false }),
 
   addAffiliate: (affiliate) =>
     set((state) => {
@@ -167,8 +165,7 @@ export const useNjordStore = create<NjordState>((set, get) => ({
 
   setAttributionsLoading: (loading) => set({ attributionsLoading: loading }),
 
-  setAttributionsError: (error) =>
-    set({ attributionsError: error, attributionsLoading: false }),
+  setAttributionsError: (error) => set({ attributionsError: error, attributionsLoading: false }),
 
   addAttribution: (attribution) =>
     set((state) => {

@@ -48,9 +48,7 @@ export function NjordProvider({
     [client, wallet.connected, programId, indexerUrl]
   );
 
-  return (
-    <NjordContext.Provider value={value}>{children}</NjordContext.Provider>
-  );
+  return <NjordContext.Provider value={value}>{children}</NjordContext.Provider>;
 }
 
 export function useNjordContext(): NjordContextState {

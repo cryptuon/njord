@@ -35,11 +35,7 @@ describe("Additional Enums", () => {
     });
 
     it("covers all states", () => {
-      const allStatuses = [
-        CampaignStatus.Active,
-        CampaignStatus.Paused,
-        CampaignStatus.Ended,
-      ];
+      const allStatuses = [CampaignStatus.Active, CampaignStatus.Paused, CampaignStatus.Ended];
       expect(allStatuses.length).toBe(3);
     });
   });
@@ -153,9 +149,7 @@ describe("Seed Constants", () => {
     });
 
     it("governance seeds are unique", () => {
-      const seedValues = Object.values(GOVERNANCE_SEEDS).map((s) =>
-        s.toString("hex")
-      );
+      const seedValues = Object.values(GOVERNANCE_SEEDS).map((s) => s.toString("hex"));
       const uniqueSeeds = new Set(seedValues);
       expect(uniqueSeeds.size).toBe(seedValues.length);
     });
@@ -184,9 +178,7 @@ describe("Time Constants", () => {
     });
 
     it("hold periods decrease with tier", () => {
-      expect(HOLD_PERIODS[AffiliateTier.New]).toBeGreaterThan(
-        HOLD_PERIODS[AffiliateTier.Verified]
-      );
+      expect(HOLD_PERIODS[AffiliateTier.New]).toBeGreaterThan(HOLD_PERIODS[AffiliateTier.Verified]);
       expect(HOLD_PERIODS[AffiliateTier.Verified]).toBeGreaterThan(
         HOLD_PERIODS[AffiliateTier.Trusted]
       );
@@ -248,15 +240,9 @@ describe("Staking Constants", () => {
     });
 
     it("stakes increase with tier", () => {
-      expect(MIN_STAKES[AffiliateTier.New]).toBeLessThan(
-        MIN_STAKES[AffiliateTier.Verified]
-      );
-      expect(MIN_STAKES[AffiliateTier.Verified]).toBeLessThan(
-        MIN_STAKES[AffiliateTier.Trusted]
-      );
-      expect(MIN_STAKES[AffiliateTier.Trusted]).toBeLessThan(
-        MIN_STAKES[AffiliateTier.Elite]
-      );
+      expect(MIN_STAKES[AffiliateTier.New]).toBeLessThan(MIN_STAKES[AffiliateTier.Verified]);
+      expect(MIN_STAKES[AffiliateTier.Verified]).toBeLessThan(MIN_STAKES[AffiliateTier.Trusted]);
+      expect(MIN_STAKES[AffiliateTier.Trusted]).toBeLessThan(MIN_STAKES[AffiliateTier.Elite]);
     });
   });
 
@@ -281,18 +267,14 @@ describe("Staking Constants", () => {
       expect(BRIDGE_MIN_STAKES[BridgeTier.Bronze]).toBeLessThan(
         BRIDGE_MIN_STAKES[BridgeTier.Silver]
       );
-      expect(BRIDGE_MIN_STAKES[BridgeTier.Silver]).toBeLessThan(
-        BRIDGE_MIN_STAKES[BridgeTier.Gold]
-      );
+      expect(BRIDGE_MIN_STAKES[BridgeTier.Silver]).toBeLessThan(BRIDGE_MIN_STAKES[BridgeTier.Gold]);
       expect(BRIDGE_MIN_STAKES[BridgeTier.Gold]).toBeLessThan(
         BRIDGE_MIN_STAKES[BridgeTier.Platinum]
       );
     });
 
     it("lowest bridge stake equals highest affiliate stake", () => {
-      expect(BRIDGE_MIN_STAKES[BridgeTier.Bronze]).toBe(
-        MIN_STAKES[AffiliateTier.Elite]
-      );
+      expect(BRIDGE_MIN_STAKES[BridgeTier.Bronze]).toBe(MIN_STAKES[AffiliateTier.Elite]);
     });
   });
 });
@@ -337,12 +319,7 @@ describe("Enum Value Ranges", () => {
   });
 
   it("all bridge tiers are sequential from 0", () => {
-    const tiers = [
-      BridgeTier.Bronze,
-      BridgeTier.Silver,
-      BridgeTier.Gold,
-      BridgeTier.Platinum,
-    ];
+    const tiers = [BridgeTier.Bronze, BridgeTier.Silver, BridgeTier.Gold, BridgeTier.Platinum];
     tiers.forEach((tier, index) => {
       expect(tier).toBe(index);
     });

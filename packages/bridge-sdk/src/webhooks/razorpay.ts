@@ -66,10 +66,7 @@ export class RazorpayWebhookHandler implements WebhookHandler {
         .update(typeof payload === "string" ? payload : payload.toString())
         .digest("hex");
 
-      return crypto.timingSafeEqual(
-        Buffer.from(signature),
-        Buffer.from(expectedSignature)
-      );
+      return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature));
     } catch (err) {
       this.logger?.warn({ err }, "Razorpay webhook verification failed");
       return false;
@@ -139,10 +136,7 @@ export class RazorpayWebhookHandler implements WebhookHandler {
 
       try {
         await onPayment(paymentEvent);
-        this.logger?.info(
-          { paymentId: paymentEvent.id },
-          "Razorpay payment processed"
-        );
+        this.logger?.info({ paymentId: paymentEvent.id }, "Razorpay payment processed");
         res.status(200).json({ received: true, processed: true });
       } catch (err) {
         this.logger?.error({ err, paymentId: paymentEvent.id }, "Payment processing failed");

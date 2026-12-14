@@ -132,18 +132,11 @@ describe("NjordClient", () => {
       const affiliateProfile = keypairFromSeed("affiliate").publicKey;
 
       const [expectedPda] = PublicKey.findProgramAddressSync(
-        [
-          SEEDS.AFFILIATE_REGISTRATION,
-          campaign.toBuffer(),
-          affiliateProfile.toBuffer(),
-        ],
+        [SEEDS.AFFILIATE_REGISTRATION, campaign.toBuffer(), affiliateProfile.toBuffer()],
         NJORD_PROGRAM_ID
       );
 
-      const [derivedPda] = client.getAffiliateRegistrationPDA(
-        campaign,
-        affiliateProfile
-      );
+      const [derivedPda] = client.getAffiliateRegistrationPDA(campaign, affiliateProfile);
       expect(derivedPda.equals(expectedPda)).toBe(true);
     });
 
@@ -182,9 +175,7 @@ describe("NjordClient", () => {
     it("generates unique nonces", () => {
       const nonce1 = client.generateNonce();
       const nonce2 = client.generateNonce();
-      expect(Buffer.from(nonce1).toString("hex")).not.toBe(
-        Buffer.from(nonce2).toString("hex")
-      );
+      expect(Buffer.from(nonce1).toString("hex")).not.toBe(Buffer.from(nonce2).toString("hex"));
     });
 
     it("hashes customer identifier to 32 bytes", () => {
@@ -195,17 +186,13 @@ describe("NjordClient", () => {
     it("produces deterministic hashes", () => {
       const hash1 = client.hashCustomer("customer123");
       const hash2 = client.hashCustomer("customer123");
-      expect(Buffer.from(hash1).toString("hex")).toBe(
-        Buffer.from(hash2).toString("hex")
-      );
+      expect(Buffer.from(hash1).toString("hex")).toBe(Buffer.from(hash2).toString("hex"));
     });
 
     it("produces different hashes for different inputs", () => {
       const hash1 = client.hashCustomer("customer123");
       const hash2 = client.hashCustomer("customer456");
-      expect(Buffer.from(hash1).toString("hex")).not.toBe(
-        Buffer.from(hash2).toString("hex")
-      );
+      expect(Buffer.from(hash1).toString("hex")).not.toBe(Buffer.from(hash2).toString("hex"));
     });
 
     it("calculates commission correctly", () => {

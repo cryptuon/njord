@@ -62,9 +62,7 @@ export class ApiServer {
     // Start Express server
     return new Promise((resolve) => {
       this.app.listen(this.port, this.host, () => {
-        this.logger.info(
-          `Indexer API running at http://${this.host}:${this.port}/graphql`
-        );
+        this.logger.info(`Indexer API running at http://${this.host}:${this.port}/graphql`);
         resolve();
       });
     });
