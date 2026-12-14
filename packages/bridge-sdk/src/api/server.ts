@@ -4,6 +4,7 @@ import helmet from "helmet";
 import pino from "pino";
 import pinoHttp from "pino-http";
 import { z } from "zod";
+import { hashCustomerId } from "@njord/sdk";
 import { NjordBridge } from "../bridge";
 import { StripeWebhookHandler, StripeWebhookConfig } from "../webhooks/stripe";
 import { RazorpayWebhookHandler, RazorpayWebhookConfig } from "../webhooks/razorpay";
@@ -137,13 +138,7 @@ export class BridgeServer {
       const { campaignId, affiliateId, actionValue, customerId } = parsed.data;
 
       // Generate hashes
-      const customerHash = new Uint8Array(32);
-      const customerIdStr = customerId ?? `${campaignId}_${Date.now()}`;
-      const encoder = new TextEncoder();
-      const encoded = encoder.encode(customerIdStr);
-      for (let i = 0; i < encoded.length; i++) {
-        customerHash[i % 32] ^= encoded[i];
-      }
+      const customerHash = hashCustomerId(customerId ?? `${campaignId}_${Date.now()}`);
 
       const nonce = new Uint8Array(16);
       crypto.getRandomValues(nonce);
@@ -255,13 +250,7 @@ export class BridgeServer {
     };
     createdAt: Date;
   }): Promise<void> {
-    const customerHash = new Uint8Array(32);
-    const customerId = event.metadata.customerId ?? event.id;
-    const encoder = new TextEncoder();
-    const encoded = encoder.encode(customerId);
-    for (let i = 0; i < encoded.length; i++) {
-      customerHash[i % 32] ^= encoded[i];
-    }
+    const customerHash = hashCustomerId(event.metadata.customerId ?? event.id);
 
     const nonce = new Uint8Array(16);
     crypto.getRandomValues(nonce);

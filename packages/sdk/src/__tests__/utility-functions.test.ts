@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { Connection } from "@solana/web3.js";
 import { BN } from "@coral-xyz/anchor";
-import { NjordClient } from "../client";
+import { NjordClient, hashCustomerId } from "../client";
 
 // Mock connection for client initialization
 const mockConnection = {
@@ -72,8 +72,29 @@ describe("Utility Functions", () => {
     it("handles empty string", () => {
       const hash = client.hashCustomer("");
       expect(hash.length).toBe(32);
-      // Empty string should produce all zeros since no XOR operations happen
-      expect(hash.every((b) => b === 0)).toBe(true);
+      // SHA-256 of the empty string
+      expect(Buffer.from(hash).toString("hex")).toBe(
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      );
+    });
+
+    it("matches the SHA-256 test vector for 'abc'", () => {
+      expect(Buffer.from(client.hashCustomer("abc")).toString("hex")).toBe(
+        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      );
+    });
+
+    it("does not leave short identifiers readable in the hash", () => {
+      const id = "alice@example.com";
+      const hash = Buffer.from(client.hashCustomer(id));
+      expect(hash.includes(Buffer.from(id))).toBe(false);
+      expect(hash.includes(Buffer.from("alice"))).toBe(false);
+    });
+
+    it("matches the standalone hashCustomerId export", () => {
+      expect(Buffer.from(hashCustomerId("order-42")).toString("hex")).toBe(
+        Buffer.from(client.hashCustomer("order-42")).toString("hex")
+      );
     });
 
     it("handles very long strings", () => {

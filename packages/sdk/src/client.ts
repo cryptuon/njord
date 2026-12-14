@@ -1,6 +1,19 @@
 import { Connection, PublicKey, Keypair } from "@solana/web3.js";
 import { AnchorProvider, BN, Wallet } from "@coral-xyz/anchor";
+import { sha256 } from "@noble/hashes/sha2";
 import { Campaign, AffiliateProfile, Bridge, ProtocolConfig, SEEDS } from "./types";
+
+/**
+ * SHA-256 of a customer identifier, used as the on-chain `customer_hash`.
+ *
+ * The previous implementation XOR-folded the raw bytes into 32 bytes, which
+ * left identifiers of 32 bytes or less (most emails and order ids) readable
+ * on-chain. A plain hash of a low-entropy identifier can still be brute-forced,
+ * so callers should prefer an opaque id over an email address.
+ */
+export function hashCustomerId(identifier: string): Uint8Array {
+  return sha256(new TextEncoder().encode(identifier));
+}
 
 // Program ID - deployed to devnet
 export const NJORD_PROGRAM_ID = new PublicKey("Hm5WfS2KL4UPaUqVJ3vadCuPMCftw2oybqvpDr7fn9Hv");
@@ -162,17 +175,7 @@ export class NjordClient {
   }
 
   hashCustomer(identifier: string): Uint8Array {
-    // Simple hash - in production use proper cryptographic hash
-    const encoder = new TextEncoder();
-    const data = encoder.encode(identifier);
-    const hash = new Uint8Array(32);
-    for (let i = 0; i < data.length; i++) {
-      const idx = i % 32;
-      const currentValue = hash[idx] ?? 0;
-      const dataValue = data[i] ?? 0;
-      hash[idx] = currentValue ^ dataValue;
-    }
-    return hash;
+    return hashCustomerId(identifier);
   }
 
   calculateCommission(value: BN, rateBps: number): BN {
