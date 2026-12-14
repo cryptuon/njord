@@ -2,7 +2,14 @@
 
 ## Reporting a vulnerability
 
-If you believe you've found a security vulnerability, please report it privately to **me@dipankar.name** rather than opening a public issue. Expect an initial acknowledgement within 48 hours.
+Please do not open a public issue, discussion or pull request for a security problem.
+
+1. **Preferred:** use GitHub private vulnerability reporting. Open the repository's **Security** tab and click **Report a vulnerability**, or go directly to https://github.com/cryptuon/njord/security/advisories/new.
+2. **Fallback:** email **contact@cryptuon.com** with "njord security" in the subject.
+
+We aim to acknowledge reports within 48 hours.
+
+Njord's Anchor program is deployed to **devnet only** and has **not been audited**. Reports about the program (escrow, attribution, settlement, challenges, governance), the TypeScript SDKs, the bridge webhook handling and the indexer are all in scope. Do not test against mainnet or against other people's campaigns or funds; use a local validator or devnet with throwaway keys.
 
 When reporting, please include:
 
