@@ -47,6 +47,9 @@ To be clear about scope: the **shipped product today is human affiliate marketin
 | `@njord/bridge-sdk` | Stripe/Razorpay webhook handling works; submitting attributions on-chain is **still a mock** ([#2](https://github.com/cryptuon/njord/issues/2)). |
 | `@njord/indexer` | Builds; the program does not emit Anchor events yet, so event indexing is incomplete. |
 | Token, mainnet | No token: the earlier NJORD token design has been withdrawn ([notice](documentation/docs/tokenomics.md)). Mainnet is not launched and needs community consensus. |
+
+**Token:** none exists. The draft token code in this repo is not deployed to mainnet (the program runs on devnet only) and has no value. Whether Njord ever has a token is for the community to decide by consensus; any token would be earned, never sold.
+
 ---
 
 ## The Problem with Affiliate Marketing Today
