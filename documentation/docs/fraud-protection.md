@@ -1,6 +1,6 @@
 # Fraud Protection
 
-Njord makes fraud economically irrational. Every participant stakes value, catching fraud is rewarded, and bad actors lose more than they could ever gain.
+Njord makes fraud economically irrational. Participants post bonds, catching fraud is rewarded from slashed bonds, and bad actors lose more than they could ever gain.
 
 ---
 
@@ -8,7 +8,7 @@ Njord makes fraud economically irrational. Every participant stakes value, catch
 
 | Principle | How |
 |-----------|-----|
-| **Skin in the Game** | All participants stake value, creating accountability |
+| **Skin in the Game** | Participants post bonds, creating accountability |
 | **Profitable Detection** | Catching fraud is financially rewarded |
 | **Decentralized Validation** | Multiple parties can challenge, not just the network |
 | **Economic Deterrence** | Fraud costs more than potential gains |
@@ -43,14 +43,14 @@ stateDiagram-v2
 
 ## Affiliate Tiers & Hold Periods
 
-Affiliates build trust through staking and track record:
+Affiliates build trust through track record and, in the current design, an optional bond (sizes are not final; see [Token design (withdrawn)](tokenomics.md)):
 
-| Tier | Stake | History Required | Hold Period | Campaign Access |
+| Tier | Bond | History Required | Hold Period | Campaign Access |
 |------|-------|-----------------|-------------|-----------------|
 | **New** | 0 | < 30 days | 7 days | Open campaigns |
-| **Verified** | 100 NJORD | 30+ days, 10+ conversions | 3 days | Standard campaigns |
-| **Trusted** | 1,000 NJORD | 90+ days, 100+ conversions, < 1% dispute | 24 hours | Premium campaigns |
-| **Elite** | 10,000 NJORD | 180+ days, 1000+ conversions, < 0.5% dispute | Real-time | All campaigns |
+| **Verified** | Small | 30+ days, 10+ conversions | 3 days | Standard campaigns |
+| **Trusted** | Medium | 90+ days, 100+ conversions, < 1% dispute | 24 hours | Premium campaigns |
+| **Elite** | Large | 180+ days, 1000+ conversions, < 0.5% dispute | Real-time | All campaigns |
 
 ---
 
@@ -170,5 +170,5 @@ Scoring factors include: velocity patterns, duplicate detection, affiliate histo
 
 - [For Affiliates](for-affiliates.md) — Tier system and reputation building
 - [For Bridge Operators](for-bridge-operators.md) — Bridge slashing conditions
-- [Tokenomics](tokenomics.md) — Staking economics
+- [Token design (withdrawn)](tokenomics.md) — Notice on the earlier NJORD token design
 - [How It Works](how-it-works.md) — Protocol flow overview

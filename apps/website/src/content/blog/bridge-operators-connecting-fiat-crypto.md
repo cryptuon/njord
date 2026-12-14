@@ -2,10 +2,13 @@
 title: "Bridge Operators: Connecting Fiat and Crypto Affiliate Payments"
 description: "Bridge operators are the infrastructure providers that connect fiat and crypto payments in Njord Protocol. Learn what bridge operators do, how they earn fees, and why they're essential to decentralized affiliate marketing."
 pubDate: 2026-03-24
+updatedDate: 2026-12-14
 author: "Njord Team"
 tags: ["bridge-operators", "fiat", "infrastructure", "earning"]
 category: "guide"
 ---
+
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn (see [the notice](/tokenomics)). Where this post gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and a bond earns no return of its own.
 
 **TL;DR:** Bridge operators are infrastructure providers in Njord Protocol who process fiat-to-crypto and crypto-to-fiat conversions. They enable companies that don't hold crypto to fund campaigns and affiliates who prefer fiat to cash out. Bridges earn processing fees and stake NJORD tokens to access higher tiers with larger daily volume limits.
 
@@ -43,7 +46,7 @@ Revenue streams include:
 
 ## Bridge Operator Tiers
 
-Like affiliates, bridge operators stake NJORD tokens to access higher tiers:
+Like affiliates, bridge operators post a bond to access higher tiers (bond sizes are a design idea, not final):
 
 | Tier | NJORD Stake | Daily Volume Limit |
 |------|------------|-------------------|
@@ -56,7 +59,7 @@ Higher tiers require more stake but enable significantly larger daily processing
 
 ## Requirements to Become a Bridge Operator
 
-1. **NJORD tokens**: Minimum 10,000 NJORD for Bronze tier
+1. **Operator bond**: The Bronze-tier bond (size not final)
 2. **Payment infrastructure**: Ability to process fiat payments (payment processor account, bank connections)
 3. **Technical integration**: Running the Njord Bridge SDK to automate conversions
 4. **Liquidity**: Sufficient fiat and crypto reserves to process conversions

@@ -29,12 +29,12 @@ flowchart TD
 
 Build your reputation over time to unlock faster settlements and premium campaigns.
 
-| Tier | Stake Required | Hold Period | Campaign Access |
+| Tier | Bond (design idea) | Hold Period | Campaign Access |
 |------|---------------|-------------|-----------------|
 | **New** | None | 7 days | Open campaigns only |
-| **Verified** | 100 NJORD | 3 days | Standard campaigns |
-| **Trusted** | 1,000 NJORD | 24 hours | Premium campaigns |
-| **Elite** | 10,000 NJORD | Real-time | All campaigns |
+| **Verified** | Small | 3 days | Standard campaigns |
+| **Trusted** | Medium | 24 hours | Premium campaigns |
+| **Elite** | Large | Real-time | All campaigns |
 
 !!! info "What's a hold period?"
     The hold period is the time between when a conversion is recorded and when your commission is released. It exists to protect against fraud. As you build trust, your hold period decreases — Elite affiliates get paid instantly.
@@ -98,8 +98,8 @@ Commissions are paid in USDC (or SOL) directly to your wallet. Via bridge, you c
 
 - **Disclose affiliate relationships** — Be transparent with your audience
 - **Focus on quality traffic** — High conversion rates build your reputation faster
-- **Avoid fraud** — Self-referrals, bot traffic, and fake signups result in stake slashing and bans
-- **Stake to level up** — Even a small stake moves you from New to Verified, cutting your hold period from 7 days to 3
+- **Avoid fraud** — Self-referrals, bot traffic, and fake signups result in bond slashing and bans
+- **Build history to level up** — A clean record (and, in the current design, a small bond) moves you from New to Verified, cutting your hold period from 7 days to 3
 
 ---
 
@@ -107,5 +107,5 @@ Commissions are paid in USDC (or SOL) directly to your wallet. Via bridge, you c
 
 - [How It Works](how-it-works.md) — Full protocol flow
 - [Fraud Protection](fraud-protection.md) — Understanding the challenge system
-- [Tokenomics](tokenomics.md) — NJORD token and staking
+- [Token design (withdrawn)](tokenomics.md) — Notice on the earlier NJORD token design
 - [FAQ](faq.md) — Common questions answered

@@ -2,10 +2,13 @@
 title: "Getting Started as a Crypto Affiliate: Complete Guide"
 description: "Step-by-step guide to becoming a crypto affiliate on Njord Protocol. Learn how to create your on-chain profile, find campaigns, generate tracking links, and earn instant commissions on Solana."
 pubDate: 2026-03-22
+updatedDate: 2026-12-14
 author: "Njord Team"
 tags: ["affiliate-marketing", "guide", "solana", "earning"]
 category: "guide"
 ---
+
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn (see [the notice](/tokenomics)). Where this post gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and a bond earns no return of its own.
 
 **TL;DR:** To start earning as a crypto affiliate on Njord Protocol: (1) connect a Solana wallet, (2) create your on-chain affiliate profile, (3) browse and join campaigns, (4) generate unique tracking links, (5) promote and earn instant commissions. No application process, no minimum traffic — just connect and start.
 
@@ -42,7 +45,7 @@ Your tier determines which campaigns you can access and how quickly you receive 
 | Trusted | 1,000 NJORD | 1 day | Premium campaigns |
 | Elite | 10,000 NJORD | 0 days | All campaigns, instant settlement |
 
-You start at the "New" tier with no staking requirement. As you earn and stake NJORD tokens, you unlock higher tiers with better campaigns and faster payouts.
+You start at the "New" tier with no staking requirement. As you build a clean track record (and, in the current design, post an optional bond), you unlock higher tiers with better campaigns and faster payouts.
 
 ## Step 3: Browse Campaigns
 
@@ -80,7 +83,7 @@ At the Elite tier, settlement is instant — your commission arrives in ~3 secon
 
 1. **Promote products you've used**: Authentic recommendations convert better than generic promotions
 2. **Match campaigns to your audience**: A DeFi audience wants DeFi campaigns, not random products
-3. **Stake NJORD to upgrade tiers**: Higher tiers unlock better campaigns and faster payouts
+3. **Build your track record to upgrade tiers**: Higher tiers unlock better campaigns and faster payouts
 4. **Track your performance**: Monitor your conversion rates and optimize your promotion strategy
 5. **Build your on-chain reputation**: Consistent, fraud-free performance builds trust in the protocol
 
@@ -97,6 +100,6 @@ Because Njord Protocol only charges a 2.5% protocol fee (compared to 15-30% at t
 ### Related Reading
 
 - [What is Decentralized Affiliate Marketing?](/blog/what-is-decentralized-affiliate-marketing) — understand the bigger picture
-- [NJORD Token: Staking, Governance, and Tier Benefits](/blog/njord-token-staking-governance) — how to upgrade your tier
+- [NJORD token design withdrawn](/blog/njord-token-staking-governance) — notice on the earlier token design
 - [Affiliate Marketing Payment Delays: How Instant Settlement Solves Them](/blog/affiliate-marketing-payment-delays-solved) — why instant payouts matter
 - [For Affiliates](/affiliates) — full affiliate guide with FAQ

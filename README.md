@@ -46,7 +46,7 @@ To be clear about scope: the **shipped product today is human affiliate marketin
 | `@njord/react` | Read hooks work; write hooks (create/fund campaign, register, stake) throw `NotImplementedError` until #1 lands. |
 | `@njord/bridge-sdk` | Stripe/Razorpay webhook handling works; submitting attributions on-chain is **still a mock** ([#2](https://github.com/cryptuon/njord/issues/2)). |
 | `@njord/indexer` | Builds; the program does not emit Anchor events yet, so event indexing is incomplete. |
-| NJORD token, mainnet | Not launched. |
+| Token, mainnet | No token: the earlier NJORD token design has been withdrawn ([notice](documentation/docs/tokenomics.md)). Mainnet is not launched and needs community consensus. |
 ---
 
 ## The Problem with Affiliate Marketing Today
@@ -91,7 +91,6 @@ sequenceDiagram
 - On-chain escrow protects your budget
 - Bonded challenge system for disputed attributions
 - Indexer and dashboard for campaign analytics (in progress)
-- Stake NJORD for up to 50% fee discounts
 
 </td>
 <td width="33%" valign="top">
@@ -110,8 +109,8 @@ sequenceDiagram
 ### For Bridge Operators
 
 - **Earn fees on every transaction** you process
-- Stake NJORD for higher volume tiers
-- Multiple revenue streams (fees + staking + spread)
+- Post an operator bond for higher volume tiers (a design idea; the bond earns no return)
+- Revenue from the bridge fee plus your fiat spread
 - Run infrastructure in any region
 - Bridge SDK and Docker setup (on-chain submission still in progress, see [#2](https://github.com/cryptuon/njord/issues/2))
 
@@ -158,7 +157,6 @@ The escrow, attribution, and payout instructions are the same across all of thes
 | Hold period before payout | **0 to 7 days** (by affiliate tier, or per campaign) |
 | Protocol fee | **2.5%** (set at initialization; reference config) |
 | Bridge fee | **1%** (all tiers) |
-| Planned NJORD supply | **1,000,000,000** (token not launched) |
 
 Solana transaction latency and fees apply to each step. We have not yet published a reproducible end-to-end measurement for Njord; see [#11](https://github.com/cryptuon/njord/issues/11).
 | Affiliate tiers | **4** (New → Verified → Trusted → Elite) |
@@ -176,9 +174,9 @@ flowchart LR
     Contracts --> Escrow["💰 Escrow & Payouts"]
     Contracts --> Fraud["🛡️ Fraud Detection"]
     Contracts --> Gov["🗳️ Governance"]
-    NJORD["🪙 NJORD Token"] --> Gov
-    NJORD --> Bridges
 ```
+
+The earlier NJORD token design has been withdrawn; see [Token design (withdrawn)](documentation/docs/tokenomics.md). Whether Njord ever has a token is for the Cryptuon Research community to decide by consensus.
 
 ---
 
@@ -193,7 +191,7 @@ flowchart LR
 | Start as an affiliate | [For Affiliates →](documentation/docs/for-affiliates.md) |
 | Launch a campaign | [For Companies →](documentation/docs/for-companies.md) |
 | Run a bridge | [For Bridge Operators →](documentation/docs/for-bridge-operators.md) |
-| Understand the token | [Tokenomics →](documentation/docs/tokenomics.md) |
+| Token status | [Token design withdrawn →](documentation/docs/tokenomics.md) |
 
 ---
 

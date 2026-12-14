@@ -1,22 +1,20 @@
 # Stakeholders
 
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn; see [Token design (withdrawn)](tokenomics.md). Where this page gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and bonds earn no return of their own.
+
 The Njord Protocol involves five primary stakeholder groups, each with distinct roles, responsibilities, and incentives.
 
-## Protocol Creators
+## Contributors
 
-The core team responsible for developing and maintaining the Njord Protocol.
+The open-source contributors who develop and maintain the Njord Protocol. Cryptuon Research is community-driven, with no company or legal entity behind it; a DAO will be formed as the community grows.
 
 **Responsibilities:**
 - Design, develop, and deploy Solana smart contracts
 - Maintain the bridge operator SDK and reference implementation
-- Govern protocol upgrades and parameter changes
+- Propose protocol upgrades and parameter changes for community decision
 - Provide documentation and developer support
-- Manage the NJORD token distribution and treasury
 
-**Revenue Model:**
-- Protocol fees (small percentage of campaign spend)
-- Treasury management
-- Ecosystem grants and partnerships
+**Protocol fees** (a small percentage of each commission) go to the protocol treasury account, which funds audits, grants and operations under community governance. Contributors earn only under the same rules as every other contributor. The earlier NJORD token design has been withdrawn; see [Token design (withdrawn)](tokenomics.md).
 
 ---
 
@@ -32,14 +30,13 @@ Bridge operators are the backbone of mainstream adoption. They run infrastructur
 - Facilitates affiliate withdrawals to fiat (optional)
 
 **Requirements:**
-- Stake minimum NJORD tokens (amount set by governance)
+- Post a minimum bond (a design idea; size and asset not final)
 - Run bridge infrastructure using Njord SDK
 - Maintain uptime and service quality SLAs
 - Comply with regional payment regulations (KYC/AML where required)
 
 **Incentives:**
 - Transaction fees from processed payments
-- NJORD staking rewards
 - Revenue share from campaigns processed through their bridge
 
 **Risk & Accountability:**

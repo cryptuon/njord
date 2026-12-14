@@ -1,5 +1,7 @@
 # Fraud Detection & Prevention
 
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn; see [Token design (withdrawn)](tokenomics.md). Where this page gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and bonds earn no return of their own.
+
 This document outlines Njord's incentivized fraud detection system, designed to make fraud economically irrational while rewarding honest participants.
 
 ## Design Principles
@@ -169,7 +171,7 @@ Option A: Automated Resolution
 
 Option B: DAO Vote
   • Complex cases
-  • Staked NJORD holders vote
+  • Bonded resolvers vote
   • Quadratic voting to prevent plutocracy
 
 Option C: Oracle Resolution
@@ -295,7 +297,7 @@ where:
 |----------|--------|
 | <0.5% fraud rate (monthly) | 10% bonus on fees |
 | Catching fraud before submission | Reputation boost |
-| Operating detection infrastructure | Staking reward multiplier |
+| Operating detection infrastructure | Reputation boost |
 | Reporting systemic patterns | Protocol bounty |
 
 ### For Companies

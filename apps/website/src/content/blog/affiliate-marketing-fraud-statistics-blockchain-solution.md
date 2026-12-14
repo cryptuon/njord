@@ -2,10 +2,13 @@
 title: "Affiliate Marketing Fraud: $3.4 Billion Problem, On-Chain Solution"
 description: "Affiliate marketing fraud costs $3.4 billion annually. Learn the latest fraud statistics, how common schemes work, and why blockchain-based tracking is the most effective prevention strategy."
 pubDate: 2026-04-11
+updatedDate: 2026-12-14
 author: "Njord Team"
 tags: ["affiliate-marketing", "fraud-prevention", "blockchain", "security", "industry-analysis"]
 category: "thought-leadership"
 ---
+
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn (see [the notice](/tokenomics)). Where this post gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and a bond earns no return of its own.
 
 **TL;DR:** Affiliate marketing fraud drains an estimated $3.4 billion from the industry every year, with 10-15% of all affiliate-driven conversions being fraudulent. Traditional detection methods fail because they rely on the same centralized networks that profit from inflated conversion numbers. Blockchain-based affiliate tracking solves this structurally: immutable records prevent data manipulation, staking requirements create economic penalties for fraud, and on-chain challenge systems enable real-time dispute resolution. Companies switching to on-chain tracking can expect to eliminate 80-90% of common fraud vectors.
 

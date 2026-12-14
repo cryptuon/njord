@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn; see [Token design (withdrawn)](tokenomics.md). Where this page gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and bonds earn no return of their own.
+
 This document outlines the phased development plan for the Njord Protocol, from initial development through mainnet launch and beyond.
 
 ## Overview
@@ -51,7 +53,7 @@ Foundation       Bridge SDK       Launch Prep      Mainnet          Scale
 | Component | Description | Status |
 |-----------|-------------|--------|
 | Operator Registration | Onboarding bridges | Planned |
-| Staking Vault | NJORD staking | Planned |
+| Bond Vault | Operator bonds | Planned |
 | Reputation System | Score calculation | Planned |
 | Slashing Handler | Penalty enforcement | Planned |
 
@@ -66,13 +68,11 @@ Foundation       Bridge SDK       Launch Prep      Mainnet          Scale
 
 | Component | Description | Status |
 |-----------|-------------|--------|
-| NJORD SPL Token | Token creation | Planned |
-| Staking Rewards | Distribution logic | Planned |
 | Governance Hooks | Voting integration | Planned |
 
+The earlier NJORD token design has been withdrawn; see [Token design (withdrawn)](tokenomics.md). Any token is for the community to decide by consensus.
+
 **Technical Milestones:**
-- [ ] Deploy SPL token
-- [ ] Implement staking reward distribution
 - [ ] Build governance voting mechanism
 
 #### 1.4 SDK (TypeScript)
@@ -133,7 +133,7 @@ Foundation       Bridge SDK       Launch Prep      Mainnet          Scale
 **Commands:**
 ```bash
 njord bridge init        # Initialize bridge config
-njord bridge stake       # Stake NJORD tokens
+njord bridge stake       # Post operator bond
 njord bridge unstake     # Begin unbonding
 njord bridge status      # Check bridge health
 njord bridge logs        # View recent activity
@@ -211,12 +211,11 @@ njord bridge logs        # View recent activity
 
 ### Deliverables
 
-#### 4.1 Token Launch
+#### 4.1 Community consensus
 
 **Activities:**
-- [ ] Token Generation Event (TGE)
-- [ ] DEX liquidity provision (Raydium, Orca)
-- [ ] Initial staking activation
+- [ ] Community consensus on mainnet (no token is planned; the earlier NJORD token design has been withdrawn)
+- [ ] Bond activation
 - [ ] Governance activation
 
 #### 4.2 Mainnet Deployment
@@ -356,7 +355,6 @@ njord bridge logs        # View recent activity
 | Low adoption | Partnership program, marketing |
 | Regulatory challenges | Compliance-first bridge design |
 | Solana congestion | Priority fees, transaction optimization |
-| Token price volatility | Real utility, buyback mechanism |
 
 ---
 

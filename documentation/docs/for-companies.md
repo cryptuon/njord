@@ -64,12 +64,8 @@ Simple, transparent fees on successful conversions only:
 | Bridge fee (1% of commission) | -$0.10 |
 | **Affiliate receives** | **$9.65** |
 
-!!! tip "Stake NJORD for fee discounts"
-    | Stake | Discount |
-    |-------|----------|
-    | 5,000 NJORD | 10% off protocol fees |
-    | 25,000 NJORD | 25% off |
-    | 100,000 NJORD | 50% off |
+!!! note "No token, no holder discounts"
+    The fee is the same for every campaign. The earlier NJORD token design has been withdrawn; see [Token design (withdrawn)](tokenomics.md).
 
 ---
 
@@ -117,4 +113,4 @@ Simple, transparent fees on successful conversions only:
 - [How It Works](how-it-works.md) — Full protocol flow
 - [For Affiliates](for-affiliates.md) — Understanding your affiliates
 - [Fraud Protection](fraud-protection.md) — Built-in safety mechanisms
-- [Tokenomics](tokenomics.md) — Fee discounts through staking
+- [Token design (withdrawn)](tokenomics.md) — Notice on the earlier NJORD token design

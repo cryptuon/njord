@@ -4,7 +4,7 @@
       <h1 class="section-title mb-4">Power the Future of Affiliate Marketing</h1>
       <p class="section-subtitle mx-auto">
         Bridge operators are the backbone of mainstream adoption. Run payment infrastructure,
-        earn fees, and stake NJORD tokens for higher tiers.
+        earn fees, and post a larger bond for higher tiers.
       </p>
     </div>
 
@@ -51,12 +51,12 @@
     <div class="mb-20">
       <h2 class="text-2xl font-bold text-white text-center mb-10">Bridge Operator Tiers</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div v-for="tier in bridgeTiers" :key="tier.name" class="card-hover">
+        <div v-for="(tier, i) in bridgeTiers" :key="tier.name" class="card-hover">
           <span class="badge mb-4" :class="`badge-${tier.color}`">{{ tier.name }}</span>
           <div class="space-y-3 text-sm">
             <div class="flex justify-between">
-              <span class="text-gray-400">Min Stake</span>
-              <span class="text-white font-medium">{{ tier.stake.toLocaleString() }} NJORD</span>
+              <span class="text-gray-400">Min Bond</span>
+              <span class="text-white font-medium">{{ i === 0 ? 'Base bond' : `${tier.stake / bridgeTiers[0].stake}× base` }}</span>
             </div>
             <div class="flex justify-between">
               <span class="text-gray-400">Daily Volume</span>
@@ -75,11 +75,6 @@
           <h3 class="text-white font-semibold mb-2">Attribution Fees</h3>
           <p class="text-gray-400 text-sm">1% of commissions processed through your bridge. Higher volume = higher revenue.</p>
           <p class="text-njord-400 text-xs mt-2">Example: $1M monthly volume = $10,000 revenue</p>
-        </div>
-        <div class="card-hover">
-          <h3 class="text-white font-semibold mb-2">Staking Rewards</h3>
-          <p class="text-gray-400 text-sm">Pro-rata share of protocol inflation rewards based on your stake amount.</p>
-          <p class="text-njord-400 text-xs mt-2">Rewards distributed from 30% of protocol fees</p>
         </div>
         <div class="card-hover">
           <h3 class="text-white font-semibold mb-2">Conversion Spread</h3>
@@ -122,7 +117,7 @@ import { BRIDGE_TIERS } from '@/config/constants'
 const bridgeTiers = BRIDGE_TIERS
 
 const setupSteps = [
-  { title: 'Stake NJORD Tokens', desc: 'Acquire and stake minimum 10,000 NJORD tokens to register as a bridge operator.' },
+  { title: 'Post an Operator Bond', desc: 'Post the Bronze-tier operator bond to register as a bridge operator. Bond sizes are a design idea, not final, and a bond earns no return.' },
   { title: 'Set Up Infrastructure', desc: 'Deploy the bridge SDK on your server. Docker images are available for easy deployment.' },
   { title: 'Integrate Payment Provider', desc: 'Connect Stripe, Razorpay, or other payment providers supported in your region.' },
   { title: 'Configure & Register', desc: 'Set your fees, region, and supported payment methods. Register with the protocol on-chain.' },

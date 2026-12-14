@@ -48,11 +48,11 @@ This document describes the technical architecture of the Njord Protocol, includ
 │  │  └────────────┘ └────────────┘ └────────────┘ └────────────────────┘ │  │
 │  └──────────────────────────────────────────────────────────────────────┘  │
 │  ┌──────────────────────────────────────────────────────────────────────┐  │
-│  │                        TOKEN PROGRAM (NJORD)                          │  │
-│  │  ┌────────────┐ ┌────────────┐ ┌────────────┐                        │  │
-│  │  │   Mint     │ │  Staking   │ │ Governance │                        │  │
-│  │  │  Control   │ │   Rewards  │ │   Voting   │                        │  │
-│  │  └────────────┘ └────────────┘ └────────────┘                        │  │
+│  │                     TOKEN PROGRAM (WITHDRAWN)                         │  │
+│  │  The earlier NJORD token design has been withdrawn; any token is      │  │
+│  │  for the community to decide by consensus.                            │  │
+│  │                                                                       │  │
+│  │                                                                       │  │
 │  └──────────────────────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -251,15 +251,9 @@ pub enum BridgeStatus {
 
 ---
 
-### 3. Token Program (NJORD)
+### 3. Token Program (withdrawn)
 
-SPL token with additional staking and governance features.
-
-**Features:**
-- Standard SPL token operations
-- Staking rewards distribution
-- Governance voting weight
-- Fee collection and distribution
+The earlier NJORD token design has been withdrawn; see [Token design (withdrawn)](tokenomics.md). Whether Njord ever has a token is for the Cryptuon Research community to decide by consensus. Protocol fees go to the protocol treasury account.
 
 ---
 

@@ -135,7 +135,7 @@ pnpm init:devnet
 - [ ] Smart contract audit completed
 - [ ] All tests passing (`pnpm test`)
 - [ ] Mainnet deployer funded with ~7 SOL
-- [ ] NJORD token mint created
+- [ ] Community consensus on mainnet reached (no token is planned; the earlier NJORD token design has been withdrawn)
 - [ ] Treasury multi-sig configured
 - [ ] GitHub secrets configured
 - [ ] Team approval obtained
@@ -193,7 +193,7 @@ pnpm init:devnet
 
 ```bash
 # Update scripts/init-protocol.ts with:
-# - Actual NJORD token mint address
+# - Stake mint address (only if the community decides on one; no token is planned)
 # - Treasury multi-sig address
 
 pnpm init:mainnet
@@ -206,7 +206,7 @@ pnpm init:mainnet
 | Protocol Fee | 2.5% (250 bps) | 2.5% (250 bps) | Fee on attributions |
 | Min Challenge Bond | 100 USDC | 100 USDC | Minimum to challenge |
 | Treasury | Deployer | Multi-sig | Fee recipient |
-| NJORD Mint | Placeholder | TBD | Governance token |
+| Stake mint | Placeholder | Not decided | Bond asset; no token is planned |
 
 ---
 

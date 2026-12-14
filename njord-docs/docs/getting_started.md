@@ -1,5 +1,7 @@
 # Getting Started
 
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn; see [Token design (withdrawn)](tokenomics.md). Where this page gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and bonds earn no return of their own.
+
 This guide walks you through getting started with the Njord Protocol based on your role: Company, Affiliate, Bridge Operator, or Developer.
 
 ## Prerequisites by Role
@@ -10,7 +12,7 @@ This guide walks you through getting started with the Njord Protocol based on yo
 | Company (Fiat) | None | None | Basic |
 | Affiliate (Crypto) | Solana wallet | SOL for fees | Basic |
 | Affiliate (Fiat) | None | None | Basic |
-| Bridge Operator | Solana wallet | NJORD stake + SOL | Advanced |
+| Bridge Operator | Solana wallet | Operator bond + SOL | Advanced |
 | Developer | Solana wallet | SOL for testing | Advanced |
 
 ---
@@ -145,7 +147,7 @@ This guide walks you through getting started with the Njord Protocol based on yo
   - Understanding of payment gateway integration
 
 - **Financial:**
-  - NJORD tokens for staking (minimum set by governance)
+  - An operator bond (a design idea; size and asset not final)
   - SOL for transaction fees
   - Liquidity for settlements
 
@@ -156,7 +158,7 @@ This guide walks you through getting started with the Njord Protocol based on yo
 
 ### Setup Steps
 
-1. **Stake NJORD Tokens**
+1. **Post an Operator Bond**
    ```bash
    # Using Njord CLI
    njord bridge stake --amount 10000 --wallet <your-wallet>
@@ -213,8 +215,6 @@ njord bridge status --address <your-bridge>
 # View processed transactions
 njord bridge transactions --limit 100
 
-# Check staking rewards
-njord bridge rewards --address <your-bridge>
 ```
 
 ---
@@ -304,7 +304,6 @@ await client.recordAttribution({
 |----------|-------|
 | RPC | `https://api.mainnet-beta.solana.com` |
 | Program ID | `NjordXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX` |
-| NJORD Token | `NJORDXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX` |
 | Explorer | `https://solscan.io` |
 
 ### Devnet (Testing)

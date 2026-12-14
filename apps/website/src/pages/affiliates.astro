@@ -6,10 +6,10 @@ const title = 'Njord for Affiliates | Earn Crypto Commissions on Solana'
 const description = 'Join Njord Protocol as an affiliate marketer. Browse campaigns, share tracking links, and earn instant USDC/SOL commissions settled on Solana in seconds. No middlemen, no delays.'
 
 const tiers = [
-  { name: 'New', stake: 0, holdDays: 7, access: 'Open campaigns only', color: 'gray' },
-  { name: 'Verified', stake: 100, holdDays: 3, access: 'Standard campaigns', color: 'blue' },
-  { name: 'Trusted', stake: 1000, holdDays: 1, access: 'Premium campaigns', color: 'purple' },
-  { name: 'Elite', stake: 10000, holdDays: 0, access: 'All campaigns, real-time settlement', color: 'amber' },
+  { name: 'New', bond: 'None', holdDays: 7, access: 'Open campaigns only', color: 'gray' },
+  { name: 'Verified', bond: 'Small', holdDays: 3, access: 'Standard campaigns', color: 'blue' },
+  { name: 'Trusted', bond: 'Medium', holdDays: 1, access: 'Premium campaigns', color: 'purple' },
+  { name: 'Elite', bond: 'Large', holdDays: 0, access: 'All campaigns, real-time settlement', color: 'amber' },
 ]
 
 const affiliateTypes = [
@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     question: 'How fast do I get paid as a Njord affiliate?',
-    answer: 'Payment speed depends on your affiliate tier. Elite affiliates (staking 10,000 NJORD) receive real-time settlement in about 3 seconds. Trusted affiliates have a 1-day hold period, Verified affiliates have 3 days, and New affiliates have a 7-day hold. You can upgrade your tier by staking more NJORD tokens.',
+    answer: 'Payment speed depends on your affiliate tier. Elite affiliates have no hold period. Trusted affiliates have a 1-day hold period, Verified affiliates have 3 days, and New affiliates have a 7-day hold. You move up tiers by building a clean track record (and, in the current design, posting an optional bond). The earlier NJORD token design has been withdrawn; see https://njord.cryptuon.com/tokenomics.',
   },
   {
     question: 'Do I need a crypto wallet to be an affiliate?',
@@ -105,8 +105,8 @@ const jsonLd = [
             </div>
             <dl class="space-y-3 text-sm">
               <div class="flex justify-between">
-                <dt class="text-gray-400">Stake Required</dt>
-                <dd class="text-white font-medium">{tier.stake === 0 ? 'None' : `${tier.stake.toLocaleString()} NJORD`}</dd>
+                <dt class="text-gray-400">Bond (design idea)</dt>
+                <dd class="text-white font-medium">{tier.bond}</dd>
               </div>
               <div class="flex justify-between">
                 <dt class="text-gray-400">Hold Period</dt>

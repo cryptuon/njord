@@ -23,11 +23,13 @@ theme:
     - content.tabs.link
     - toc.integrate
 
+not_in_nav: |
+  tokenomics.md
+
 nav:
   - Home: index.md
   - Docs:
       - How It Works: how-it-works.md
-      - Tokenomics: tokenomics.md
       - Fraud Protection: fraud-protection.md
       - Roadmap: roadmap.md
       - FAQ: faq.md

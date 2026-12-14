@@ -2,10 +2,13 @@
 title: "Smart Contract Affiliate Marketing: The Complete Guide"
 description: "Learn how smart contracts replace traditional affiliate networks. A complete guide to escrow, attribution, settlement, and dispute resolution on the blockchain."
 pubDate: 2026-04-05
+updatedDate: 2026-12-14
 author: "Njord Team"
 tags: ["smart-contracts", "affiliate-marketing", "blockchain", "guide", "solana"]
 category: "guide"
 ---
+
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn (see [the notice](/tokenomics)). Where this post gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and a bond earns no return of its own.
 
 **TL;DR:** Smart contracts can replace every core function of a traditional affiliate network — escrow, tracking, attribution, commission calculation, settlement, and dispute resolution — with transparent, automated, on-chain logic. This guide explains how smart contract affiliate marketing works from the ground up, walking through the complete lifecycle of a campaign on Njord Protocol. Whether you are a developer evaluating the technology or a marketer exploring alternatives to traditional networks, this is the comprehensive resource.
 
@@ -124,7 +127,7 @@ There is no merchant validation step (the conversion is either valid per the sma
 
 ### Hold Periods for Risk Management
 
-The one exception to instant settlement is the tier-based hold period for newer affiliates. Njord Protocol implements a [reputation-based tier system](/tokenomics) where affiliates stake NJORD tokens to access higher tiers with shorter hold periods:
+The one exception to instant settlement is the tier-based hold period for newer affiliates. Njord Protocol implements a [reputation-based tier system](/affiliates) where affiliates stake NJORD tokens to access higher tiers with shorter hold periods:
 
 | Tier | NJORD Staked | Maximum Hold Period |
 |---|---|---|

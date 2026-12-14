@@ -23,8 +23,7 @@ const companySteps = [
 ]
 
 const bridgeSteps = [
-  { title: 'Acquire NJORD Tokens', desc: 'Purchase at least 10,000 NJORD tokens from a DEX (Raydium, Orca) to meet the minimum Bronze tier stake requirement.' },
-  { title: 'Stake Your Tokens', desc: 'Stake NJORD tokens using the CLI or dashboard. This registers you as a bridge operator on-chain.' },
+  { title: 'Post an Operator Bond', desc: 'Post the Bronze-tier operator bond (devnet only; bond sizes are a design idea, not final). This registers you as a bridge operator on-chain. There is no token: the earlier NJORD token design has been withdrawn.' },
   { title: 'Set Up Infrastructure', desc: 'Clone the bridge SDK, configure your environment, and deploy using Docker. Install PostgreSQL and Redis.' },
   { title: 'Integrate Payment Provider', desc: 'Connect your Stripe, Razorpay, or other payment gateway API keys. Configure webhook endpoints.' },
   { title: 'Register On-Chain', desc: 'Submit your bridge metadata (name, region, supported payment methods) to appear in the bridge directory.' },
@@ -121,7 +120,7 @@ const jsonLd = {
         <h3 class="text-white font-semibold mb-4">What You'll Need</h3>
         <div class="grid sm:grid-cols-2 gap-3 text-sm">
           <div class="flex gap-2 text-gray-300"><span class="text-njord-400">&#10003;</span> Server infrastructure</div>
-          <div class="flex gap-2 text-gray-300"><span class="text-njord-400">&#10003;</span> NJORD tokens for staking (min 10,000)</div>
+          <div class="flex gap-2 text-gray-300"><span class="text-njord-400">&#10003;</span> An operator bond (size not final)</div>
           <div class="flex gap-2 text-gray-300"><span class="text-njord-400">&#10003;</span> Payment provider account (Stripe, etc.)</div>
           <div class="flex gap-2 text-gray-300"><span class="text-njord-400">&#10003;</span> Node.js/TypeScript experience</div>
         </div>

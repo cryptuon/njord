@@ -60,7 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Planned
 
 - Mainnet deployment (pending audit)
-- NJORD token launch
+- No token is planned: the earlier NJORD token design has been withdrawn, and any token is for the community to decide by consensus
 - Multi-sig treasury setup
 - Additional bridge operator features
 - Enhanced fraud detection ML models

@@ -2,10 +2,13 @@
 title: "Web3 Affiliate Marketing Platforms Compared: Njord, Attrace, ShareMint, and More"
 description: "An honest comparison of the top web3 affiliate marketing platforms in 2025. Compare fees, settlement speed, blockchain, and features across Njord, Attrace, ShareMint, RefToken, and more."
 pubDate: 2026-04-07
+updatedDate: 2026-12-14
 author: "Njord Team"
 tags: ["affiliate-marketing", "web3", "comparison", "blockchain", "defi"]
 category: "guide"
 ---
+
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn (see [the notice](/tokenomics)). Where this post gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and a bond earns no return of its own.
 
 **TL;DR:** The web3 affiliate marketing space now has several competing protocols, each with different trade-offs in fees, speed, chain support, and maturity. Njord Protocol offers the lowest fees (2.5%) and fastest settlement (~3 seconds on Solana) with a full-stack approach covering escrow, tracking, attribution, and fraud protection. Attrace pioneered referral-layer infrastructure on its own chain. ShareMint covers the most chains but focuses narrowly on NFT and token launches. This guide breaks down every major platform so you can pick the right one for your use case.
 
@@ -37,7 +40,7 @@ Each has a different philosophy, technical architecture, and target audience. Le
 | **Blockchain** | Solana | Custom chain | EVM + Solana | Ethereum | EVM chains | EVM chains |
 | **Protocol fee** | 2.5% | Variable | Variable | ~5-10% | DAO-set | Variable |
 | **Settlement speed** | ~3 seconds | Minutes | Chain-dependent | 12-15 sec+ | Chain-dependent | Chain-dependent |
-| **Token** | NJORD (staking, tiers, governance) | ATTR | SMINT | None active | Governance token | None |
+| **Token** | None (earlier NJORD design withdrawn) | ATTR | SMINT | None active | Governance token | None |
 | **Tracking method** | On-chain PDAs | On-chain oracles | On-chain + off-chain hybrid | On-chain | Hybrid | On-chain |
 | **Smart contract escrow** | Yes | No (referral layer) | Partial | Yes | Yes | No |
 | **Fraud protection** | Challenge system + stake slashing | Oracle validation | Basic verification | Limited | Community moderation | Basic verification |
@@ -53,7 +56,7 @@ Njord takes the most comprehensive approach in the space. Rather than building j
 
 Built on Solana, it benefits from ~3-second finality and transaction costs under $0.001. The 2.5% protocol fee is the lowest in the category — significantly below both traditional networks (15-30%) and most competing protocols.
 
-The [NJORD token](/staking) powers a tier system (New, Verified, Trusted, Elite) that creates reputation signals without centralized gatekeeping. The [challenge system](/fraud-protection) allows any participant to flag suspicious conversions, with stake slashing providing economic penalties for fraud.
+A [tier system](/affiliates) (New, Verified, Trusted, Elite) that creates reputation signals without centralized gatekeeping. The [challenge system](/fraud-protection) allows any participant to flag suspicious conversions, with stake slashing providing economic penalties for fraud.
 
 **Best for:** Projects that want a full affiliate marketing infrastructure with low fees, fast settlement, and built-in fraud protection.
 

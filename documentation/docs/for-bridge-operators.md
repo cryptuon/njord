@@ -30,14 +30,14 @@ flowchart TD
 
 ## Bridge Tiers
 
-Higher stakes unlock higher volume limits and better routing priority.
+In the current design, a larger operator bond unlocks higher volume limits and better routing priority. Bond sizes and the bond asset are not final, and a bond earns no return of its own. The earlier NJORD token design has been withdrawn; see [Token design (withdrawn)](tokenomics.md).
 
-| Tier | Min Stake | Daily Volume Cap | Fraud Tolerance |
+| Tier | Min Bond | Daily Volume Cap | Fraud Tolerance |
 |------|-----------|-----------------|-----------------|
-| **Bronze** | 10,000 NJORD | $10,000 | < 2% dispute rate |
-| **Silver** | 50,000 NJORD | $100,000 | < 1% dispute rate |
-| **Gold** | 200,000 NJORD | $1,000,000 | < 0.5% dispute rate |
-| **Platinum** | 500,000 NJORD | Unlimited | < 0.25% dispute rate |
+| **Bronze** | Base bond | $10,000 | < 2% dispute rate |
+| **Silver** | 5× base | $100,000 | < 1% dispute rate |
+| **Gold** | 20× base | $1,000,000 | < 0.5% dispute rate |
+| **Platinum** | 50× base | Unlimited | < 0.25% dispute rate |
 
 ---
 
@@ -46,7 +46,6 @@ Higher stakes unlock higher volume limits and better routing priority.
 | Stream | Description | Example |
 |--------|-------------|---------|
 | **Attribution Fees** | 1% of commissions processed through your bridge | $1M monthly volume = **$10,000/month** |
-| **Staking Rewards** | Pro-rata share of protocol inflation rewards | 30% of protocol fees distributed to stakers |
 | **Conversion Spread** | Your fiat-to-crypto conversion rate (typically 0.5–2%) | $100 converted = $0.50–$2.00 |
 | **Withdrawal Fees** | Per-withdrawal or percentage when affiliates cash out | $1 flat or 0.5% per withdrawal |
 
@@ -56,11 +55,11 @@ Higher stakes unlock higher volume limits and better routing priority.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Registered: Stake NJORD tokens
+    [*] --> Registered: Post operator bond
     Registered --> Active: Pass health checks
     Active --> Active: Process attributions
     Active --> Suspended: Exceed fraud tolerance
-    Active --> Unbonding: Request unstake
+    Active --> Unbonding: Request bond withdrawal
     Suspended --> Active: Cool down + remediate
     Suspended --> Banned: Repeated violations
     Unbonding --> [*]: 7-day unbonding complete
@@ -74,19 +73,19 @@ stateDiagram-v2
 ### Prerequisites
 
 - **Technical**: Server infrastructure, Node.js/TypeScript experience, payment gateway integration knowledge
-- **Financial**: NJORD tokens for staking (min 10,000), SOL for transaction fees, settlement liquidity
+- **Financial**: An operator bond (size and asset not final), SOL for transaction fees, settlement liquidity
 - **Legal**: Business entity, payment processor relationships, local compliance
 
 ### Steps
 
-1. **Acquire & stake NJORD tokens** — Purchase from a DEX (Raydium, Orca) and stake to register as a bridge operator
+1. **Post a bond** — Register as a bridge operator with an operator bond (devnet only; bond sizes are not final)
 2. **Deploy infrastructure** — Clone the bridge SDK, configure environment, deploy with Docker
 3. **Integrate payment provider** — Connect Stripe, Razorpay, or other local gateway API keys
 4. **Configure & register** — Set your fees, region, and supported payment methods; register on-chain
 5. **Start processing** — Begin handling attribution events; monitor your dashboard for volume and reputation
 
 !!! warning "Strict liability"
-    Bridges are slashed for any fraudulent attribution they submit, regardless of intent. Invest in detection infrastructure to protect your stake. See [Fraud Protection](fraud-protection.md) for details.
+    Bridges are slashed for any fraudulent attribution they submit, regardless of intent. Invest in detection infrastructure to protect your bond. See [Fraud Protection](fraud-protection.md) for details.
 
 ---
 
@@ -114,7 +113,7 @@ stateDiagram-v2
 
 ## Related Pages
 
-- [Tokenomics](tokenomics.md) — Staking economics and rewards
+- [Token design (withdrawn)](tokenomics.md) — Notice on the earlier NJORD token design
 - [Fraud Protection](fraud-protection.md) — Detection requirements and slashing
 - [How It Works](how-it-works.md) — Full protocol flow
 - [Roadmap](roadmap.md) — Bridge infrastructure development timeline

@@ -21,7 +21,6 @@
           <h4 class="text-white font-semibold mb-4">Protocol</h4>
           <div class="space-y-2">
             <router-link to="/how-it-works" class="block text-gray-500 hover:text-gray-300 text-sm transition-colors">How It Works</router-link>
-            <router-link to="/tokenomics" class="block text-gray-500 hover:text-gray-300 text-sm transition-colors">Tokenomics</router-link>
             <router-link to="/fraud-protection" class="block text-gray-500 hover:text-gray-300 text-sm transition-colors">Fraud Protection</router-link>
             <router-link to="/roadmap" class="block text-gray-500 hover:text-gray-300 text-sm transition-colors">Roadmap</router-link>
           </div>

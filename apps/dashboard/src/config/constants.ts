@@ -30,7 +30,6 @@ export const LEARN_LINKS = [
   { name: 'For Affiliates', path: '/affiliates' },
   { name: 'For Companies', path: '/companies' },
   { name: 'For Bridges', path: '/bridges' },
-  { name: 'Tokenomics', path: '/tokenomics' },
   { name: 'Fraud Protection', path: '/fraud-protection' },
   { name: 'Roadmap', path: '/roadmap' },
 ] as const

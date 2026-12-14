@@ -2,10 +2,13 @@
 title: "Why Affiliate Payments Take 30-90 Days (And How Smart Contracts Fix It)"
 description: "Affiliate payment delays cost publishers billions in lost cash flow. Learn why networks pay NET-30 to NET-90 and how smart contract escrow enables 3-second settlement."
 pubDate: 2026-04-03
+updatedDate: 2026-12-14
 author: "Njord Team"
 tags: ["affiliate-payments", "payment-delays", "smart-contracts", "cash-flow", "affiliate-marketing"]
 category: "thought-leadership"
 ---
+
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn (see [the notice](/tokenomics)). Where this post gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and a bond earns no return of its own.
 
 **TL;DR:** Most affiliate networks pay commissions 30 to 90 days after a sale. This is not a technical limitation — it is a business model. Networks hold funds to earn float interest, buffer against chargebacks, and maintain leverage over affiliates. Smart contract escrow flips this model: funds are locked upfront when a campaign launches and released automatically when conversions are verified. On Njord Protocol, settlement takes approximately 3 seconds on Solana. No invoices, no payment thresholds, no waiting.
 
@@ -148,7 +151,7 @@ Njord Protocol addresses this through three mechanisms:
 
 2. **On-chain challenge system.** Any participant can flag a suspicious conversion during the hold period. Challenges are resolved transparently on-chain rather than unilaterally by the network.
 
-3. **Staking as skin in the game.** Affiliates who stake [NJORD tokens](/tokenomics) to reach higher tiers have a financial incentive to behave honestly. Fraudulent behavior puts their staked tokens at risk.
+3. **Staking as skin in the game.** Affiliates who post a bond to reach higher tiers have a financial incentive to behave honestly. Fraudulent behavior puts their staked tokens at risk.
 
 This is not a naive "trust everyone" model. It is a calibrated risk management system that replaces blanket delays with data-driven hold periods and cryptographic accountability.
 
@@ -176,4 +179,4 @@ The technology for instant affiliate settlement exists today, running on Solana 
 
 ---
 
-*Stop waiting 60 days for your commissions. See how Njord Protocol's instant settlement works: [For Affiliates](/affiliates) | [How It Works](/how-it-works) | [Staking & Tiers](/tokenomics)*
+*Stop waiting 60 days for your commissions. See how Njord Protocol's instant settlement works: [For Affiliates](/affiliates) | [How It Works](/how-it-works) | [Token design (withdrawn)](/tokenomics)*

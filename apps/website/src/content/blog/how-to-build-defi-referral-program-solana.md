@@ -2,10 +2,13 @@
 title: "How to Build a DeFi Referral Program on Solana"
 description: "A practical guide to building on-chain referral programs for DeFi projects on Solana. Covers architecture, reward structures, Sybil resistance, and using Njord Protocol as infrastructure."
 pubDate: 2026-04-09
+updatedDate: 2026-12-14
 author: "Njord Team"
 tags: ["solana", "defi", "referral-program", "tutorial", "development"]
 category: "tutorial"
 ---
+
+> **Updated December 2026:** The earlier NJORD token design has been withdrawn (see [the notice](/tokenomics)). Where this post gives stake amounts in NJORD, read them as historical design figures for slashable bonds: bond sizes and the bond asset are not final, and a bond earns no return of its own.
 
 **TL;DR:** DeFi projects spend millions on user acquisition, yet most lack structured referral programs. Building one on Solana gives you on-chain attribution, instant reward distribution, and Sybil resistance through staking mechanics. You can build from scratch using PDAs for referral tracking and SPL token transfers for rewards, or use Njord Protocol as ready-made infrastructure to skip months of development. This guide covers the architecture, reward design, and common pitfalls for both approaches.
 

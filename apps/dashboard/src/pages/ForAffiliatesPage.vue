@@ -33,14 +33,14 @@
       <h2 class="section-title text-center mb-4">Affiliate Tier System</h2>
       <p class="section-subtitle mx-auto text-center mb-10">Build your reputation over time to unlock faster settlements and premium campaigns</p>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div v-for="tier in tiers" :key="tier.name" class="card-hover">
+        <div v-for="(tier, i) in tiers" :key="tier.name" class="card-hover">
           <div class="flex items-center gap-2 mb-4">
             <span class="badge" :class="`badge-${tier.color}`">{{ tier.name }}</span>
           </div>
           <div class="space-y-3 text-sm">
             <div class="flex justify-between">
-              <span class="text-gray-400">Stake Required</span>
-              <span class="text-white font-medium">{{ tier.stake === 0 ? 'None' : `${tier.stake.toLocaleString()} NJORD` }}</span>
+              <span class="text-gray-400">Bond (design idea)</span>
+              <span class="text-white font-medium">{{ ['None', 'Small', 'Medium', 'Large'][i] }}</span>
             </div>
             <div class="flex justify-between">
               <span class="text-gray-400">Hold Period</span>

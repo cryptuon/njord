@@ -24,7 +24,7 @@ Njord is a decentralized affiliate marketing protocol built on **Solana**, desig
 
 3. **Real-time Settlement**: Solana's ~400ms block times enable near-instant commission attribution and payouts.
 
-4. **Open Participation**: Anyone can become a bridge operator by staking NJORD tokens and running the bridge infrastructure.
+4. **Open Participation**: Anyone can become a bridge operator by posting a bond and running the bridge infrastructure.
 
 ### How It Works
 
@@ -65,15 +65,13 @@ Njord is a decentralized affiliate marketing protocol built on **Solana**, desig
 
 **Njord Protocol**: The on-chain smart contracts and SDK that power decentralized affiliate marketing.
 
-**NJORD Token**: The native protocol token used for staking, governance, and bridge operator incentives.
-
 **Company**: Any business entity launching affiliate marketing campaigns through the protocol.
 
 **Affiliate**: An individual or entity promoting products/services and earning commissions.
 
 **End Customer**: The consumer who purchases or engages through affiliate links.
 
-**Bridge Operator**: An independent entity running fiat on/off ramp infrastructure, staking NJORD tokens to participate.
+**Bridge Operator**: An independent entity running fiat on/off ramp infrastructure, posting a bond to participate.
 
 **Campaign**: A marketing initiative with defined budget, commission rates, and attribution rules, deployed as an on-chain program.
 
@@ -90,7 +88,7 @@ Njord is a decentralized affiliate marketing protocol built on **Solana**, desig
 | [Stakeholders](stakeholders.md) | Roles and responsibilities of all participants |
 | [Protocol Flow](protocol_flow.md) | End-to-end transaction and attribution flow |
 | [Architecture](architecture.md) | Technical system design |
-| [Tokenomics](tokenomics.md) | NJORD token utility and bridge economics |
+| [Token design (withdrawn)](tokenomics.md) | Notice: the earlier NJORD token design has been withdrawn |
 | [Fraud Detection](fraud_detection.md) | Incentivized fraud prevention system |
 | [Roadmap](roadmap.md) | Development phases and milestones |
 | [Getting Started](getting_started.md) | Setup guides for each participant type |

@@ -31,7 +31,7 @@ Njord's roadmap therefore has two tracks that share one codebase:
 - Campaign registry, affiliate registry, attribution engine, escrow manager, bridge registry, and governance instructions implemented.
 - `@njord/sdk` (TypeScript) with PDA derivation and account fetching; `@njord/react`, `@njord/bridge-sdk`, `@njord/indexer` packages present.
 - 225 TypeScript unit tests run in CI (`pnpm test`); the Anchor integration suite in `tests/njord.ts` is not yet run in CI ([#4](https://github.com/cryptuon/njord/issues/4)). MIT-licensed; upgradeable program.
-- **Not yet:** mainnet deployment, security audit, live NJORD token, production monitoring. Devnet USDC is a faucet mint, not the canonical mainnet USDC.
+- **Not yet:** mainnet deployment, security audit, production monitoring. There is no token: the earlier NJORD token design has been withdrawn, and whether Njord ever has one is for the community to decide by consensus. Devnet USDC is a faucet mint, not the canonical mainnet USDC.
 
 ---
 
@@ -95,7 +95,7 @@ Deploying the existing program to mainnet is one command (`anchor deploy --provi
 
 ### Minimum viable mainnet (the truly cheapest cut)
 
-If budget is the hard constraint, the smallest deployable slice is: **audited escrow + attribution + payout, mainnet USDC, multi-sig upgrade authority, and monitoring** — governance token, staking rewards, and bridge fiat ramps can all follow later. That slice is a working agent-payable settlement leg, and it is the cheapest thing that can safely hold real money.
+If budget is the hard constraint, the smallest deployable slice is: **audited escrow + attribution + payout, mainnet USDC, multi-sig upgrade authority, and monitoring** — bridge fiat ramps can follow later, and any token is a separate community decision, not a mainnet prerequisite. That slice is a working agent-payable settlement leg, and it is the cheapest thing that can safely hold real money.
 
 ---
 

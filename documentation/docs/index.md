@@ -27,7 +27,6 @@ flowchart TD
 | **Campaign Owner** | Launch transparent, results-driven campaigns | [For Companies](for-companies.md) |
 | **Affiliate** | Earn commissions promoting products I believe in | [For Affiliates](for-affiliates.md) |
 | **Bridge Operator** | Run payment infrastructure and earn fees | [For Bridge Operators](for-bridge-operators.md) |
-| **Investor** | Understand the token economics | [Tokenomics](tokenomics.md) |
 
 ---
 
@@ -49,8 +48,7 @@ flowchart TD
 | **Campaign** | A marketing initiative with defined budget, commission rates, and attribution rules deployed on-chain |
 | **Attribution** | The on-chain record tracking which affiliate drove a specific customer action |
 | **Escrow** | Smart contract-held funds that automatically distribute to affiliates on verified conversions |
-| **Bridge Operator** | An independent entity running fiat payment infrastructure, staking NJORD tokens to participate |
-| **NJORD Token** | The protocol's utility and governance token used for staking, voting, and fee discounts |
+| **Bridge Operator** | An independent entity running fiat payment infrastructure, posting a bond to participate |
 | **Settlement** | The process of releasing commission from escrow to the affiliate's wallet |
 | **Challenge** | A dispute mechanism where participants can contest suspicious attributions by posting a bond |
 
@@ -59,7 +57,7 @@ flowchart TD
 ## Quick Links
 
 - [How It Works](how-it-works.md) — Step-by-step protocol flow
-- [Tokenomics](tokenomics.md) — Token distribution, utility, and economics
+- [Token design (withdrawn)](tokenomics.md) — The earlier NJORD token design has been withdrawn
 - [Fraud Protection](fraud-protection.md) — Trust and safety mechanisms
 - [Roadmap](roadmap.md) — Development phases and milestones
 - [FAQ](faq.md) — Frequently asked questions

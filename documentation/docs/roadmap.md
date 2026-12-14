@@ -30,12 +30,11 @@ flowchart LR
 **Focus:** Core protocol development on Solana
 
 - [x] Campaign Registry — create, fund, and manage campaigns
-- [x] Affiliate Registry — registration, tier system, staking
+- [x] Affiliate Registry — registration, tier system, bonds
 - [x] Attribution Engine — event recording, validation, fraud scoring
 - [x] Escrow Manager — fund custody and automatic distribution
-- [x] Bridge Registry — operator onboarding, staking, reputation
-- [x] Governance Module — token-weighted voting and proposals
-- [x] NJORD SPL Token — staking rewards and governance
+- [x] Bridge Registry — operator onboarding, bonds, reputation
+- [x] Governance Module — proposals and voting (who votes is for the community to decide)
 - [x] TypeScript SDK (`@njord/sdk`)
 - [x] Deploy to Solana Devnet
 
@@ -47,7 +46,7 @@ flowchart LR
 
 - [ ] Bridge operator SDK with payment gateway abstraction (`@njord/bridge-sdk`)
 - [ ] Reference bridge implementation with Stripe and Razorpay
-- [ ] CLI tools for bridge setup, staking, and monitoring
+- [ ] CLI tools for bridge setup, bonds, and monitoring
 - [ ] Docker deployment scripts and Kubernetes manifests
 - [ ] Comprehensive operator documentation and compliance guides
 
@@ -70,7 +69,7 @@ flowchart LR
 
 **Focus:** Public launch and initial growth
 
-- [ ] Token Generation Event (TGE) and DEX liquidity (Raydium, Orca)
+- [ ] Community consensus on mainnet (no token is planned; see [Token design (withdrawn)](tokenomics.md))
 - [ ] Mainnet contract deployment with multi-sig governance
 - [ ] Bridge operator onboarding across 4+ regions
 - [ ] Community building — Discord, Telegram, content
@@ -102,7 +101,7 @@ flowchart LR
 | M5 | 3 | Security audit complete |
 | M6 | 3 | Beta program concluded |
 | M7 | 3 | Frontend apps deployed |
-| M8 | 4 | Token live on mainnet |
+| M8 | 4 | Community consensus on mainnet |
 | M9 | 4 | Mainnet contracts deployed |
 | M10 | 4 | 5+ bridges operational |
 | M11 | 5 | Platform integrations live |
@@ -121,6 +120,6 @@ flowchart LR
 
 ## Related Pages
 
-- [Tokenomics](tokenomics.md) — Token launch and economics
+- [Token design (withdrawn)](tokenomics.md) — Notice on the earlier NJORD token design
 - [For Bridge Operators](for-bridge-operators.md) — Bridge onboarding
 - [How It Works](how-it-works.md) — Protocol flow overview
