@@ -1,0 +1,52 @@
+name: Bug report
+description: Something does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems go to private vulnerability reporting (Security tab), not here. See SECURITY.md.
+        Do not paste private keys, wallet seed phrases or webhook secrets. Njord is devnet-only and unaudited.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Commands, config and input needed to reproduce it.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Anchor program
+        - "@njord/sdk"
+        - "@njord/react"
+        - "@njord/bridge-sdk"
+        - "@njord/indexer"
+        - Dashboard or website
+        - tools/fraud-detection
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: commit, Node and pnpm versions, Anchor and Solana CLI versions, cluster (localnet or devnet)
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      render: shell

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions (Discussions Q&A)
+    url: https://github.com/cryptuon/njord/discussions/categories/q-a
+    about: Ask how to use or build on njord.
+  - name: Report a vulnerability privately
+    url: https://github.com/cryptuon/njord/security/advisories/new
+    about: Use GitHub private vulnerability reporting for security issues. Never open a public issue.
+  - name: Contributing guide
+    url: https://github.com/cryptuon/njord/blob/main/CONTRIBUTING.md
+    about: How to pick an issue, claim it and open a pull request.

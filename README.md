@@ -240,6 +240,15 @@ Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), pick an issue
 
 Report security issues privately through [GitHub private vulnerability reporting](https://github.com/cryptuon/njord/security/advisories/new), or email contact@cryptuon.com. See [SECURITY.md](SECURITY.md).
 
+## Contributors
+
+Thanks to everyone who has contributed. Pick an issue labelled [`good first issue`](https://github.com/cryptuon/njord/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+or browse the [roadmap board](https://github.com/orgs/cryptuon/projects/1) to join them.
+
+[![Contributors](https://contrib.rocks/image?repo=cryptuon/njord)](https://github.com/cryptuon/njord/graphs/contributors)
+
+See the [org-wide contributors wall](https://github.com/cryptuon/.github/blob/main/CONTRIBUTORS.md).
+
 ---
 
 ## License
