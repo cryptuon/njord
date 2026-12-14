@@ -8,7 +8,7 @@
 Njord is a decentralized affiliate marketing protocol built on Solana. It connects companies, affiliates, and bridge operators in a transparent ecosystem where campaigns are funded on-chain, conversions are tracked immutably, and commissions are paid in seconds. Learn more in [How It Works](how-it-works.md).
 
 ### How is Njord different from traditional affiliate networks?
-Traditional networks pay in 30–90 days, take 15–30% in fees, and use opaque proprietary dashboards. Njord settles in ~3 seconds, charges only 2.5% + 1% bridge fee, and records everything on-chain for full transparency. There's no middleman controlling your data or payments.
+Traditional networks pay in 30–90 days, take 15–30% in fees, and use opaque proprietary dashboards. Njord pays out from on-chain escrow after a hold period of 0 to 7 days (depending on affiliate tier), charges a 2.5% protocol fee plus a 1% bridge fee, and records everything on-chain for full transparency. There's no middleman controlling your data or payments.
 
 ### Do I need cryptocurrency to use Njord?
 No. Bridge operators handle all crypto complexity. Companies can fund campaigns with credit cards, and affiliates can withdraw earnings to their bank account — all through bridge operators. See [Getting Started as an Affiliate](for-affiliates.md#getting-started) for both crypto and fiat paths.

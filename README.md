@@ -4,7 +4,7 @@
 
 <h1 align="center">Njord Protocol</h1>
 
-<h3 align="center"><em>Programmable USDC payment rails. Pay per verified action. Settled on-chain in ~3 seconds.</em></h3>
+<h3 align="center"><em>Pay-per-verified-action USDC escrow on Solana (Anchor), built for affiliate marketing. Devnet only, unaudited.</em></h3>
 
 <p align="center">
   <a href="https://explorer.solana.com/address/Hm5WfS2KL4UPaUqVJ3vadCuPMCftw2oybqvpDr7fn9Hv?cluster=devnet"><img src="https://img.shields.io/badge/Solana-Devnet%20Live-blueviolet?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOTcuNyAzMTEuNyI+PHBhdGggZD0iTTY0LjYgMjM3LjlhMTIuMiAxMi4yIDAgMCAxIDguNi0zLjZoMzA5LjVhNi4xIDYuMSAwIDAgMSA0LjMgMTAuNGwtNTggNTguNGExMi4yIDEyLjIgMCAwIDEtOC42IDMuNkg0LjlhNi4xIDYuMSAwIDAgMS00LjMtMTAuNHoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNjQuNiA4LjhhMTIuNiAxMi42IDAgMCAxIDguNi0zLjZoMzA5LjVhNi4xIDYuMSAwIDAgMSA0LjMgMTAuNGwtNTggNTguNGExMi4yIDEyLjIgMCAwIDEtOC42IDMuNkg0LjlBNi4xIDYuMSAwIDAgMSAuNiA2Ny4ybDU4LTU4LjR6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTMzMy4xIDEyMC4xYTEyLjIgMTIuMiAwIDAgMC04LjYtMy42SDEzLjlhNi4xIDYuMSAwIDAgMC00LjMgMTAuNGw1OCA1OC40YTEyLjIgMTIuMiAwIDAgMCA4LjYgMy42aDMxMC42YTYuMSA2LjEgMCAwIDAgNC4zLTEwLjR6IiBmaWxsPSIjZmZmIi8+PC9zdmc+" alt="Solana Devnet" /></a>
@@ -20,11 +20,11 @@
 
 ---
 
-Njord is an on-chain protocol on **Solana** for **paying per verified action**. A funder deposits USDC into a campaign escrow; when a verified action is recorded on-chain, the program calculates the payout, deducts the fee, and releases funds to the earner's wallet in ~3 seconds for ~$0.00025 — no invoice, no middleman, no human approving each transfer.
+Njord is an on-chain protocol on **Solana** for **paying per verified action**. A funder deposits USDC into a campaign escrow; when a verified action is recorded on-chain, the program calculates the commission and fees and holds it for the campaign's hold period (0 to 7 days, depending on the affiliate's tier). After that, anyone can call `settle_attribution` and the escrow pays the earner's wallet directly. No invoice and no human approving each transfer.
 
 Today that primitive powers **decentralized affiliate marketing**: companies fund campaigns, affiliates earn commissions settled in seconds, and independent bridge operators bring the whole world in through fiat on/off ramps.
 
-**No more NET-90 payment terms. No more black-box tracking. No more trust issues.**
+**Payouts after a hold period measured in days, not NET-90. Every attribution and payout is an on-chain record.**
 
 ---
 
@@ -32,10 +32,21 @@ Today that primitive powers **decentralized affiliate marketing**: companies fun
 
 Strip Njord down to its core and you get **escrow + verified action + automatic settlement** — the exact payment leg autonomous software needs in 2026. As the "AI agent economy" takes shape (the x402 / HTTP-402 pattern, stablecoin rails, sub-second settlement), agents and backends increasingly need to **pay per action, per conversion, or per API call without a person approving each transfer**.
 
-That is what Njord's escrow does. A funded budget an agent can't overspend, payment triggered by a verified event (`record_attribution` → payout), and settlement fast and cheap enough to sit inside a request/response loop. "Affiliate" becomes "agent"; "conversion" becomes "completed action"; the same machinery settles it.
+That is what Njord's escrow does. A funded budget an agent can't overspend, payment triggered by a verified event (`record_attribution` → payout), and settlement by a program rather than a person. "Affiliate" becomes "agent"; "conversion" becomes "completed action"; the same machinery settles it.
 
 To be clear about scope: the **shipped product today is human affiliate marketing on devnet**. The agent-native `pay-per-action` API, x402 adapter, and programmatic budget guardrails are on the [roadmap](ROADMAP.md), not yet live. We build in the open and flag what's real versus planned.
 
+
+### Current status (December 2026)
+
+| Part | State |
+|------|-------|
+| Anchor program (`programs/njord`) | Builds; deployed to **devnet only**. Not audited. Campaign, affiliate, attribution, bridge, challenge and governance instructions exist. |
+| `@njord/sdk` | PDA helpers and account reads work. **No transaction builders yet** ([#1](https://github.com/cryptuon/njord/issues/1)). |
+| `@njord/react` | Read hooks work; write hooks (create/fund campaign, register, stake) throw `NotImplementedError` until #1 lands. |
+| `@njord/bridge-sdk` | Stripe/Razorpay webhook handling works; submitting attributions on-chain is **still a mock** ([#2](https://github.com/cryptuon/njord/issues/2)). |
+| `@njord/indexer` | Builds; the program does not emit Anchor events yet, so event indexing is incomplete. |
+| NJORD token, mainnet | Not launched. |
 ---
 
 ## The Problem with Affiliate Marketing Today
@@ -63,7 +74,7 @@ sequenceDiagram
     Affiliate->>Customer: Share tracking link
     Customer->>Bridge: Complete purchase
     Bridge->>Njord: Record attribution on Solana
-    Njord->>Affiliate: Commission released (~3 seconds)
+    Njord->>Affiliate: Commission released after the hold period
 ```
 
 ---
@@ -78,8 +89,8 @@ sequenceDiagram
 
 - Pay **only for verified results**
 - On-chain escrow protects your budget
-- Built-in fraud detection & challenge system
-- Real-time analytics on every conversion
+- Bonded challenge system for disputed attributions
+- Indexer and dashboard for campaign analytics (in progress)
 - Stake NJORD for up to 50% fee discounts
 
 </td>
@@ -87,7 +98,7 @@ sequenceDiagram
 
 ### For Affiliates
 
-- Commissions in **seconds, not months**
+- Commissions after a **0 to 7 day hold**, not months
 - Build reputation → unlock faster payouts
 - No middlemen, no platform lock-in
 - Browse campaigns & generate links instantly
@@ -102,7 +113,7 @@ sequenceDiagram
 - Stake NJORD for higher volume tiers
 - Multiple revenue streams (fees + staking + spread)
 - Run infrastructure in any region
-- Plug-and-play SDK with Docker deployment
+- Bridge SDK and Docker setup (on-chain submission still in progress, see [#2](https://github.com/cryptuon/njord/issues/2))
 
 </td>
 </tr>
@@ -130,12 +141,12 @@ The escrow, attribution, and payout instructions are the same across all of thes
 
 | | Traditional Networks | Njord Protocol |
 |---|---|---|
-| **Payment Speed** | 30–90 days | ~3 seconds |
+| **Payment Speed** | 30–90 days | Hold period of 0 to 7 days by tier, then an on-chain transfer |
 | **Transparency** | Proprietary dashboards | On-chain, fully auditable |
 | **Platform Fee** | 15–30% | 2.5% protocol + 1% bridge |
-| **Fraud Handling** | Manual review, weeks | Automated scoring + economic challenges |
+| **Fraud Handling** | Manual review, weeks | Bridge-supplied fraud scores + bonded challenges |
 | **Global Access** | Regional, KYC-heavy | Permissionless + optional bridge KYC |
-| **Trust Model** | "Trust the network" | Trustless smart contracts |
+| **Trust Model** | "Trust the network" | On-chain escrow; attributions reported by staked bridge operators |
 | **Settlement** | Bank transfers | Direct USDC to wallet |
 
 ---
@@ -144,10 +155,12 @@ The escrow, attribution, and payout instructions are the same across all of thes
 
 | Metric | Value |
 |--------|-------|
-| Settlement time | **~3 seconds** |
-| Transaction cost | **~$0.00025** |
-| Protocol fee | **2.5%** |
-| Total NJORD supply | **1,000,000,000** |
+| Hold period before payout | **0 to 7 days** (by affiliate tier, or per campaign) |
+| Protocol fee | **2.5%** (set at initialization; reference config) |
+| Bridge fee | **1%** (all tiers) |
+| Planned NJORD supply | **1,000,000,000** (token not launched) |
+
+Solana transaction latency and fees apply to each step. We have not yet published a reproducible end-to-end measurement for Njord; see [#11](https://github.com/cryptuon/njord/issues/11).
 | Affiliate tiers | **4** (New → Verified → Trusted → Elite) |
 | Bridge tiers | **4** (Bronze → Silver → Gold → Platinum) |
 
@@ -209,9 +222,13 @@ flowchart LR
 ```bash
 git clone https://github.com/cryptuon/njord.git
 cd njord
-pnpm install
+pnpm install --frozen-lockfile
+pnpm test        # 225 TypeScript unit tests, no network needed
 pnpm build
+anchor build     # Anchor 0.32.1, Agave 2.3.x
 ```
+
+See [AGENTS.md](AGENTS.md) for the exact commands CI runs.
 
 For detailed setup, deployment, and API documentation, see the [Developer Guide](njord-docs/docs/getting_started.md).
 
@@ -219,9 +236,9 @@ For detailed setup, deployment, and API documentation, see the [Developer Guide]
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), pick an issue from the [roadmap board](https://github.com/orgs/cryptuon/projects/1), and ask questions in [Discussions](https://github.com/cryptuon/njord/discussions).
 
-For security concerns, email support@cryptuon.com or open a private security advisory.
+Report security issues privately through [GitHub private vulnerability reporting](https://github.com/cryptuon/njord/security/advisories/new), or email contact@cryptuon.com. See [SECURITY.md](SECURITY.md).
 
 ---
 

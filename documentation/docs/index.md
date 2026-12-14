@@ -2,7 +2,7 @@
 
 **Where Every Click Pays. Instantly. On-Chain.**
 
-Njord is a decentralized affiliate marketing protocol built on Solana that connects companies, affiliates, and bridge operators in a transparent, trustless ecosystem. Campaigns are funded on-chain, conversions are tracked immutably, and commissions are paid in seconds — not months.
+Njord is a decentralized affiliate marketing protocol built on Solana that connects companies, affiliates, and bridge operators in an open, on-chain ecosystem. Campaigns are funded into on-chain escrow, conversions are recorded on-chain, and commissions are paid after a hold period of 0 to 7 days instead of months. The program runs on devnet only and has not been audited.
 
 ---
 

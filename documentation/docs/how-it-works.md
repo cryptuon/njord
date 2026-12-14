@@ -20,7 +20,7 @@ sequenceDiagram
     Affiliate->>Customer: 4. Share tracking link
     Customer->>Bridge: 5. Complete action (purchase, signup)
     Bridge->>Protocol: 6. Submit attribution on-chain
-    Protocol->>Affiliate: 7. Commission released from escrow (~3s)
+    Protocol->>Affiliate: 7. Commission released from escrow after the hold period
 ```
 
 ---
@@ -55,15 +55,15 @@ The bridge operator (or company SDK) submits the conversion event to the Solana 
 ### 7. Commission Paid
 The smart contract automatically calculates the commission and releases it from escrow to the affiliate's wallet, minus a small protocol fee (2.5%) and bridge fee (1%).
 
-!!! tip "Real-Time Settlement"
-    From purchase to commission in approximately **3 seconds**:
+!!! note "When is the commission paid?"
+    Recording the attribution is one Solana transaction. The commission is then held
+    for the campaign's hold period: 7 days for New affiliates, 3 days for Verified,
+    24 hours for Trusted and none for Elite (or a custom period set by the campaign).
+    During the hold, the attribution can be challenged. After it, anyone can call
+    `settle_attribution` and the escrow pays the affiliate directly.
 
-    | Time | Event |
-    |------|-------|
-    | T+0s | Customer clicks "Buy" |
-    | T+2s | Payment confirmed by bridge |
-    | T+2.5s | Attribution submitted to Solana |
-    | T+3s | Transaction confirmed, commission released |
+    End-to-end latency and cost have not been measured yet; see
+    [issue #11](https://github.com/cryptuon/njord/issues/11).
 
 ---
 

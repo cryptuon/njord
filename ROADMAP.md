@@ -1,6 +1,6 @@
 # Njord Roadmap
 
-**Njord is programmable USDC payment rails on Solana: escrowed budgets that pay out automatically, per verified action, in ~3 seconds — settled by a program, not a human.** That primitive was built for affiliate marketing, but it is the same primitive the 2026 agent economy needs: autonomous software that pays per action, per conversion, and per API call without a person approving each transfer.
+**Njord is programmable USDC payment rails on Solana: escrowed budgets that pay out automatically, per verified action, after a configurable hold period. Settled by a program, not a human.** That primitive was built for affiliate marketing, but it is the same primitive the 2026 agent economy needs: autonomous software that pays per action, per conversion, and per API call without a person approving each transfer.
 
 This document lays out where Njord is today, where it is going, and — most importantly — the **cheapest realistic path to a production deployment**.
 
@@ -16,7 +16,7 @@ The pattern emerging across 2026 crypto is **agentic payments** — the x402 / H
 2. **Payment triggered by a verified action** — pay-per-conversion, pay-per-action, pay-per-call — not a manual invoice.
 3. **Settlement fast and cheap enough** to sit inside a request/response loop.
 
-Njord already implements all three. A company funds a campaign escrow in USDC; when a verified action (`record_attribution`) is submitted, the program calculates the commission, deducts the fee, and releases funds to the earner's wallet in ~3 seconds for ~$0.00025. Swap "affiliate" for "agent" and "conversion" for "completed action" and the same escrow-and-settle machinery becomes a payment leg for the agent economy.
+The Anchor program implements the first two and the on-chain half of the third. A company funds a campaign escrow in USDC; when a verified action (`record_attribution`) is submitted, the program calculates the commission and fees, and `settle_attribution` pays the earner from escrow once the hold period (0 to 7 days by tier, or set per campaign) has passed. The off-chain pieces that submit actions are not finished yet ([#1](https://github.com/cryptuon/njord/issues/1), [#2](https://github.com/cryptuon/njord/issues/2)), and end-to-end latency and cost have not been measured ([#11](https://github.com/cryptuon/njord/issues/11)). Swap "affiliate" for "agent" and "conversion" for "completed action" and the same escrow-and-settle machinery becomes a payment leg for the agent economy.
 
 Njord's roadmap therefore has two tracks that share one codebase:
 
@@ -30,7 +30,7 @@ Njord's roadmap therefore has two tracks that share one codebase:
 - Core Anchor program live on **Solana devnet** (`Hm5WfS2KL4UPaUqVJ3vadCuPMCftw2oybqvpDr7fn9Hv`).
 - Campaign registry, affiliate registry, attribution engine, escrow manager, bridge registry, and governance instructions implemented.
 - `@njord/sdk` (TypeScript) with PDA derivation and account fetching; `@njord/react`, `@njord/bridge-sdk`, `@njord/indexer` packages present.
-- 219 tests passing; MIT-licensed; upgradeable program.
+- 225 TypeScript unit tests run in CI (`pnpm test`); the Anchor integration suite in `tests/njord.ts` is not yet run in CI ([#4](https://github.com/cryptuon/njord/issues/4)). MIT-licensed; upgradeable program.
 - **Not yet:** mainnet deployment, security audit, live NJORD token, production monitoring. Devnet USDC is a faucet mint, not the canonical mainnet USDC.
 
 ---

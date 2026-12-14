@@ -12,7 +12,7 @@ flowchart TD
     B --> C["🔗 Generate Tracking Link"]
     C --> D["📢 Promote to Your Audience"]
     D --> E["🛒 Customer Converts"]
-    E --> F["💰 Commission Paid (~3 seconds)"]
+    E --> F["💰 Commission Paid (after hold period)"]
     F --> G{"Build Reputation"}
     G -->|"Level up"| H["🚀 Faster Payouts & Premium Campaigns"]
     G -->|"Keep earning"| A
