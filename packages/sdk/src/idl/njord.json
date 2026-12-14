@@ -2138,6 +2138,7 @@
         },
         {
           "name": "authority",
+          "signer": true,
           "relations": [
             "config"
           ]

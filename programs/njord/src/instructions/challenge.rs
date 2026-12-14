@@ -183,9 +183,10 @@ pub struct ResolveChallenge<'info> {
     )]
     pub config: Account<'info, ProtocolConfig>,
 
-    #[account(address = config.authority)]
-    /// CHECK: Authority validation
-    pub authority: UncheckedAccount<'info>,
+    /// Protocol authority. Must sign: `has_one = authority` on `config` only
+    /// checks the key, so without a signature any caller could resolve challenges.
+    #[account(address = config.authority @ NjordError::UnauthorizedChallengeResolution)]
+    pub authority: Signer<'info>,
 
     #[account(mut)]
     pub campaign: Account<'info, Campaign>,
