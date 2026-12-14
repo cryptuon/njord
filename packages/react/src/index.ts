@@ -30,6 +30,7 @@ export type {
 
 // Store
 export { useNjordStore } from "./store";
+export { NotImplementedError } from "./utils/notImplemented";
 export type { NjordState, CampaignData, AffiliateData, AttributionData } from "./store";
 
 // Re-export commonly used types from SDK

@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useMemo, ReactNode } from "react";
-import { useWallet, useConnection } from "@solana/wallet-adapter-react";
-import { NjordClient, NJORD_PROGRAM_ID } from "@njord/sdk";
+import { createContext, useContext, useMemo, ReactNode } from "react";
+import { useAnchorWallet, useConnection, useWallet } from "@solana/wallet-adapter-react";
+import { PublicKey } from "@solana/web3.js";
+import { NjordClient, NJORD_PROGRAM_ID, type NjordClientConfig } from "@njord/sdk";
 
 export interface NjordContextState {
   client: NjordClient | null;
@@ -14,7 +15,7 @@ const NjordContext = createContext<NjordContextState | null>(null);
 
 export interface NjordProviderProps {
   children: ReactNode;
-  programId?: string;
+  programId?: string | PublicKey;
   indexerUrl?: string;
 }
 
@@ -25,26 +26,33 @@ export function NjordProvider({
 }: NjordProviderProps) {
   const { connection } = useConnection();
   const wallet = useWallet();
+  const anchorWallet = useAnchorWallet();
+  const programIdKey = useMemo(
+    () => (typeof programId === "string" ? new PublicKey(programId) : programId),
+    [programId]
+  );
 
   const client = useMemo(() => {
     if (!connection) return null;
 
     return new NjordClient({
       connection,
-      wallet: wallet.connected ? wallet : undefined,
-      programId,
+      // AnchorWallet matches Anchor's Wallet interface structurally; the cast only
+      // bridges duplicate @solana/web3.js type declarations across packages.
+      wallet: anchorWallet as NjordClientConfig["wallet"],
+      programId: programIdKey,
     });
-  }, [connection, wallet, wallet.connected, programId]);
+  }, [connection, anchorWallet, programIdKey]);
 
   const value: NjordContextState = useMemo(
     () => ({
       client,
       isConnected: wallet.connected,
       isInitialized: !!client,
-      programId,
+      programId: programIdKey.toBase58(),
       indexerUrl,
     }),
-    [client, wallet.connected, programId, indexerUrl]
+    [client, wallet.connected, programIdKey, indexerUrl]
   );
 
   return <NjordContext.Provider value={value}>{children}</NjordContext.Provider>;

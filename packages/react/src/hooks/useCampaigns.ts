@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { PublicKey } from "@solana/web3.js";
 import { useNjordContext } from "../context";
+import { notImplemented } from "../utils/notImplemented";
 import { useNjordStore, CampaignData } from "../store";
 
 export interface CreateCampaignParams {
@@ -38,7 +39,6 @@ export function useCampaigns(): UseCampaignsResult {
     setCampaignsLoading,
     setCampaignsError,
     addCampaign,
-    updateCampaign,
   } = useNjordStore();
 
   const fetchCampaigns = useCallback(async () => {
@@ -147,81 +147,39 @@ export function useCampaigns(): UseCampaignsResult {
     [indexerUrl, addCampaign]
   );
 
+  // Write operations need transaction builders in @njord/sdk, which do not
+  // exist yet (https://github.com/cryptuon/njord/issues/1). They keep their
+  // signatures so the hook API stays stable, but throw NotImplementedError.
   const createCampaign = useCallback(
-    async (params: CreateCampaignParams): Promise<string> => {
+    async (_params: CreateCampaignParams): Promise<string> => {
       if (!client) throw new Error("Client not initialized");
-
-      const mint = typeof params.mint === "string" ? new PublicKey(params.mint) : params.mint;
-
-      const result = await client.createCampaign({
-        name: params.name,
-        mint,
-        commissionType: params.commissionType,
-        commissionValue: params.commissionValue,
-        maxCommission: params.maxCommission,
-        budget: params.budget,
-        holdPeriod: params.holdPeriod,
-        minAffiliateTier: params.minAffiliateTier ?? "new",
-        startTime: params.startTime,
-        endTime: params.endTime,
-      });
-
-      // Add to local state
-      addCampaign({
-        pubkey: result.campaignPda.toBase58(),
-        company: client.wallet!.publicKey!.toBase58(),
-        name: params.name,
-        mint: mint.toBase58(),
-        commissionType: params.commissionType,
-        commissionValue: params.commissionValue,
-        budget: params.budget,
-        spent: 0,
-        isActive: true,
-        isPaused: false,
-        holdPeriod: params.holdPeriod,
-        minAffiliateTier: params.minAffiliateTier ?? "new",
-      });
-
-      return result.campaignPda.toBase58();
+      return notImplemented("createCampaign");
     },
-    [client, addCampaign]
+    [client]
   );
 
   const pauseCampaign = useCallback(
-    async (pubkey: string): Promise<void> => {
+    async (_pubkey: string): Promise<void> => {
       if (!client) throw new Error("Client not initialized");
-
-      await client.pauseCampaign({ campaign: new PublicKey(pubkey) });
-      updateCampaign(pubkey, { isPaused: true });
+      notImplemented("pauseCampaign");
     },
-    [client, updateCampaign]
+    [client]
   );
 
   const resumeCampaign = useCallback(
-    async (pubkey: string): Promise<void> => {
+    async (_pubkey: string): Promise<void> => {
       if (!client) throw new Error("Client not initialized");
-
-      await client.resumeCampaign({ campaign: new PublicKey(pubkey) });
-      updateCampaign(pubkey, { isPaused: false });
+      notImplemented("resumeCampaign");
     },
-    [client, updateCampaign]
+    [client]
   );
 
   const fundCampaign = useCallback(
-    async (pubkey: string, amount: number): Promise<void> => {
+    async (_pubkey: string, _amount: number): Promise<void> => {
       if (!client) throw new Error("Client not initialized");
-
-      await client.fundCampaign({
-        campaign: new PublicKey(pubkey),
-        amount,
-      });
-
-      const existing = campaigns.get(pubkey);
-      if (existing) {
-        updateCampaign(pubkey, { budget: existing.budget + amount });
-      }
+      notImplemented("fundCampaign");
     },
-    [client, campaigns, updateCampaign]
+    [client]
   );
 
   return {

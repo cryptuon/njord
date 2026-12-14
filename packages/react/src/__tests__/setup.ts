@@ -1,4 +1,4 @@
-import { vi } from "vitest";
+import { beforeEach, vi } from "vitest";
 import { Keypair } from "@solana/web3.js";
 
 // Mock @solana/wallet-adapter-react

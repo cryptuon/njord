@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import { PublicKey } from "@solana/web3.js";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useNjordContext } from "../context";
+import { notImplemented } from "../utils/notImplemented";
 import { useNjordStore, AffiliateData } from "../store";
 
 export interface RegisterAffiliateParams {
@@ -101,39 +102,30 @@ export function useAffiliate(): UseAffiliateResult {
     }
   }, [indexerUrl, wallet.publicKey, setMyAffiliate, setMyAffiliateLoading]);
 
+  // Write operations need transaction builders in @njord/sdk, which do not
+  // exist yet (https://github.com/cryptuon/njord/issues/1).
   const registerForCampaign = useCallback(
-    async (params: RegisterAffiliateParams): Promise<string> => {
+    async (_params: RegisterAffiliateParams): Promise<string> => {
       if (!client) throw new Error("Client not initialized");
-
-      const campaign =
-        typeof params.campaign === "string" ? new PublicKey(params.campaign) : params.campaign;
-
-      const result = await client.registerAffiliate({ campaign });
-      return result.registrationPda.toBase58();
+      return notImplemented("registerForCampaign");
     },
     [client]
   );
 
   const stake = useCallback(
-    async (amount: number): Promise<void> => {
+    async (_amount: number): Promise<void> => {
       if (!client) throw new Error("Client not initialized");
-      await client.stakeAsAffiliate({ amount });
-
-      // Refresh affiliate data
-      await fetchAffiliate();
+      notImplemented("stake");
     },
-    [client, fetchAffiliate]
+    [client]
   );
 
   const unstake = useCallback(
-    async (amount: number): Promise<void> => {
+    async (_amount: number): Promise<void> => {
       if (!client) throw new Error("Client not initialized");
-      await client.unstakeAsAffiliate({ amount });
-
-      // Refresh affiliate data
-      await fetchAffiliate();
+      notImplemented("unstake");
     },
-    [client, fetchAffiliate]
+    [client]
   );
 
   const fetchEarnings = useCallback(async () => {
