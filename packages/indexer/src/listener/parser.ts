@@ -1,4 +1,4 @@
-import { BorshCoder, EventParser, Program, Idl } from "@coral-xyz/anchor";
+import { BorshCoder, EventParser, Idl } from "@coral-xyz/anchor";
 import { PublicKey } from "@solana/web3.js";
 import { NjordEvent, NjordEventType } from "./types";
 

@@ -1,8 +1,8 @@
 import pino from "pino";
 import { createDatabase, Database, DatabaseConfig } from "./db";
-import { NjordListener, ListenerConfig } from "./listener";
+import { NjordListener } from "./listener";
 import { EventHandler } from "./handlers";
-import { ApiServer, ApiServerConfig } from "./api";
+import { ApiServer } from "./api";
 import { Pool } from "pg";
 
 export interface IndexerConfig {

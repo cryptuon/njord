@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { PublicKey, Keypair, Connection } from "@solana/web3.js";
+import { Keypair, Connection } from "@solana/web3.js";
 import { BN } from "@coral-xyz/anchor";
 import { NjordClient } from "../client";
 

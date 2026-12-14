@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useMemo, ReactNode } from "react";
-import { Connection } from "@solana/web3.js";
 import { useWallet, useConnection } from "@solana/wallet-adapter-react";
 import { NjordClient, NJORD_PROGRAM_ID } from "@njord/sdk";
 

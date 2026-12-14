@@ -187,7 +187,7 @@ async function checkStatus() {
       console.log(`  Attributions: ${stats.totalAttributions}`);
       console.log(`  Total Volume: ${stats.totalVolume}`);
     }
-  } catch (err) {
+  } catch {
     console.error("Failed to connect to indexer API");
     console.error("Is the indexer running?");
     process.exit(1);

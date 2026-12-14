@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 
-import { Keypair, Connection } from "@solana/web3.js";
+import { Keypair } from "@solana/web3.js";
 import { NjordBridge } from "./bridge";
 import { BridgeServer } from "./api/server";
 import fs from "fs";
-import path from "path";
 
 interface Config {
   solanaRpc: string;
@@ -209,7 +208,7 @@ async function checkStatus(url?: string) {
     console.log(`  Today Attributions: ${status.stats.todayAttributions}`);
     console.log(`  Today Volume: $${(status.stats.todayVolume / 100).toFixed(2)}`);
     console.log(`  Fraud Rejections: ${status.stats.fraudRejections}`);
-  } catch (err) {
+  } catch {
     console.error(`Failed to connect to bridge at ${baseUrl}`);
     console.error("Is the bridge server running?");
   }

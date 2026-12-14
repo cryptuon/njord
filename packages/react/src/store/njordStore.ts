@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { PublicKey } from "@solana/web3.js";
 
 // Types for stored data
 export interface CampaignData {
@@ -100,7 +99,7 @@ const initialState = {
   attributionsError: null,
 };
 
-export const useNjordStore = create<NjordState>((set, get) => ({
+export const useNjordStore = create<NjordState>((set) => ({
   ...initialState,
 
   // Campaign actions

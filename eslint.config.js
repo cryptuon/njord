@@ -68,6 +68,9 @@ export default [
 
       // General rules
       "no-console": ["warn", { allow: ["warn", "error"] }],
+      // TypeScript already checks undefined identifiers; core no-undef does not
+      // understand DOM/test globals in .ts files (typescript-eslint recommendation).
+      "no-undef": "off",
       "no-unused-vars": "off", // Use TypeScript version
       "prefer-const": "error",
       "no-var": "error",

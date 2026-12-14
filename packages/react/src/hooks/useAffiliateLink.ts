@@ -1,5 +1,4 @@
 import { useMemo, useCallback, useEffect } from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
 
 const AFFILIATE_STORAGE_KEY = "njord_affiliate_ref";
 

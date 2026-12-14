@@ -7,7 +7,7 @@ import { z } from "zod";
 import { NjordBridge } from "../bridge";
 import { StripeWebhookHandler, StripeWebhookConfig } from "../webhooks/stripe";
 import { RazorpayWebhookHandler, RazorpayWebhookConfig } from "../webhooks/razorpay";
-import { AttributionEvent, BridgeStatus } from "../types";
+import { AttributionEvent } from "../types";
 
 // Request schemas
 const RecordAttributionSchema = z.object({
@@ -281,7 +281,7 @@ export class BridgeServer {
     }
   }
 
-  private errorHandler(err: Error, req: Request, res: Response, next: NextFunction): void {
+  private errorHandler(err: Error, req: Request, res: Response, _next: NextFunction): void {
     this.logger.error({ err }, "Unhandled error");
     res.status(500).json({ error: "Internal server error" });
   }

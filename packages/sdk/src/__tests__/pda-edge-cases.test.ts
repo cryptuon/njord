@@ -1,8 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { PublicKey, Keypair, Connection } from "@solana/web3.js";
 import { BN } from "@coral-xyz/anchor";
-import { NjordClient, NJORD_PROGRAM_ID } from "../client";
-import { SEEDS } from "../types";
+import { NjordClient } from "../client";
 
 // Mock connection for client initialization
 const mockConnection = {

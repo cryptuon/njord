@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import { Keypair, PublicKey } from "@solana/web3.js";
+import { Keypair } from "@solana/web3.js";
 
 // Mock @solana/wallet-adapter-react
 vi.mock("@solana/wallet-adapter-react", () => ({

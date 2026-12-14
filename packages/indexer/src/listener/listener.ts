@@ -1,10 +1,4 @@
-import {
-  Connection,
-  PublicKey,
-  ConfirmedSignatureInfo,
-  ParsedTransactionWithMeta,
-  Commitment,
-} from "@solana/web3.js";
+import { Connection, PublicKey, ConfirmedSignatureInfo, Commitment } from "@solana/web3.js";
 import pino from "pino";
 import { NjordEventParser } from "./parser";
 import { NjordEvent, EventHandler, ListenerConfig } from "./types";

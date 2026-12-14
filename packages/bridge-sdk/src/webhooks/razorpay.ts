@@ -73,7 +73,7 @@ export class RazorpayWebhookHandler implements WebhookHandler {
     }
   }
 
-  parse(payload: string | Buffer, signature: string): PaymentEvent | null {
+  parse(payload: string | Buffer, _signature: string): PaymentEvent | null {
     try {
       const data: RazorpayWebhookPayload = JSON.parse(
         typeof payload === "string" ? payload : payload.toString()

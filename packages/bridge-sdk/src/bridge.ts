@@ -1,5 +1,5 @@
-import { Connection, Keypair, PublicKey } from "@solana/web3.js";
-import { NjordClient, NJORD_PROGRAM_ID, BN } from "@njord/sdk";
+import { Connection, Keypair } from "@solana/web3.js";
+import { NjordClient, NJORD_PROGRAM_ID } from "@njord/sdk";
 import { EventEmitter } from "events";
 import {
   BridgeConfig,
@@ -199,8 +199,8 @@ export class NjordBridge extends EventEmitter {
   }
 
   private async getRecentAttributionCount(
-    affiliateId: string,
-    windowSeconds: number
+    _affiliateId: string,
+    _windowSeconds: number
   ): Promise<number> {
     // In production, query Redis or database
     // For now, return 0

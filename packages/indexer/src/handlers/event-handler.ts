@@ -1,4 +1,4 @@
-import { eq, and } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import pino from "pino";
 import {
   Database,
@@ -10,7 +10,6 @@ import {
   challenges,
   events,
   NewCampaign,
-  NewAffiliate,
   NewAttribution,
   NewBridge,
   NewChallenge,

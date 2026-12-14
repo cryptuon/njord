@@ -1,5 +1,4 @@
-import { useState, useCallback } from "react";
-import { PublicKey } from "@solana/web3.js";
+import { useCallback } from "react";
 import { useNjordContext } from "../context";
 import { useNjordStore, AttributionData } from "../store";
 
