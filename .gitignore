@@ -46,8 +46,6 @@ logs/
 coverage/
 .nyc_output/
 
-# pnpm
-pnpm-lock.yaml
 
 # Drizzle migrations
 drizzle/
@@ -56,3 +54,6 @@ drizzle/
 postgres_data/
 redis_data/
 solana_data/
+
+# MkDocs build output
+site/
