@@ -47,6 +47,7 @@ export interface RazorpayWebhookConfig {
 export class RazorpayWebhookHandler implements WebhookHandler {
   provider = "razorpay" as const;
   private razorpay: Razorpay;
+  private keySecret: string;
   private webhookSecret: string;
   private logger?: Logger;
 
@@ -55,6 +56,7 @@ export class RazorpayWebhookHandler implements WebhookHandler {
       key_id: config.keyId,
       key_secret: config.keySecret,
     });
+    this.keySecret = config.keySecret;
     this.webhookSecret = config.webhookSecret;
     this.logger = config.logger;
   }
@@ -178,13 +180,17 @@ export class RazorpayWebhookHandler implements WebhookHandler {
     paymentId: string;
     signature: string;
   }): boolean {
+    // Razorpay signs checkout payments with the API key secret, not the
+    // webhook secret: HMAC_SHA256(order_id + "|" + payment_id, key_secret).
     const body = params.orderId + "|" + params.paymentId;
     const expectedSignature = crypto
-      .createHmac("sha256", this.webhookSecret)
+      .createHmac("sha256", this.keySecret)
       .update(body)
       .digest("hex");
 
-    return expectedSignature === params.signature;
+    const given = Buffer.from(params.signature);
+    const expected = Buffer.from(expectedSignature);
+    return given.length === expected.length && crypto.timingSafeEqual(given, expected);
   }
 }
 

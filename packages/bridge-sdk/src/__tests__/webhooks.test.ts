@@ -307,3 +307,39 @@ describe("Payment Verification", () => {
     });
   });
 });
+
+describe("RazorpayWebhookHandler.verifyPaymentSignature", () => {
+  const config = {
+    keyId: "rzp_test_key",
+    keySecret: "razorpay_key_secret",
+    webhookSecret: "razorpay_webhook_secret",
+  };
+  const params = { orderId: "order_123", paymentId: "pay_456" };
+  const sign = (secret: string) =>
+    crypto
+      .createHmac("sha256", secret)
+      .update(`${params.orderId}|${params.paymentId}`)
+      .digest("hex");
+
+  it("accepts a signature made with the API key secret", async () => {
+    const { RazorpayWebhookHandler } = await import("../webhooks/razorpay");
+    const handler = new RazorpayWebhookHandler(config);
+    expect(handler.verifyPaymentSignature({ ...params, signature: sign(config.keySecret) })).toBe(
+      true
+    );
+  });
+
+  it("rejects a signature made with the webhook secret", async () => {
+    const { RazorpayWebhookHandler } = await import("../webhooks/razorpay");
+    const handler = new RazorpayWebhookHandler(config);
+    expect(
+      handler.verifyPaymentSignature({ ...params, signature: sign(config.webhookSecret) })
+    ).toBe(false);
+  });
+
+  it("rejects a malformed signature without throwing", async () => {
+    const { RazorpayWebhookHandler } = await import("../webhooks/razorpay");
+    const handler = new RazorpayWebhookHandler(config);
+    expect(handler.verifyPaymentSignature({ ...params, signature: "abc" })).toBe(false);
+  });
+});
