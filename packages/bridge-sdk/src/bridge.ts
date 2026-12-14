@@ -178,8 +178,8 @@ export class NjordBridge extends EventEmitter {
     if (input.customerEmail) {
       // Check for disposable email domains
       const disposableDomains = ["tempmail.com", "throwaway.com", "mailinator.com"];
-      const domain = input.customerEmail.split("@")[1];
-      if (disposableDomains.includes(domain)) {
+      const domain = input.customerEmail.split("@")[1]?.toLowerCase();
+      if (domain && disposableDomains.includes(domain)) {
         flags.push(FraudFlag.DisposableEmail);
         score += 25;
       }

@@ -18,12 +18,12 @@ interface Config {
 
 function loadConfig(): Config {
   return {
-    databaseUrl: process.env.DATABASE_URL ?? "postgres://localhost:5432/njord_indexer",
-    solanaRpc: process.env.SOLANA_RPC ?? "https://api.devnet.solana.com",
-    programId: process.env.PROGRAM_ID ?? "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
-    apiPort: parseInt(process.env.API_PORT ?? "4000"),
-    apiHost: process.env.API_HOST ?? "0.0.0.0",
-    startSlot: process.env.START_SLOT ? parseInt(process.env.START_SLOT) : undefined,
+    databaseUrl: process.env["DATABASE_URL"] ?? "postgres://localhost:5432/njord_indexer",
+    solanaRpc: process.env["SOLANA_RPC"] ?? "https://api.devnet.solana.com",
+    programId: process.env["PROGRAM_ID"] ?? "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
+    apiPort: parseInt(process.env["API_PORT"] ?? "4000"),
+    apiHost: process.env["API_HOST"] ?? "0.0.0.0",
+    startSlot: process.env["START_SLOT"] ? parseInt(process.env["START_SLOT"]) : undefined,
   };
 }
 

@@ -91,7 +91,7 @@ export class StripeWebhookHandler implements WebhookHandler {
     router.post(
       "/",
       // Raw body parser for signature verification
-      (req: Request, res: Response, next) => {
+      (req: Request, _res: Response, next) => {
         if (req.headers["content-type"] === "application/json") {
           let data = "";
           req.setEncoding("utf8");

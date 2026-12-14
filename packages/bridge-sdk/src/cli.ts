@@ -3,6 +3,7 @@
 import { Keypair } from "@solana/web3.js";
 import { NjordBridge } from "./bridge";
 import { BridgeServer } from "./api/server";
+import type { BridgeStatus } from "./types";
 import fs from "fs";
 
 interface Config {
@@ -27,7 +28,7 @@ interface Config {
 }
 
 function loadConfig(): Config {
-  const configPath = process.env.NJORD_CONFIG ?? "./njord-bridge.json";
+  const configPath = process.env["NJORD_CONFIG"] ?? "./njord-bridge.json";
 
   if (fs.existsSync(configPath)) {
     const raw = fs.readFileSync(configPath, "utf-8");
@@ -36,27 +37,27 @@ function loadConfig(): Config {
 
   // Fall back to environment variables
   return {
-    solanaRpc: process.env.SOLANA_RPC ?? "https://api.devnet.solana.com",
-    keypairPath: process.env.KEYPAIR_PATH ?? "./bridge-keypair.json",
-    port: parseInt(process.env.PORT ?? "3000"),
-    host: process.env.HOST ?? "0.0.0.0",
-    redisUrl: process.env.REDIS_URL,
-    stripe: process.env.STRIPE_SECRET_KEY
+    solanaRpc: process.env["SOLANA_RPC"] ?? "https://api.devnet.solana.com",
+    keypairPath: process.env["KEYPAIR_PATH"] ?? "./bridge-keypair.json",
+    port: parseInt(process.env["PORT"] ?? "3000"),
+    host: process.env["HOST"] ?? "0.0.0.0",
+    redisUrl: process.env["REDIS_URL"],
+    stripe: process.env["STRIPE_SECRET_KEY"]
       ? {
-          secretKey: process.env.STRIPE_SECRET_KEY,
-          webhookSecret: process.env.STRIPE_WEBHOOK_SECRET ?? "",
+          secretKey: process.env["STRIPE_SECRET_KEY"],
+          webhookSecret: process.env["STRIPE_WEBHOOK_SECRET"] ?? "",
         }
       : undefined,
-    razorpay: process.env.RAZORPAY_KEY_ID
+    razorpay: process.env["RAZORPAY_KEY_ID"]
       ? {
-          keyId: process.env.RAZORPAY_KEY_ID,
-          keySecret: process.env.RAZORPAY_KEY_SECRET ?? "",
-          webhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET ?? "",
+          keyId: process.env["RAZORPAY_KEY_ID"],
+          keySecret: process.env["RAZORPAY_KEY_SECRET"] ?? "",
+          webhookSecret: process.env["RAZORPAY_WEBHOOK_SECRET"] ?? "",
         }
       : undefined,
     fraudDetection: {
-      enabled: process.env.FRAUD_DETECTION_ENABLED === "true",
-      maxFraudScore: parseInt(process.env.MAX_FRAUD_SCORE ?? "80"),
+      enabled: process.env["FRAUD_DETECTION_ENABLED"] === "true",
+      maxFraudScore: parseInt(process.env["MAX_FRAUD_SCORE"] ?? "80"),
     },
   };
 }
@@ -194,7 +195,7 @@ async function checkStatus(url?: string) {
 
   try {
     const response = await fetch(`${baseUrl}/status`);
-    const status = await response.json();
+    const status = (await response.json()) as BridgeStatus;
 
     console.log("Bridge Status:");
     console.log("==============");

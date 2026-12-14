@@ -27,7 +27,7 @@
     "lint:fix": "eslint packages/*/src --ext .ts,.tsx --fix",
     "format": "prettier --write \"packages/*/src/**/*.{ts,tsx}\"",
     "format:check": "prettier --check \"packages/*/src/**/*.{ts,tsx}\"",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm --filter @njord/sdk build && pnpm -r typecheck",
     "clean": "pnpm -r clean && rm -rf node_modules",
     "anchor:build": "anchor build",
     "anchor:test": "anchor test",

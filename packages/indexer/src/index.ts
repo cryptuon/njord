@@ -11,7 +11,12 @@ export * from "./db/schema";
 
 // Listener
 export { NjordListener, NjordEventParser } from "./listener";
-export type { ListenerConfig, NjordEvent, NjordEventType, EventHandler } from "./listener";
+export type {
+  ListenerConfig,
+  NjordEvent,
+  NjordEventType,
+  EventHandler as ListenerEventHandler,
+} from "./listener";
 
 // Event Handler
 export { EventHandler } from "./handlers";

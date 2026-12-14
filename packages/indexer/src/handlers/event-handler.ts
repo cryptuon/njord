@@ -188,7 +188,7 @@ export class EventHandler {
     };
 
     // Upsert affiliate profile
-    const existingAffiliate = await this.db
+    const [existingAffiliate] = await this.db
       .select()
       .from(affiliates)
       .where(eq(affiliates.wallet, data.wallet))
@@ -196,7 +196,7 @@ export class EventHandler {
 
     let affiliateId: string;
 
-    if (existingAffiliate.length === 0) {
+    if (!existingAffiliate) {
       const [newAffiliate] = await this.db
         .insert(affiliates)
         .values({
@@ -205,9 +205,10 @@ export class EventHandler {
           tier: "new",
         })
         .returning({ id: affiliates.id });
+      if (!newAffiliate) throw new Error(`Failed to insert affiliate ${data.affiliate}`);
       affiliateId = newAffiliate.id;
     } else {
-      affiliateId = existingAffiliate[0].id;
+      affiliateId = existingAffiliate.id;
     }
 
     // Get campaign ID

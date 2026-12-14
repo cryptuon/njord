@@ -41,7 +41,7 @@ export class ApiServer {
     this.app.use(pinoHttp({ logger: this.logger }));
 
     // Health check endpoint
-    this.app.get("/health", (req, res) => {
+    this.app.get("/health", (_req, res) => {
       res.json({ status: "healthy" });
     });
   }

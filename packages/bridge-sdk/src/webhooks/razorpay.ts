@@ -1,9 +1,12 @@
 import { Request, Response, Router } from "express";
 import Razorpay from "razorpay";
+import type { Orders } from "razorpay/dist/types/orders";
 import crypto from "crypto";
 import { z } from "zod";
 import { PaymentEvent, WebhookHandler } from "../types";
 import { Logger } from "pino";
+
+type RazorpayOrder = Orders.RazorpayOrder;
 
 const RazorpayNotesSchema = z.object({
   campaign_id: z.string(),
@@ -159,7 +162,7 @@ export class RazorpayWebhookHandler implements WebhookHandler {
     amount: number;
     currency?: string;
     receipt?: string;
-  }): Promise<Razorpay.Orders.RazorpayOrder> {
+  }): Promise<RazorpayOrder> {
     return this.razorpay.orders.create({
       amount: params.amount,
       currency: params.currency ?? "INR",
@@ -169,7 +172,7 @@ export class RazorpayWebhookHandler implements WebhookHandler {
         affiliate_id: params.affiliateId,
         customer_id: params.customerId ?? "",
       },
-    }) as Promise<Razorpay.Orders.RazorpayOrder>;
+    });
   }
 
   /**

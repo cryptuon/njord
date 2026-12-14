@@ -109,19 +109,19 @@ export class BridgeServer {
 
   private setupRoutes(app: Express): void {
     // Health check
-    app.get("/health", async (req: Request, res: Response) => {
+    app.get("/health", async (_req: Request, res: Response) => {
       const status = await this.bridge.getStatus();
       res.status(status.isHealthy ? 200 : 503).json(status);
     });
 
     // Status
-    app.get("/status", async (req: Request, res: Response) => {
+    app.get("/status", async (_req: Request, res: Response) => {
       const status = await this.bridge.getStatus();
       res.json(status);
     });
 
     // Stats
-    app.get("/stats", (req: Request, res: Response) => {
+    app.get("/stats", (_req: Request, res: Response) => {
       res.json(this.bridge.getStats());
     });
 
@@ -226,13 +226,13 @@ export class BridgeServer {
     }
 
     // List campaigns (proxy to indexer or on-chain)
-    app.get("/campaigns", async (req: Request, res: Response) => {
+    app.get("/campaigns", async (_req: Request, res: Response) => {
       // TODO: Implement campaign listing from indexer
       res.json({ campaigns: [], message: "Connect to indexer for campaign data" });
     });
 
     // Get campaign details
-    app.get("/campaigns/:id", async (req: Request, res: Response) => {
+    app.get("/campaigns/:id", async (_req: Request, res: Response) => {
       // TODO: Implement campaign fetching
       res.json({ campaign: null, message: "Connect to indexer for campaign data" });
     });
@@ -270,7 +270,7 @@ export class BridgeServer {
     }
   }
 
-  private errorHandler(err: Error, req: Request, res: Response, _next: NextFunction): void {
+  private errorHandler(err: Error, _req: Request, res: Response, _next: NextFunction): void {
     this.logger.error({ err }, "Unhandled error");
     res.status(500).json({ error: "Internal server error" });
   }

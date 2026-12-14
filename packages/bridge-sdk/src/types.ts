@@ -36,8 +36,8 @@ export interface PaymentProviderConfig {
 export interface FraudDetectionConfig {
   enabled: boolean;
   maxFraudScore: number;
-  velocityCheckWindow: number; // seconds
-  maxAttributionsPerWindow: number;
+  velocityCheckWindow?: number; // seconds, default 3600
+  maxAttributionsPerWindow?: number; // default 100
 }
 
 // ============== Payment Events ==============
@@ -108,8 +108,8 @@ export interface FraudCheckInput {
 
 export interface WebhookHandler {
   provider: PaymentProviderType;
-  verify(payload: unknown, signature: string): boolean;
-  parse(payload: unknown): PaymentEvent | null;
+  verify(payload: string | Buffer, signature: string): boolean;
+  parse(payload: string | Buffer, signature: string): PaymentEvent | null;
 }
 
 // ============== Bridge Status ==============

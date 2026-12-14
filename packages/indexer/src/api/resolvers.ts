@@ -10,6 +10,13 @@ import {
   dailyStats,
 } from "../db";
 
+/** Aggregate queries (COUNT/SUM without GROUP BY) always return exactly one row. */
+function single<T>(rows: T[]): T {
+  const row = rows[0];
+  if (row === undefined) throw new Error("aggregate query returned no rows");
+  return row;
+}
+
 export function createResolvers(db: Database) {
   return {
     Query: {
@@ -41,7 +48,7 @@ export function createResolvers(db: Database) {
         if (company) conditions.push(eq(campaigns.company, company));
         if (isActive !== undefined) conditions.push(eq(campaigns.isActive, isActive));
 
-        const [nodes, [{ total }]] = await Promise.all([
+        const [nodes, totalRows] = await Promise.all([
           db
             .select()
             .from(campaigns)
@@ -54,6 +61,7 @@ export function createResolvers(db: Database) {
             .from(campaigns)
             .where(conditions.length > 0 ? and(...conditions) : undefined),
         ]);
+        const { total } = single(totalRows);
 
         return {
           nodes,
@@ -91,7 +99,7 @@ export function createResolvers(db: Database) {
         const conditions = [];
         if (tier) conditions.push(eq(affiliates.tier, tier.toLowerCase()));
 
-        const [nodes, [{ total }]] = await Promise.all([
+        const [nodes, totalRows] = await Promise.all([
           db
             .select()
             .from(affiliates)
@@ -104,6 +112,7 @@ export function createResolvers(db: Database) {
             .from(affiliates)
             .where(conditions.length > 0 ? and(...conditions) : undefined),
         ]);
+        const { total } = single(totalRows);
 
         return {
           nodes,
@@ -155,7 +164,7 @@ export function createResolvers(db: Database) {
         if (startDate) conditions.push(gte(attributions.createdAt, new Date(startDate)));
         if (endDate) conditions.push(lte(attributions.createdAt, new Date(endDate)));
 
-        const [nodes, [{ total }]] = await Promise.all([
+        const [nodes, totalRows] = await Promise.all([
           db
             .select()
             .from(attributions)
@@ -168,6 +177,7 @@ export function createResolvers(db: Database) {
             .from(attributions)
             .where(conditions.length > 0 ? and(...conditions) : undefined),
         ]);
+        const { total } = single(totalRows);
 
         return {
           nodes,
@@ -211,7 +221,7 @@ export function createResolvers(db: Database) {
         if (tier) conditions.push(eq(bridges.tier, tier.toLowerCase()));
         if (isActive !== undefined) conditions.push(eq(bridges.isActive, isActive));
 
-        const [nodes, [{ total }]] = await Promise.all([
+        const [nodes, totalRows] = await Promise.all([
           db
             .select()
             .from(bridges)
@@ -224,6 +234,7 @@ export function createResolvers(db: Database) {
             .from(bridges)
             .where(conditions.length > 0 ? and(...conditions) : undefined),
         ]);
+        const { total } = single(totalRows);
 
         return {
           nodes,
@@ -266,7 +277,7 @@ export function createResolvers(db: Database) {
         if (challenger) conditions.push(eq(challenges.challenger, challenger));
         if (status) conditions.push(eq(challenges.status, status.toLowerCase()));
 
-        const [nodes, [{ total }]] = await Promise.all([
+        const [nodes, totalRows] = await Promise.all([
           db
             .select()
             .from(challenges)
@@ -279,6 +290,7 @@ export function createResolvers(db: Database) {
             .from(challenges)
             .where(conditions.length > 0 ? and(...conditions) : undefined),
         ]);
+        const { total } = single(totalRows);
 
         return {
           nodes,
@@ -320,32 +332,38 @@ export function createResolvers(db: Database) {
       },
 
       globalStats: async () => {
-        const [campaignStats] = await db
-          .select({
-            total: count(),
-            active: count(campaigns.isActive),
-          })
-          .from(campaigns);
+        const campaignStats = single(
+          await db
+            .select({
+              total: count(),
+              active: count(campaigns.isActive),
+            })
+            .from(campaigns)
+        );
 
-        const [affiliateStats] = await db.select({ total: count() }).from(affiliates);
+        const affiliateStats = single(await db.select({ total: count() }).from(affiliates));
 
-        const [bridgeStats] = await db.select({ total: count() }).from(bridges);
+        const bridgeStats = single(await db.select({ total: count() }).from(bridges));
 
-        const [attributionStats] = await db
-          .select({
-            total: count(),
-            volume: sql<number>`COALESCE(SUM(action_value), 0)`,
-            commissions: sql<number>`COALESCE(SUM(commission), 0)`,
-          })
-          .from(attributions);
+        const attributionStats = single(
+          await db
+            .select({
+              total: count(),
+              volume: sql<number>`COALESCE(SUM(action_value), 0)`,
+              commissions: sql<number>`COALESCE(SUM(commission), 0)`,
+            })
+            .from(attributions)
+        );
 
-        const [challengeStats] = await db
-          .select({
-            total: count(),
-            resolved: sql<number>`COUNT(*) FILTER (WHERE status LIKE 'resolved%')`,
-            upheld: sql<number>`COUNT(*) FILTER (WHERE outcome = 'upheld')`,
-          })
-          .from(challenges);
+        const challengeStats = single(
+          await db
+            .select({
+              total: count(),
+              resolved: sql<number>`COUNT(*) FILTER (WHERE status LIKE 'resolved%')`,
+              upheld: sql<number>`COUNT(*) FILTER (WHERE outcome = 'upheld')`,
+            })
+            .from(challenges)
+        );
 
         return {
           totalCampaigns: campaignStats.total,
@@ -400,7 +418,7 @@ export function createResolvers(db: Database) {
         parent: { id: string },
         { limit = 20, offset = 0 }: { limit?: number; offset?: number }
       ) => {
-        const [nodes, [{ total }]] = await Promise.all([
+        const [nodes, totalRows] = await Promise.all([
           db
             .select()
             .from(attributions)
@@ -413,6 +431,7 @@ export function createResolvers(db: Database) {
             .from(attributions)
             .where(eq(attributions.campaignId, parent.id)),
         ]);
+        const { total } = single(totalRows);
 
         return {
           nodes,
@@ -425,23 +444,27 @@ export function createResolvers(db: Database) {
       },
 
       stats: async (parent: { id: string }) => {
-        const [stats] = await db
-          .select({
-            totalAttributions: count(),
-            totalVolume: sql<number>`COALESCE(SUM(action_value), 0)`,
-            totalCommissions: sql<number>`COALESCE(SUM(commission), 0)`,
-            averageFraudScore: sql<number>`COALESCE(AVG(fraud_score), 0)`,
-            fraudRejections: sql<number>`COUNT(*) FILTER (WHERE status = 'slashed')`,
-          })
-          .from(attributions)
-          .where(eq(attributions.campaignId, parent.id));
+        const stats = single(
+          await db
+            .select({
+              totalAttributions: count(),
+              totalVolume: sql<number>`COALESCE(SUM(action_value), 0)`,
+              totalCommissions: sql<number>`COALESCE(SUM(commission), 0)`,
+              averageFraudScore: sql<number>`COALESCE(AVG(fraud_score), 0)`,
+              fraudRejections: sql<number>`COUNT(*) FILTER (WHERE status = 'slashed')`,
+            })
+            .from(attributions)
+            .where(eq(attributions.campaignId, parent.id))
+        );
 
-        const [{ uniqueAffiliates }] = await db
-          .select({
-            uniqueAffiliates: sql<number>`COUNT(DISTINCT affiliate_id)`,
-          })
-          .from(attributions)
-          .where(eq(attributions.campaignId, parent.id));
+        const { uniqueAffiliates } = single(
+          await db
+            .select({
+              uniqueAffiliates: sql<number>`COUNT(DISTINCT affiliate_id)`,
+            })
+            .from(attributions)
+            .where(eq(attributions.campaignId, parent.id))
+        );
 
         return {
           ...stats,
@@ -464,7 +487,7 @@ export function createResolvers(db: Database) {
         parent: { id: string },
         { limit = 20, offset = 0 }: { limit?: number; offset?: number }
       ) => {
-        const [nodes, [{ total }]] = await Promise.all([
+        const [nodes, totalRows] = await Promise.all([
           db
             .select()
             .from(attributions)
@@ -477,6 +500,7 @@ export function createResolvers(db: Database) {
             .from(attributions)
             .where(eq(attributions.affiliateId, parent.id)),
         ]);
+        const { total } = single(totalRows);
 
         return {
           nodes,
@@ -528,7 +552,7 @@ export function createResolvers(db: Database) {
         parent: { id: string },
         { limit = 20, offset = 0 }: { limit?: number; offset?: number }
       ) => {
-        const [nodes, [{ total }]] = await Promise.all([
+        const [nodes, totalRows] = await Promise.all([
           db
             .select()
             .from(attributions)
@@ -541,6 +565,7 @@ export function createResolvers(db: Database) {
             .from(attributions)
             .where(eq(attributions.bridgeId, parent.id)),
         ]);
+        const { total } = single(totalRows);
 
         return {
           nodes,
@@ -556,16 +581,18 @@ export function createResolvers(db: Database) {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
-        const [stats] = await db
-          .select({
-            todayVolume: sql<number>`COALESCE(SUM(action_value) FILTER (WHERE created_at >= ${today}), 0)`,
-            todayAttributions: sql<number>`COUNT(*) FILTER (WHERE created_at >= ${today})`,
-            totalAttributions: count(),
-            slashed: sql<number>`COUNT(*) FILTER (WHERE status = 'slashed')`,
-            averageFraudScore: sql<number>`COALESCE(AVG(fraud_score), 0)`,
-          })
-          .from(attributions)
-          .where(eq(attributions.bridgeId, parent.id));
+        const stats = single(
+          await db
+            .select({
+              todayVolume: sql<number>`COALESCE(SUM(action_value) FILTER (WHERE created_at >= ${today}), 0)`,
+              todayAttributions: sql<number>`COUNT(*) FILTER (WHERE created_at >= ${today})`,
+              totalAttributions: count(),
+              slashed: sql<number>`COUNT(*) FILTER (WHERE status = 'slashed')`,
+              averageFraudScore: sql<number>`COALESCE(AVG(fraud_score), 0)`,
+            })
+            .from(attributions)
+            .where(eq(attributions.bridgeId, parent.id))
+        );
 
         return {
           todayVolume: String(stats.todayVolume),

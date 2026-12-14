@@ -1,4 +1,10 @@
-import { Connection, PublicKey, ConfirmedSignatureInfo, Commitment } from "@solana/web3.js";
+import {
+  Connection,
+  PublicKey,
+  ConfirmedSignatureInfo,
+  Commitment,
+  Finality,
+} from "@solana/web3.js";
 import pino from "pino";
 import { NjordEventParser } from "./parser";
 import { NjordEvent, EventHandler, ListenerConfig } from "./types";
@@ -29,6 +35,11 @@ export class NjordListener {
   /**
    * Add event handler
    */
+  /** Transaction lookups only accept "confirmed" or "finalized". */
+  private get finality(): Finality {
+    return this.commitment === "finalized" ? "finalized" : "confirmed";
+  }
+
   onEvent(handler: EventHandler): void {
     this.handlers.push(handler);
   }
@@ -95,7 +106,7 @@ export class NjordListener {
 
     // Get transaction details for slot and block time
     const tx = await this.connection.getTransaction(logInfo.signature, {
-      commitment: this.commitment,
+      commitment: this.finality,
       maxSupportedTransactionVersion: 0,
     });
 
@@ -108,7 +119,7 @@ export class NjordListener {
       logInfo.logs,
       tx.slot,
       logInfo.signature,
-      tx.blockTime
+      tx.blockTime ?? null
     );
 
     for (const event of events) {
@@ -134,7 +145,7 @@ export class NjordListener {
           before: lastSignature,
           limit: 100,
         },
-        this.commitment
+        this.finality
       );
 
       if (signatures.length === 0) break;
@@ -153,12 +164,11 @@ export class NjordListener {
         totalProcessed++;
       }
 
-      lastSignature = signatures[signatures.length - 1].signature;
+      const oldest = signatures[signatures.length - 1];
+      if (!oldest) break;
+      lastSignature = oldest.signature;
 
-      this.logger.info(
-        { processed: totalProcessed, lastSlot: signatures[signatures.length - 1].slot },
-        "Backfill progress"
-      );
+      this.logger.info({ processed: totalProcessed, lastSlot: oldest.slot }, "Backfill progress");
     }
 
     this.logger.info({ totalProcessed }, "Backfill complete");
@@ -171,7 +181,7 @@ export class NjordListener {
     if (sigInfo.err) return;
 
     const tx = await this.connection.getParsedTransaction(sigInfo.signature, {
-      commitment: this.commitment,
+      commitment: this.finality,
       maxSupportedTransactionVersion: 0,
     });
 
@@ -181,7 +191,7 @@ export class NjordListener {
       tx.meta.logMessages,
       sigInfo.slot,
       sigInfo.signature,
-      sigInfo.blockTime
+      sigInfo.blockTime ?? null
     );
 
     for (const event of events) {

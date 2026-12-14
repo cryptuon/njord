@@ -5,10 +5,8 @@ import { NjordEvent, NjordEventType } from "./types";
 // Simplified IDL for event parsing (events section only)
 // In production, this would come from the actual compiled IDL
 const NJORD_IDL_EVENTS: Idl = {
-  version: "0.1.0",
-  name: "njord",
-  address: "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
-  metadata: {},
+  address: "Hm5WfS2KL4UPaUqVJ3vadCuPMCftw2oybqvpDr7fn9Hv",
+  metadata: { name: "njord", version: "0.1.0", spec: "0.1.0" },
   instructions: [],
   accounts: [],
   events: [
