@@ -107,6 +107,9 @@ pub struct Bridge {
 impl Bridge {
     pub const MAX_METADATA_URI_LEN: usize = 200;
     pub const UNBONDING_PERIOD: i64 = 7 * 24 * 60 * 60; // 7 days
+    /// Attributions a bridge must have recorded before its fraud rate is
+    /// enforced in `record_attribution`.
+    pub const MIN_ATTRIBUTIONS_FOR_FRAUD_CHECK: u64 = 50;
 
     pub const LEN: usize = 8 +  // discriminator
         32 + // operator
@@ -163,9 +166,23 @@ impl Bridge {
         })
     }
 
-    /// Check if fraud tolerance is exceeded
+    /// Check if fraud tolerance is exceeded.
+    ///
+    /// Not enforced until the bridge has recorded
+    /// `MIN_ATTRIBUTIONS_FOR_FRAUD_CHECK` attributions: with a small sample
+    /// one confirmed fraud is a very high rate (1 of 3 is 33%).
+    ///
+    /// The rate is computed from `fraud_count` and `total_attributions`
+    /// rather than read from `fraud_rate_bps`, which is only refreshed when a
+    /// challenge is resolved and so does not fall as clean attributions are
+    /// recorded.
     pub fn is_fraud_tolerance_exceeded(&self) -> bool {
-        self.fraud_rate_bps > self.tier.fraud_tolerance_bps()
+        if self.total_attributions < Self::MIN_ATTRIBUTIONS_FOR_FRAUD_CHECK {
+            return false;
+        }
+        // fraud_count / total_attributions > tolerance_bps / 10_000, without division.
+        (self.fraud_count as u128) * 10_000
+            > (self.tier.fraud_tolerance_bps() as u128) * (self.total_attributions as u128)
     }
 
     /// Calculate slash amount for fraud
@@ -201,4 +218,115 @@ impl BridgeStake {
         8 +  // unbonding_amount
         8 +  // unbonding_ends_at
         1;   // bump
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const DAY: i64 = 24 * 60 * 60;
+
+    fn bridge(tier: BridgeTier, total_attributions: u64, fraud_count: u32) -> Bridge {
+        Bridge {
+            operator: Pubkey::default(),
+            stake_account: Pubkey::default(),
+            staked_amount: tier.min_stake(),
+            tier,
+            status: BridgeStatus::Active,
+            region: *b"US\0\0",
+            total_attributions,
+            total_volume: 0,
+            daily_volume: 0,
+            daily_volume_reset_at: 0,
+            fraud_rate_bps: 0,
+            fraud_count,
+            reputation_score: 0,
+            total_fees_earned: 0,
+            slashing_count: 0,
+            last_slashed_at: 0,
+            unbonding_amount: 0,
+            unbonding_ends_at: 0,
+            registered_at: 0,
+            last_active_at: 0,
+            metadata_uri: String::new(),
+            bump: 0,
+        }
+    }
+
+    #[test]
+    fn fraud_tolerance_per_tier_at_and_above_limit() {
+        // 10,000 attributions: tolerance_bps frauds is exactly at the limit.
+        for (tier, at_limit) in [
+            (BridgeTier::Bronze, 200),
+            (BridgeTier::Silver, 100),
+            (BridgeTier::Gold, 50),
+            (BridgeTier::Platinum, 25),
+        ] {
+            assert!(
+                !bridge(tier, 10_000, 0).is_fraud_tolerance_exceeded(),
+                "{tier:?}"
+            );
+            assert!(
+                !bridge(tier, 10_000, at_limit).is_fraud_tolerance_exceeded(),
+                "{tier:?}"
+            );
+            assert!(
+                bridge(tier, 10_000, at_limit + 1).is_fraud_tolerance_exceeded(),
+                "{tier:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn fraud_tolerance_waits_for_minimum_sample() {
+        let min = Bridge::MIN_ATTRIBUTIONS_FOR_FRAUD_CHECK;
+        // One fraud out of three is 33%, but the sample is too small.
+        assert!(!bridge(BridgeTier::Bronze, 3, 1).is_fraud_tolerance_exceeded());
+        assert!(!bridge(BridgeTier::Bronze, min - 1, 10).is_fraud_tolerance_exceeded());
+        assert!(bridge(BridgeTier::Bronze, min, 10).is_fraud_tolerance_exceeded());
+    }
+
+    #[test]
+    fn fraud_tolerance_ignores_stale_stored_rate() {
+        // fraud_rate_bps was last set when the bridge had few attributions.
+        let mut b = bridge(BridgeTier::Bronze, 1_000, 1);
+        b.fraud_rate_bps = 3_333;
+        assert!(!b.is_fraud_tolerance_exceeded());
+    }
+
+    #[test]
+    fn can_process_volume_within_and_over_daily_limit() {
+        let limit = BridgeTier::Bronze.daily_volume_limit();
+        let mut b = bridge(BridgeTier::Bronze, 0, 0);
+        b.daily_volume_reset_at = 1_000;
+        b.daily_volume = limit - 10;
+        assert!(b.can_process_volume(10, 1_000 + DAY - 1));
+        assert!(!b.can_process_volume(11, 1_000 + DAY - 1));
+    }
+
+    #[test]
+    fn can_process_volume_resets_after_24_hours() {
+        let limit = BridgeTier::Bronze.daily_volume_limit();
+        let mut b = bridge(BridgeTier::Bronze, 0, 0);
+        b.daily_volume_reset_at = 1_000;
+        b.daily_volume = limit;
+        assert!(!b.can_process_volume(1, 1_000 + DAY - 1));
+        assert!(b.can_process_volume(limit, 1_000 + DAY));
+        assert!(!b.can_process_volume(limit + 1, 1_000 + DAY));
+    }
+
+    #[test]
+    fn can_process_volume_requires_active_status() {
+        let mut b = bridge(BridgeTier::Bronze, 0, 0);
+        b.status = BridgeStatus::Suspended;
+        assert!(!b.can_process_volume(1, 0));
+    }
+
+    #[test]
+    fn platinum_volume_is_unlimited_but_does_not_overflow() {
+        let mut b = bridge(BridgeTier::Platinum, 0, 0);
+        b.daily_volume = u64::MAX;
+        assert!(b.can_process_volume(0, 0));
+        assert!(!b.can_process_volume(1, 0));
+    }
 }
