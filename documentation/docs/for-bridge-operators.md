@@ -39,6 +39,9 @@ In the current design, a larger operator bond unlocks higher volume limits and b
 | **Gold** | 20× base | $1,000,000 | < 0.5% dispute rate |
 | **Platinum** | 50× base | Unlimited | < 0.25% dispute rate |
 
+!!! note "What the program enforces today"
+    Once a bridge has recorded at least 50 attributions, `record_attribution` fails with `BridgeFraudToleranceExceeded` while the bridge's confirmed fraud count, as a share of its attributions, is above its tier's tolerance. Below 50 attributions the check is skipped, because one confirmed fraud in a small sample is a very high rate.
+
 ---
 
 ## Revenue Streams

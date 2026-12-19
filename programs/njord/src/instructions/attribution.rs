@@ -54,7 +54,10 @@ pub struct RecordAttribution<'info> {
         mut,
         seeds = [b"bridge", bridge_operator.key().as_ref()],
         bump = bridge.bump,
-        constraint = bridge.status == BridgeStatus::Active @ NjordError::BridgeNotActive
+        constraint = bridge.status == BridgeStatus::Active @ NjordError::BridgeNotActive,
+        // Only enforced once the bridge has MIN_ATTRIBUTIONS_FOR_FRAUD_CHECK
+        // attributions; see Bridge::is_fraud_tolerance_exceeded.
+        constraint = !bridge.is_fraud_tolerance_exceeded() @ NjordError::BridgeFraudToleranceExceeded
     )]
     pub bridge: Account<'info, Bridge>,
 
