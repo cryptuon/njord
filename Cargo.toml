@@ -14,8 +14,8 @@ repository = "https://github.com/cryptuon/njord"
 documentation = "https://docs.cryptuon.com/njord/"
 
 [workspace.dependencies]
-anchor-lang = "0.32.1"
-anchor-spl = "0.32.1"
+anchor-lang = "1.0.3"
+anchor-spl = "1.0.3"
 
 [profile.release]
 overflow-checks = true
