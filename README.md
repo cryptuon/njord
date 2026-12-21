@@ -239,7 +239,7 @@ For detailed setup, deployment, and API documentation, see the [Developer Guide]
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), pick an issue from the [roadmap board](https://github.com/orgs/cryptuon/projects/1), and ask questions in [Discussions](https://github.com/cryptuon/njord/discussions).
 
-Report security issues privately through [GitHub private vulnerability reporting](https://github.com/cryptuon/njord/security/advisories/new), or email contact@cryptuon.com. See [SECURITY.md](SECURITY.md).
+Report security findings as public issues with the `security` label; when a finding must stay private, use [GitHub private vulnerability reporting](https://github.com/cryptuon/njord/security/advisories/new) or email contact@cryptuon.com. See [SECURITY.md](SECURITY.md).
 
 ## Contributors
 

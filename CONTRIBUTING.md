@@ -22,7 +22,7 @@ Use a local validator or devnet with a throwaway keypair. Never test against mai
 
 ## Reporting issues
 
-Security problems go through [private vulnerability reporting](https://github.com/cryptuon/njord/security/advisories/new), not public issues (see [SECURITY.md](SECURITY.md)).
+Security findings go in public issues with the `security` label by default (findings are public on purpose while Njord is pre-launch). Use [private vulnerability reporting](https://github.com/cryptuon/njord/security/advisories/new) only when a finding must stay private (see [SECURITY.md](SECURITY.md)).
 
 When opening an issue, please include:
 
@@ -67,6 +67,13 @@ Smaller, well-described PRs are merged faster than large multi-purpose ones.
 - Test coverage on edge cases
 - Platform-specific bug reports
 - Real-world usage notes
+
+## Releasing
+
+Maintainers only. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading, bump the versions in the `package.json` files (and the workspace version in `Cargo.toml` if the program changed), and merge that to `main`.
+Then tag the merge commit `vX.Y.Z` and push the tag (`git tag vX.Y.Z && git push origin vX.Y.Z`).
+The release workflow creates the GitHub Release with that `CHANGELOG.md` section as its notes, and fails if the section is missing.
+It does not deploy the program; devnet and mainnet deployments stay manual workflows.
 
 ## Code of conduct
 
