@@ -1,0 +1,11 @@
+{
+  "title": "njord: SDK and bridge-sdk unit tests (no network needed)",
+  "cwd": "/tmp/njord",
+  "env": {"VITE_CJS_IGNORE_WARNING": "1"},
+  "steps": [
+    {"cmd": "# PDA helpers, account reads and customer-id hashing in @njord/sdk"},
+    {"cmd": "pnpm -s --filter @njord/sdk test", "max_lines": 14, "timeout": 180},
+    {"cmd": "# Stripe/Razorpay webhook verification in the bridge operator SDK"},
+    {"cmd": "pnpm -s --filter @njord/bridge-sdk test", "max_lines": 10, "timeout": 180}
+  ]
+}
