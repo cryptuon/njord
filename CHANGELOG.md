@@ -5,6 +5,34 @@ All notable changes to the Njord Protocol will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The NJORD token design is withdrawn; docs describe what the program does instead of unmeasured settlement times.
+- `blake3` is pinned to 1.8.2 so the SBF toolchain can build the program.
+- `@njord/react` write hooks without SDK support fail with a clear error.
+
+### Fixed
+
+- `record_attribution` enforces the bridge fraud tolerance (#37).
+- `@njord/bridge-sdk` and `@njord/indexer` type-check and build.
+
+### Security
+
+- Repeated `withdraw_campaign_funds` calls can no longer drain a campaign's escrow.
+- `resolve_challenge` requires the protocol authority's signature.
+- `@njord/bridge-sdk` verifies Razorpay payment signatures with the key secret.
+- `@njord/sdk` hashes customer identifiers with SHA-256 instead of XOR folding.
+
+### Planned
+
+- Mainnet deployment (pending audit)
+- No token is planned: the earlier NJORD token design has been withdrawn, and any token is for the community to decide by consensus
+- Multi-sig treasury setup
+- Additional bridge operator features
+- Enhanced fraud detection ML models
+
 ## [0.1.0] - 2025-01-09
 
 ### Added
@@ -52,15 +80,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added comprehensive account validation with Anchor constraints
 - Challenge bond system for fraud deterrence
 - Tiered hold periods based on affiliate reputation
-
----
-
-## [Unreleased]
-
-### Planned
-
-- Mainnet deployment (pending audit)
-- No token is planned: the earlier NJORD token design has been withdrawn, and any token is for the community to decide by consensus
-- Multi-sig treasury setup
-- Additional bridge operator features
-- Enhanced fraud detection ML models

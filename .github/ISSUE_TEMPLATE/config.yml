@@ -3,9 +3,9 @@ contact_links:
   - name: Questions (Discussions Q&A)
     url: https://github.com/cryptuon/njord/discussions/categories/q-a
     about: Ask how to use or build on njord.
-  - name: Report a vulnerability privately
+  - name: Report a security finding privately
     url: https://github.com/cryptuon/njord/security/advisories/new
-    about: Use GitHub private vulnerability reporting for security issues. Never open a public issue.
+    about: Security findings are public issues with the security label by default (see SECURITY.md). Use this only when a finding must stay private.
   - name: Contributing guide
     url: https://github.com/cryptuon/njord/blob/main/CONTRIBUTING.md
     about: How to pick an issue, claim it and open a pull request.
