@@ -22,4 +22,5 @@ cluster = "devnet"
 wallet = "~/.config/solana/njord-devnet-deployer.json"
 
 [scripts]
-test = "npx ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+# Avoid a V8 pretenuring crash with LiteSVM on Node 22.
+test = "node --no-allocation-site-pretenuring packages/sdk/tests/expire-challenge.cjs && npx ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"

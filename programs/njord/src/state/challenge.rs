@@ -127,7 +127,10 @@ impl Challenge {
 
     /// Check if challenge has expired
     pub fn is_expired(&self, current_time: i64) -> bool {
-        self.status != ChallengeStatus::Resolved && current_time >= self.resolution_deadline
+        matches!(
+            self.status,
+            ChallengeStatus::Pending | ChallengeStatus::EvidenceSubmitted
+        ) && current_time >= self.resolution_deadline
     }
 }
 

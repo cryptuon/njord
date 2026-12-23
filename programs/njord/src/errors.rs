@@ -123,4 +123,6 @@ pub enum NjordError {
     InvalidParameterId,
     #[msg("Fee too high (max 10%)")]
     FeeTooHigh,
+    #[msg("Challenge is not open or its resolution deadline has not passed")]
+    ChallengeNotExpirable,
 }

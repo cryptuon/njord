@@ -83,6 +83,10 @@ sequenceDiagram
     Escrow->>Affiliate: net commission in USDC
 ```
 
+If a challenge remains open at its resolution deadline, anyone can call `expire_challenge`.
+The challenger gets the full bond back and neither party incurs a penalty. The attribution
+returns to `Pending` with its original commission and can settle once its original hold period ends.
+
 The protocol and bridge fees are recorded on the attribution and the bridge account at settlement; only the net
 commission is transferred out of the escrow in `settle_attribution`. `@njord/indexer` listens to program logs and
 serves GraphQL, and `apps/dashboard` reads accounts through `@njord/sdk`.
