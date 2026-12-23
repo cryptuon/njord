@@ -65,6 +65,7 @@ export class StripeWebhookHandler implements WebhookHandler {
           : (data as Stripe.Checkout.Session).amount_total;
 
       return {
+        // The Checkout Session or PaymentIntent ID stays stable across webhook retries.
         id: data.id,
         amount: amount ?? 0,
         currency: (data.currency ?? "usd").toUpperCase(),
