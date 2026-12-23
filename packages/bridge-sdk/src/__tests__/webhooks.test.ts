@@ -1,24 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import crypto from "crypto";
-
-// Mock Stripe
-vi.mock("stripe", () => {
-  return {
-    default: vi.fn().mockImplementation(() => ({
-      webhooks: {
-        constructEvent: vi.fn(),
-      },
-      checkout: {
-        sessions: {
-          create: vi.fn().mockResolvedValue({
-            id: "cs_test_123",
-            url: "https://checkout.stripe.com/test",
-          }),
-        },
-      },
-    })),
-  };
-});
+import { once } from "node:events";
+import { BridgeServer } from "../api/server";
+import type { NjordBridge } from "../bridge";
 
 // Mock Razorpay
 vi.mock("razorpay", () => {
@@ -33,6 +17,64 @@ vi.mock("razorpay", () => {
       },
     })),
   };
+});
+
+describe("Webhook request bodies", () => {
+  const metadata = { campaign_id: "campaign", affiliate_id: "affiliate" };
+  const payment = { id: "pay_123", currency: "usd", created_at: 1704067200 };
+
+  it.each(["stripe", "razorpay"])("verifies the exact JSON bytes for %s", async (provider) => {
+    const webhookSecret = "test_secret";
+    const processAttribution = vi.fn().mockResolvedValue({ success: true });
+    const app = new BridgeServer({
+      bridge: { processAttribution } as unknown as NjordBridge,
+      stripe: { secretKey: "sk_test", webhookSecret },
+      razorpay: { keyId: "test", keySecret: "secret", webhookSecret },
+    }).getApp();
+
+    const stripe = provider === "stripe";
+    const event = stripe
+      ? {
+          type: "payment_intent.succeeded",
+          data: { object: { ...payment, amount_received: 500, metadata } },
+        }
+      : {
+          event: "payment.captured",
+          payload: { payment: { entity: { ...payment, amount: 500, notes: metadata } } },
+        };
+    const body = JSON.stringify(event, null, 2) + "\n";
+    const timestamp = Math.floor(Date.now() / 1000);
+    const signature = crypto
+      .createHmac("sha256", webhookSecret)
+      .update(stripe ? `${timestamp}.${body}` : body)
+      .digest("hex");
+
+    const server = app.listen(0, "127.0.0.1");
+    try {
+      await once(server, "listening");
+      const address = server.address();
+      if (!address || typeof address === "string") throw new Error("Missing server port");
+      const post = (payload: string) =>
+        fetch(`http://127.0.0.1:${address.port}/webhooks/${provider}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            [stripe ? "stripe-signature" : "x-razorpay-signature"]: stripe
+              ? `t=${timestamp},v1=${signature}`
+              : signature,
+          },
+          body: payload,
+        });
+
+      const response = await post(body);
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ received: true, processed: true });
+      expect((await post(body.trimEnd())).status).toBe(400);
+      expect(processAttribution).toHaveBeenCalledTimes(1);
+    } finally {
+      server.close();
+    }
+  });
 });
 
 describe("Webhook Signature Verification", () => {

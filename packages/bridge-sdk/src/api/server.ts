@@ -91,7 +91,7 @@ export class BridgeServer {
 
     // JSON parser (except for webhook routes that need raw body)
     app.use((req, res, next) => {
-      if (req.path.startsWith("/webhooks/stripe")) {
+      if (req.path.startsWith("/webhooks/")) {
         next();
       } else {
         express.json()(req, res, next);
