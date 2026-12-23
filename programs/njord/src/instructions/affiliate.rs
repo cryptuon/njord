@@ -225,6 +225,14 @@ pub fn join_campaign(ctx: Context<JoinCampaign>) -> Result<()> {
         campaign.campaign_id
     );
 
+    emit!(crate::events::AffiliateRegistered {
+        affiliate: profile.key(),
+        registration: registration.key(),
+        campaign: campaign.key(),
+        wallet: profile.wallet,
+        tier: profile.tier,
+        approved: campaign.auto_approve,
+    });
     Ok(())
 }
 

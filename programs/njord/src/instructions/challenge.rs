@@ -113,6 +113,14 @@ pub fn create_challenge(
         min_bond
     );
 
+    emit!(crate::events::ChallengeCreated {
+        challenge: challenge.key(),
+        attribution: challenge.attribution,
+        challenger: challenge.challenger,
+        challenger_type: challenge.challenger_type,
+        bond_amount: challenge.bond_amount,
+        evidence_uri: challenge.evidence_uri.clone(),
+    });
     Ok(())
 }
 
@@ -393,5 +401,13 @@ pub fn resolve_challenge(
     challenge.resolved_at = clock.unix_timestamp;
     challenge.resolver = ctx.accounts.resolver.key();
 
+    emit!(crate::events::ChallengeResolved {
+        challenge: challenge.key(),
+        attribution: challenge.attribution,
+        campaign: campaign.key(),
+        spent: campaign.spent,
+        outcome: challenge.outcome,
+        resolved_by: challenge.resolver,
+    });
     Ok(())
 }

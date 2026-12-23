@@ -48,7 +48,7 @@ settlement) is the payment leg that agents and backends need for pay-per-action 
 | `@njord/sdk` | PDA helpers and account reads work. **No transaction builders yet** ([#1](https://github.com/cryptuon/njord/issues/1)). |
 | `@njord/react` | Read hooks work; write hooks (create/fund campaign, register, stake) throw `NotImplementedError` until #1 lands. |
 | `@njord/bridge-sdk` | Stripe/Razorpay webhook handling works; submitting attributions on-chain is **still a mock** ([#2](https://github.com/cryptuon/njord/issues/2)). |
-| `@njord/indexer` | Builds; the program does not emit Anchor events yet, so event indexing is incomplete. |
+| `@njord/indexer` | Decodes Anchor events using the IDL exported by `@njord/sdk`. |
 | Token, mainnet | No token: the earlier NJORD token design has been withdrawn ([notice](documentation/docs/tokenomics.md)). Mainnet is not launched and needs community consensus. |
 
 **Token:** none exists. The draft token code in this repo is not deployed to mainnet (the program runs on devnet only) and has no value. Whether Njord ever has a token is for the community to decide by consensus; any token would be earned, never sold.
@@ -87,6 +87,11 @@ The protocol and bridge fees are recorded on the attribution and the bridge acco
 commission is transferred out of the escrow in `settle_attribution`. `@njord/indexer` listens to program logs and
 serves GraphQL, and `apps/dashboard` reads accounts through `@njord/sdk`.
 
+The program emits Anchor events for campaign creation and funding, affiliate registration, bridge
+registration, attribution recording and settlement, and challenge creation and resolution. Use
+`NJORD_IDL` from `@njord/sdk` to decode logs from a deployment of this version. Attribution events
+contain the customer hash only.
+
 ## Features
 
 | Feature | Status | Where |
@@ -101,7 +106,7 @@ serves GraphQL, and `apps/dashboard` reads accounts through `@njord/sdk`.
 | SDK transaction builders and React write hooks | 🚧 | [#1](https://github.com/cryptuon/njord/issues/1) |
 | Bridge SDK: Stripe/Razorpay webhooks | ✅ | [`packages/bridge-sdk`](packages/bridge-sdk) |
 | Bridge SDK: on-chain attribution submission | 🚧 | [#2](https://github.com/cryptuon/njord/issues/2) |
-| Indexer with GraphQL API (needs program events) | 🚧 | [`packages/indexer`](packages/indexer) |
+| Indexer with GraphQL API | 🚧 | [`packages/indexer`](packages/indexer) |
 | Anchor integration tests in CI | 📋 | [#4](https://github.com/cryptuon/njord/issues/4) |
 | Agent-native pay-per-action API, x402 adapter, budget guardrails | 📋 | [ROADMAP.md](ROADMAP.md) |
 | Mainnet deployment (needs audit and community consensus) | 📋 | [ROADMAP.md](ROADMAP.md) |

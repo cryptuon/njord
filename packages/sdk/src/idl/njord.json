@@ -4,8 +4,8 @@
     "name": "njord",
     "version": "0.1.0",
     "spec": "0.1.0",
-    "description": "Njord - Decentralized Affiliate Marketing Protocol",
-    "repository": "https://github.com/njord-protocol/njord"
+    "description": "Pay-per-verified-action USDC escrow on Solana (Anchor), built for affiliate marketing. Devnet only, unaudited.",
+    "repository": "https://github.com/cryptuon/njord"
   },
   "instructions": [
     {
@@ -2138,6 +2138,10 @@
         },
         {
           "name": "authority",
+          "docs": [
+            "Protocol authority. Must sign: `has_one = authority` on `config` only",
+            "checks the key, so without a signature any caller could resolve challenges."
+          ],
           "signer": true,
           "relations": [
             "config"
@@ -3466,6 +3470,112 @@
       ]
     }
   ],
+  "events": [
+    {
+      "name": "AffiliateRegistered",
+      "discriminator": [
+        105,
+        5,
+        31,
+        167,
+        189,
+        121,
+        113,
+        42
+      ]
+    },
+    {
+      "name": "AttributionRecorded",
+      "discriminator": [
+        146,
+        41,
+        166,
+        209,
+        4,
+        234,
+        124,
+        51
+      ]
+    },
+    {
+      "name": "AttributionSettled",
+      "discriminator": [
+        141,
+        225,
+        30,
+        9,
+        59,
+        93,
+        68,
+        188
+      ]
+    },
+    {
+      "name": "BridgeRegistered",
+      "discriminator": [
+        100,
+        152,
+        98,
+        137,
+        208,
+        182,
+        165,
+        204
+      ]
+    },
+    {
+      "name": "CampaignCreated",
+      "discriminator": [
+        9,
+        98,
+        69,
+        61,
+        53,
+        131,
+        64,
+        152
+      ]
+    },
+    {
+      "name": "CampaignFunded",
+      "discriminator": [
+        46,
+        83,
+        210,
+        201,
+        110,
+        227,
+        24,
+        212
+      ]
+    },
+    {
+      "name": "ChallengeCreated",
+      "discriminator": [
+        166,
+        178,
+        174,
+        178,
+        11,
+        172,
+        98,
+        243
+      ]
+    },
+    {
+      "name": "ChallengeResolved",
+      "discriminator": [
+        100,
+        153,
+        38,
+        123,
+        172,
+        250,
+        166,
+        105
+      ]
+    }
+  ],
   "errors": [
     {
       "code": 6000,
@@ -3853,6 +3963,42 @@
       }
     },
     {
+      "name": "AffiliateRegistered",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "affiliate",
+            "type": "pubkey"
+          },
+          {
+            "name": "registration",
+            "type": "pubkey"
+          },
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "tier",
+            "type": {
+              "defined": {
+                "name": "AffiliateTier"
+              }
+            }
+          },
+          {
+            "name": "approved",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
       "name": "AffiliateRegistration",
       "docs": [
         "Affiliate registration for a specific campaign"
@@ -4172,6 +4318,83 @@
       }
     },
     {
+      "name": "AttributionRecorded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "attribution",
+            "type": "pubkey"
+          },
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "affiliate",
+            "type": "pubkey"
+          },
+          {
+            "name": "bridge",
+            "type": "pubkey"
+          },
+          {
+            "name": "customer_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "action_value",
+            "type": "u64"
+          },
+          {
+            "name": "commission",
+            "type": "u64"
+          },
+          {
+            "name": "fraud_score",
+            "type": "u8"
+          },
+          {
+            "name": "release_time",
+            "type": "i64"
+          },
+          {
+            "name": "spent",
+            "type": "u64"
+          },
+          {
+            "name": "total_attributions",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AttributionSettled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "attribution",
+            "type": "pubkey"
+          },
+          {
+            "name": "net_commission",
+            "type": "u64"
+          },
+          {
+            "name": "settled_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
       "name": "AttributionStatus",
       "type": {
         "kind": "enum",
@@ -4368,6 +4591,34 @@
               "Bump seed"
             ],
             "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BridgeRegistered",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "bridge",
+            "type": "pubkey"
+          },
+          {
+            "name": "operator",
+            "type": "pubkey"
+          },
+          {
+            "name": "stake_amount",
+            "type": "u64"
+          },
+          {
+            "name": "tier",
+            "type": {
+              "defined": {
+                "name": "BridgeTier"
+              }
+            }
           }
         ]
       }
@@ -4651,6 +4902,78 @@
       }
     },
     {
+      "name": "CampaignCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "company",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "campaign_id",
+            "type": "u64"
+          },
+          {
+            "name": "commission_type",
+            "type": {
+              "defined": {
+                "name": "CommissionType"
+              }
+            }
+          },
+          {
+            "name": "commission_value",
+            "type": "u16"
+          },
+          {
+            "name": "budget",
+            "type": "u64"
+          },
+          {
+            "name": "hold_period",
+            "type": "i64"
+          },
+          {
+            "name": "min_affiliate_tier",
+            "type": {
+              "defined": {
+                "name": "AffiliateTier"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CampaignFunded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "budget",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
       "name": "CampaignStatus",
       "type": {
         "kind": "enum",
@@ -4789,6 +5112,42 @@
       }
     },
     {
+      "name": "ChallengeCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "challenge",
+            "type": "pubkey"
+          },
+          {
+            "name": "attribution",
+            "type": "pubkey"
+          },
+          {
+            "name": "challenger",
+            "type": "pubkey"
+          },
+          {
+            "name": "challenger_type",
+            "type": {
+              "defined": {
+                "name": "ChallengerType"
+              }
+            }
+          },
+          {
+            "name": "bond_amount",
+            "type": "u64"
+          },
+          {
+            "name": "evidence_uri",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
       "name": "ChallengeOutcome",
       "type": {
         "kind": "enum",
@@ -4804,6 +5163,42 @@
           },
           {
             "name": "Inconclusive"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ChallengeResolved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "challenge",
+            "type": "pubkey"
+          },
+          {
+            "name": "attribution",
+            "type": "pubkey"
+          },
+          {
+            "name": "campaign",
+            "type": "pubkey"
+          },
+          {
+            "name": "spent",
+            "type": "u64"
+          },
+          {
+            "name": "outcome",
+            "type": {
+              "defined": {
+                "name": "ChallengeOutcome"
+              }
+            }
+          },
+          {
+            "name": "resolved_by",
+            "type": "pubkey"
           }
         ]
       }
