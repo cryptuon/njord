@@ -122,7 +122,7 @@ pub fn create_voting_escrow(
         to: ctx.accounts.escrow_vault.to_account_info(),
         authority: ctx.accounts.owner.to_account_info(),
     };
-    let cpi_ctx = CpiContext::new(ctx.accounts.token_program.to_account_info(), cpi_accounts);
+    let cpi_ctx = CpiContext::new(ctx.accounts.token_program.key(), cpi_accounts);
     transfer(cpi_ctx, amount)?;
 
     // Initialize voting escrow
@@ -211,7 +211,7 @@ pub fn increase_lock_amount(ctx: Context<IncreaseLockAmount>, amount: u64) -> Re
         to: ctx.accounts.escrow_vault.to_account_info(),
         authority: ctx.accounts.owner.to_account_info(),
     };
-    let cpi_ctx = CpiContext::new(ctx.accounts.token_program.to_account_info(), cpi_accounts);
+    let cpi_ctx = CpiContext::new(ctx.accounts.token_program.key(), cpi_accounts);
     transfer(cpi_ctx, amount)?;
 
     escrow.locked_amount += amount;
@@ -271,7 +271,7 @@ pub fn withdraw_unlocked(ctx: Context<WithdrawUnlocked>) -> Result<()> {
         authority: ctx.accounts.escrow_vault_authority.to_account_info(),
     };
     let cpi_ctx = CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
+        ctx.accounts.token_program.key(),
         cpi_accounts,
         signer_seeds,
     );

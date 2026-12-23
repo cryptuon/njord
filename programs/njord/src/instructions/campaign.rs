@@ -148,7 +148,7 @@ pub fn fund_campaign(ctx: Context<FundCampaign>, amount: u64) -> Result<()> {
         to: ctx.accounts.escrow.to_account_info(),
         authority: ctx.accounts.company.to_account_info(),
     };
-    let cpi_program = ctx.accounts.token_program.to_account_info();
+    let cpi_program = ctx.accounts.token_program.key();
     let cpi_ctx = CpiContext::new(cpi_program, cpi_accounts);
     token::transfer(cpi_ctx, amount)?;
 
@@ -254,7 +254,7 @@ pub fn withdraw_campaign_funds(ctx: Context<WithdrawCampaignFunds>) -> Result<()
         to: ctx.accounts.company_token_account.to_account_info(),
         authority: ctx.accounts.campaign.to_account_info(),
     };
-    let cpi_program = ctx.accounts.token_program.to_account_info();
+    let cpi_program = ctx.accounts.token_program.key();
     let cpi_ctx = CpiContext::new_with_signer(cpi_program, cpi_accounts, signer);
     token::transfer(cpi_ctx, remaining)?;
 

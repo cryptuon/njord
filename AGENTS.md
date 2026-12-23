@@ -16,10 +16,10 @@ pnpm build                       # tsup for packages, vite/astro for apps
 pnpm --filter @njord/sdk test    # one package
 ```
 
-Anchor program (CI job `anchor-build`): Anchor 0.32.1 (`Anchor.toml`), Agave/Solana CLI 2.3.x, stable Rust.
+Anchor program (CI job `anchor-build`): Anchor 1.0.3 (`Anchor.toml`), Agave/Solana CLI 3.1.10, stable Rust.
 
 ```sh
-anchor build                     # builds programs/njord and writes target/idl/njord.json
+anchor build --ignore-keys       # builds programs/njord and writes target/idl/njord.json
 anchor test                      # tests/njord.ts on a local validator; not run in CI yet (#4)
 ```
 
