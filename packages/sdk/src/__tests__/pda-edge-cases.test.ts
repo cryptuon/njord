@@ -58,7 +58,7 @@ describe("PDA Edge Cases", () => {
   });
 
   describe("Attribution PDA with various nonces", () => {
-    const campaign = Keypair.generate().publicKey;
+    const campaign = new PublicKey(crypto.getRandomValues(new Uint8Array(32)));
 
     it("handles empty nonce (all zeros)", () => {
       const nonce = new Uint8Array(16).fill(0);
@@ -94,9 +94,9 @@ describe("PDA Edge Cases", () => {
       expect(pda1.equals(pda2)).toBe(false);
     });
 
-    it("generates different PDAs for same nonce but different campaigns", () => {
-      const campaign1 = Keypair.generate().publicKey;
-      const campaign2 = Keypair.generate().publicKey;
+    it("generates different PDAs for same nonce but different campaigns", async () => {
+      const campaign1 = (await Keypair.generate()).publicKey;
+      const campaign2 = (await Keypair.generate()).publicKey;
       const nonce = new Uint8Array(16).fill(42);
 
       const [pda1] = client.getAttributionPDA(campaign1, nonce);
@@ -107,7 +107,7 @@ describe("PDA Edge Cases", () => {
   });
 
   describe("Customer Attribution PDA with various hashes", () => {
-    const campaign = Keypair.generate().publicKey;
+    const campaign = new PublicKey(crypto.getRandomValues(new Uint8Array(32)));
 
     it("handles empty hash (all zeros)", () => {
       const hash = new Uint8Array(32).fill(0);
@@ -137,9 +137,9 @@ describe("PDA Edge Cases", () => {
   });
 
   describe("Registration PDA ordering", () => {
-    it("uses consistent ordering for campaign and profile", () => {
-      const campaign = Keypair.generate().publicKey;
-      const profile = Keypair.generate().publicKey;
+    it("uses consistent ordering for campaign and profile", async () => {
+      const campaign = (await Keypair.generate()).publicKey;
+      const profile = (await Keypair.generate()).publicKey;
 
       const [pda1] = client.getAffiliateRegistrationPDA(campaign, profile);
       const [pda2] = client.getAffiliateRegistrationPDA(campaign, profile);
@@ -147,9 +147,9 @@ describe("PDA Edge Cases", () => {
       expect(pda1.equals(pda2)).toBe(true);
     });
 
-    it("generates different PDAs when arguments are swapped", () => {
-      const key1 = Keypair.generate().publicKey;
-      const key2 = Keypair.generate().publicKey;
+    it("generates different PDAs when arguments are swapped", async () => {
+      const key1 = (await Keypair.generate()).publicKey;
+      const key2 = (await Keypair.generate()).publicKey;
 
       // Using key1 as campaign, key2 as profile
       const [pda1] = client.getAffiliateRegistrationPDA(key1, key2);
@@ -161,9 +161,9 @@ describe("PDA Edge Cases", () => {
   });
 
   describe("Escrow PDA derivation", () => {
-    it("generates unique escrow for each campaign", () => {
-      const campaign1 = Keypair.generate().publicKey;
-      const campaign2 = Keypair.generate().publicKey;
+    it("generates unique escrow for each campaign", async () => {
+      const campaign1 = (await Keypair.generate()).publicKey;
+      const campaign2 = (await Keypair.generate()).publicKey;
 
       const [escrow1] = client.getEscrowPDA(campaign1);
       const [escrow2] = client.getEscrowPDA(campaign2);
@@ -171,8 +171,8 @@ describe("PDA Edge Cases", () => {
       expect(escrow1.equals(escrow2)).toBe(false);
     });
 
-    it("generates deterministic escrow for same campaign", () => {
-      const campaign = Keypair.generate().publicKey;
+    it("generates deterministic escrow for same campaign", async () => {
+      const campaign = (await Keypair.generate()).publicKey;
 
       const [escrow1] = client.getEscrowPDA(campaign);
       const [escrow2] = client.getEscrowPDA(campaign);
@@ -182,25 +182,25 @@ describe("PDA Edge Cases", () => {
   });
 
   describe("Stake PDA derivation", () => {
-    it("derives affiliate stake PDA from profile", () => {
-      const profile = Keypair.generate().publicKey;
+    it("derives affiliate stake PDA from profile", async () => {
+      const profile = (await Keypair.generate()).publicKey;
       const [stakePda, bump] = client.getAffiliateStakePDA(profile);
 
       expect(stakePda).toBeInstanceOf(PublicKey);
       expect(bump).toBeGreaterThanOrEqual(0);
     });
 
-    it("derives bridge stake PDA from bridge", () => {
-      const bridge = Keypair.generate().publicKey;
+    it("derives bridge stake PDA from bridge", async () => {
+      const bridge = (await Keypair.generate()).publicKey;
       const [stakePda, bump] = client.getBridgeStakePDA(bridge);
 
       expect(stakePda).toBeInstanceOf(PublicKey);
       expect(bump).toBeGreaterThanOrEqual(0);
     });
 
-    it("generates different stake PDAs for different entities", () => {
-      const entity1 = Keypair.generate().publicKey;
-      const entity2 = Keypair.generate().publicKey;
+    it("generates different stake PDAs for different entities", async () => {
+      const entity1 = (await Keypair.generate()).publicKey;
+      const entity2 = (await Keypair.generate()).publicKey;
 
       const [affiliateStake1] = client.getAffiliateStakePDA(entity1);
       const [affiliateStake2] = client.getAffiliateStakePDA(entity2);
@@ -215,17 +215,17 @@ describe("PDA Edge Cases", () => {
   });
 
   describe("Challenge PDA derivation", () => {
-    it("derives challenge PDA from attribution", () => {
-      const attribution = Keypair.generate().publicKey;
+    it("derives challenge PDA from attribution", async () => {
+      const attribution = (await Keypair.generate()).publicKey;
       const [challengePda, bump] = client.getChallengePDA(attribution);
 
       expect(challengePda).toBeInstanceOf(PublicKey);
       expect(bump).toBeGreaterThanOrEqual(0);
     });
 
-    it("generates unique challenge PDA per attribution", () => {
-      const attribution1 = Keypair.generate().publicKey;
-      const attribution2 = Keypair.generate().publicKey;
+    it("generates unique challenge PDA per attribution", async () => {
+      const attribution1 = (await Keypair.generate()).publicKey;
+      const attribution2 = (await Keypair.generate()).publicKey;
 
       const [challenge1] = client.getChallengePDA(attribution1);
       const [challenge2] = client.getChallengePDA(attribution2);
@@ -235,8 +235,8 @@ describe("PDA Edge Cases", () => {
   });
 
   describe("PDA with custom program ID", () => {
-    it("generates different PDAs with different program IDs", () => {
-      const customProgramId = Keypair.generate().publicKey;
+    it("generates different PDAs with different program IDs", async () => {
+      const customProgramId = (await Keypair.generate()).publicKey;
       const customClient = new NjordClient({
         connection: mockConnection,
         programId: customProgramId,
@@ -248,14 +248,14 @@ describe("PDA Edge Cases", () => {
       expect(defaultPda.equals(customPda)).toBe(false);
     });
 
-    it("all PDA methods use the configured program ID", () => {
-      const customProgramId = Keypair.generate().publicKey;
+    it("all PDA methods use the configured program ID", async () => {
+      const customProgramId = (await Keypair.generate()).publicKey;
       const customClient = new NjordClient({
         connection: mockConnection,
         programId: customProgramId,
       });
 
-      const wallet = Keypair.generate().publicKey;
+      const wallet = (await Keypair.generate()).publicKey;
       const campaignId = new BN(1);
 
       // Compare with default client

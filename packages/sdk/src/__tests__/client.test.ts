@@ -1,11 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { PublicKey, Keypair, Connection } from "@solana/web3.js";
-import { BN } from "@coral-xyz/anchor";
-import { NjordClient, NJORD_PROGRAM_ID } from "../client";
-import { SEEDS } from "../types";
+import { BN, NjordClient, NJORD_PROGRAM_ID, SEEDS } from "../index";
 
 // Create a deterministic keypair from a seed string
-function keypairFromSeed(seed: string): Keypair {
+function keypairFromSeed(seed: string): Promise<Keypair> {
   const seedBytes = new Uint8Array(32);
   const encoder = new TextEncoder();
   const encoded = encoder.encode(seed);
@@ -51,8 +49,8 @@ describe("NjordClient", () => {
       expect(client.programId.equals(NJORD_PROGRAM_ID)).toBe(true);
     });
 
-    it("creates client with custom program ID", () => {
-      const customProgramId = Keypair.generate().publicKey;
+    it("creates client with custom program ID", async () => {
+      const customProgramId = (await Keypair.generate()).publicKey;
       const customClient = new NjordClient({
         connection: mockConnection,
         programId: customProgramId,
@@ -69,20 +67,21 @@ describe("NjordClient", () => {
   });
 
   describe("PDA derivation", () => {
-    it("derives protocol config PDA correctly", () => {
-      const [expectedPda] = PublicKey.findProgramAddressSync(
+    it("derives protocol config PDA correctly", async () => {
+      const [expectedPda, expectedBump] = await PublicKey.findProgramAddress(
         [SEEDS.PROTOCOL_CONFIG],
         NJORD_PROGRAM_ID
       );
 
-      const [derivedPda] = client.getProtocolConfigPDA();
+      const [derivedPda, bump] = client.getProtocolConfigPDA();
+      expect(bump).toBe(expectedBump);
       expect(derivedPda.equals(expectedPda)).toBe(true);
     });
 
-    it("derives campaign PDA correctly", () => {
+    it("derives campaign PDA correctly", async () => {
       const campaignId = new BN(1);
 
-      const [expectedPda] = PublicKey.findProgramAddressSync(
+      const [expectedPda] = await PublicKey.findProgramAddress(
         [SEEDS.CAMPAIGN, campaignId.toArrayLike(Buffer, "le", 8)],
         NJORD_PROGRAM_ID
       );
@@ -91,11 +90,11 @@ describe("NjordClient", () => {
       expect(derivedPda.equals(expectedPda)).toBe(true);
     });
 
-    it("derives affiliate profile PDA correctly", () => {
-      const wallet = keypairFromSeed("affiliate").publicKey;
+    it("derives affiliate profile PDA correctly", async () => {
+      const wallet = (await keypairFromSeed("affiliate")).publicKey;
 
-      const [expectedPda] = PublicKey.findProgramAddressSync(
-        [SEEDS.AFFILIATE_PROFILE, wallet.toBuffer()],
+      const [expectedPda] = await PublicKey.findProgramAddress(
+        [SEEDS.AFFILIATE_PROFILE, wallet.toBytes()],
         NJORD_PROGRAM_ID
       );
 
@@ -103,11 +102,11 @@ describe("NjordClient", () => {
       expect(derivedPda.equals(expectedPda)).toBe(true);
     });
 
-    it("derives bridge PDA correctly", () => {
-      const operator = keypairFromSeed("bridge").publicKey;
+    it("derives bridge PDA correctly", async () => {
+      const operator = (await keypairFromSeed("bridge")).publicKey;
 
-      const [expectedPda] = PublicKey.findProgramAddressSync(
-        [SEEDS.BRIDGE, operator.toBuffer()],
+      const [expectedPda] = await PublicKey.findProgramAddress(
+        [SEEDS.BRIDGE, operator.toBytes()],
         NJORD_PROGRAM_ID
       );
 
@@ -115,11 +114,11 @@ describe("NjordClient", () => {
       expect(derivedPda.equals(expectedPda)).toBe(true);
     });
 
-    it("derives escrow PDA correctly", () => {
-      const campaign = keypairFromSeed("campaign").publicKey;
+    it("derives escrow PDA correctly", async () => {
+      const campaign = (await keypairFromSeed("campaign")).publicKey;
 
-      const [expectedPda] = PublicKey.findProgramAddressSync(
-        [SEEDS.ESCROW, campaign.toBuffer()],
+      const [expectedPda] = await PublicKey.findProgramAddress(
+        [SEEDS.ESCROW, campaign.toBytes()],
         NJORD_PROGRAM_ID
       );
 
@@ -127,12 +126,12 @@ describe("NjordClient", () => {
       expect(derivedPda.equals(expectedPda)).toBe(true);
     });
 
-    it("derives affiliate registration PDA correctly", () => {
-      const campaign = keypairFromSeed("campaign").publicKey;
-      const affiliateProfile = keypairFromSeed("affiliate").publicKey;
+    it("derives affiliate registration PDA correctly", async () => {
+      const campaign = (await keypairFromSeed("campaign")).publicKey;
+      const affiliateProfile = (await keypairFromSeed("affiliate")).publicKey;
 
-      const [expectedPda] = PublicKey.findProgramAddressSync(
-        [SEEDS.AFFILIATE_REGISTRATION, campaign.toBuffer(), affiliateProfile.toBuffer()],
+      const [expectedPda] = await PublicKey.findProgramAddress(
+        [SEEDS.AFFILIATE_REGISTRATION, campaign.toBytes(), affiliateProfile.toBytes()],
         NJORD_PROGRAM_ID
       );
 
@@ -140,11 +139,11 @@ describe("NjordClient", () => {
       expect(derivedPda.equals(expectedPda)).toBe(true);
     });
 
-    it("derives challenge PDA correctly", () => {
-      const attribution = keypairFromSeed("attribution").publicKey;
+    it("derives challenge PDA correctly", async () => {
+      const attribution = (await keypairFromSeed("attribution")).publicKey;
 
-      const [expectedPda] = PublicKey.findProgramAddressSync(
-        [SEEDS.CHALLENGE, attribution.toBuffer()],
+      const [expectedPda] = await PublicKey.findProgramAddress(
+        [SEEDS.CHALLENGE, attribution.toBytes()],
         NJORD_PROGRAM_ID
       );
 
@@ -152,12 +151,12 @@ describe("NjordClient", () => {
       expect(derivedPda.equals(expectedPda)).toBe(true);
     });
 
-    it("derives attribution PDA correctly", () => {
-      const campaign = keypairFromSeed("campaign").publicKey;
+    it("derives attribution PDA correctly", async () => {
+      const campaign = (await keypairFromSeed("campaign")).publicKey;
       const nonce = new Uint8Array(16).fill(42);
 
-      const [expectedPda] = PublicKey.findProgramAddressSync(
-        [SEEDS.ATTRIBUTION, campaign.toBuffer(), Buffer.from(nonce)],
+      const [expectedPda] = await PublicKey.findProgramAddress(
+        [SEEDS.ATTRIBUTION, campaign.toBytes(), Buffer.from(nonce)],
         NJORD_PROGRAM_ID
       );
 

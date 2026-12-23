@@ -1,5 +1,5 @@
 import { beforeEach, vi } from "vitest";
-import { Keypair } from "@solana/web3.js";
+import { PublicKey } from "@solana/web3.js";
 
 // Mock @solana/wallet-adapter-react
 vi.mock("@solana/wallet-adapter-react", () => ({
@@ -32,11 +32,11 @@ vi.mock("@solana/wallet-adapter-react", () => ({
 
 // Mock @njord/sdk
 vi.mock("@njord/sdk", () => ({
-  NjordClient: vi.fn().mockImplementation(() => ({
-    deriveProtocolConfigPda: vi.fn(() => Keypair.generate().publicKey),
-    deriveCampaignPda: vi.fn(() => Keypair.generate().publicKey),
-    deriveAffiliateProfilePda: vi.fn(() => Keypair.generate().publicKey),
-  })),
+  NjordClient: class {
+    deriveProtocolConfigPda = vi.fn(() => PublicKey.default);
+    deriveCampaignPda = vi.fn(() => PublicKey.default);
+    deriveAffiliateProfilePda = vi.fn(() => PublicKey.default);
+  },
   NJORD_PROGRAM_ID: "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
   AffiliateTier: {
     New: 0,

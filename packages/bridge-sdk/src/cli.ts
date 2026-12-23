@@ -62,10 +62,10 @@ function loadConfig(): Config {
   };
 }
 
-function loadKeypair(keypairPath: string): Keypair {
+async function loadKeypair(keypairPath: string): Promise<Keypair> {
   if (!fs.existsSync(keypairPath)) {
     console.log(`Keypair not found at ${keypairPath}, generating new one...`);
-    const keypair = Keypair.generate();
+    const keypair = await Keypair.generate();
     fs.writeFileSync(keypairPath, JSON.stringify(Array.from(keypair.secretKey)));
     console.log(`New keypair generated: ${keypair.publicKey.toBase58()}`);
     return keypair;
@@ -107,7 +107,7 @@ async function runServer() {
   console.log("Starting Njord Bridge Server...\n");
 
   const config = loadConfig();
-  const keypair = loadKeypair(config.keypairPath);
+  const keypair = await loadKeypair(config.keypairPath);
 
   console.log(`Bridge Operator: ${keypair.publicKey.toBase58()}`);
   console.log(`Solana RPC: ${config.solanaRpc}`);
@@ -179,7 +179,7 @@ async function initConfig() {
 
 async function generateKeypair(outputPath?: string) {
   const keypairPath = outputPath ?? "./bridge-keypair.json";
-  const keypair = Keypair.generate();
+  const keypair = await Keypair.generate();
 
   fs.writeFileSync(keypairPath, JSON.stringify(Array.from(keypair.secretKey)));
 

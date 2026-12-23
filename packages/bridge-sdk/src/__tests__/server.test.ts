@@ -11,7 +11,7 @@ describe("Request Validation Schemas", () => {
     customerId: z.string().optional(),
     customerEmail: z.string().email().optional(),
     customerIp: z.string().optional(),
-    metadata: z.record(z.unknown()).optional(),
+    metadata: z.record(z.string(), z.unknown()).optional(),
   });
 
   const CreateCheckoutSchema = z.object({

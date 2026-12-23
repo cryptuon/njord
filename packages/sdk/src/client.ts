@@ -1,6 +1,7 @@
-import { Connection, PublicKey, Keypair } from "@solana/web3.js";
-import { AnchorProvider, BN, Wallet } from "@coral-xyz/anchor";
-import { sha256 } from "@noble/hashes/sha2";
+import { Connection, PublicKey } from "@solana/web3.js";
+import BN from "bn.js";
+import { AnchorProvider, Wallet, web3 } from "@coral-xyz/anchor";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { Campaign, AffiliateProfile, Bridge, ProtocolConfig, SEEDS } from "./types";
 
 /**
@@ -37,7 +38,7 @@ export class NjordClient {
 
     if (this.wallet) {
       this._provider = new AnchorProvider(
-        this.connection,
+        new web3.Connection(this.connection.rpcEndpoint, this.connection.commitment),
         this.wallet,
         AnchorProvider.defaultOptions()
       );
@@ -53,72 +54,57 @@ export class NjordClient {
 
   // ============== PDA Derivation ==============
 
+  // Anchor still exposes synchronous PDA derivation. Convert keys at the web3.js v3 boundary.
+  private findPda(seeds: Uint8Array[]): [PublicKey, number] {
+    const [address, bump] = web3.PublicKey.findProgramAddressSync(
+      seeds,
+      new web3.PublicKey(this.programId.toBytes())
+    );
+    return [new PublicKey(address.toBytes()), bump];
+  }
+
   getProtocolConfigPDA(): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync([SEEDS.PROTOCOL_CONFIG], this.programId);
+    return this.findPda([SEEDS.PROTOCOL_CONFIG]);
   }
 
   getCampaignPDA(campaignId: BN): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync(
-      [SEEDS.CAMPAIGN, campaignId.toArrayLike(Buffer, "le", 8)],
-      this.programId
-    );
+    return this.findPda([SEEDS.CAMPAIGN, campaignId.toArrayLike(Buffer, "le", 8)]);
   }
 
   getEscrowPDA(campaign: PublicKey): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync([SEEDS.ESCROW, campaign.toBuffer()], this.programId);
+    return this.findPda([SEEDS.ESCROW, campaign.toBytes()]);
   }
 
   getAffiliateProfilePDA(wallet: PublicKey): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync(
-      [SEEDS.AFFILIATE_PROFILE, wallet.toBuffer()],
-      this.programId
-    );
+    return this.findPda([SEEDS.AFFILIATE_PROFILE, wallet.toBytes()]);
   }
 
   getAffiliateStakePDA(profile: PublicKey): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync(
-      [SEEDS.AFFILIATE_STAKE, profile.toBuffer()],
-      this.programId
-    );
+    return this.findPda([SEEDS.AFFILIATE_STAKE, profile.toBytes()]);
   }
 
   getAffiliateRegistrationPDA(campaign: PublicKey, profile: PublicKey): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync(
-      [SEEDS.AFFILIATE_REGISTRATION, campaign.toBuffer(), profile.toBuffer()],
-      this.programId
-    );
+    return this.findPda([SEEDS.AFFILIATE_REGISTRATION, campaign.toBytes(), profile.toBytes()]);
   }
 
   getAttributionPDA(campaign: PublicKey, nonce: Uint8Array): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync(
-      [SEEDS.ATTRIBUTION, campaign.toBuffer(), Buffer.from(nonce)],
-      this.programId
-    );
+    return this.findPda([SEEDS.ATTRIBUTION, campaign.toBytes(), nonce]);
   }
 
   getCustomerAttributionPDA(campaign: PublicKey, customerHash: Uint8Array): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync(
-      [SEEDS.CUSTOMER_ATTRIBUTION, campaign.toBuffer(), Buffer.from(customerHash)],
-      this.programId
-    );
+    return this.findPda([SEEDS.CUSTOMER_ATTRIBUTION, campaign.toBytes(), customerHash]);
   }
 
   getBridgePDA(operator: PublicKey): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync([SEEDS.BRIDGE, operator.toBuffer()], this.programId);
+    return this.findPda([SEEDS.BRIDGE, operator.toBytes()]);
   }
 
   getBridgeStakePDA(bridge: PublicKey): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync(
-      [SEEDS.BRIDGE_STAKE, bridge.toBuffer()],
-      this.programId
-    );
+    return this.findPda([SEEDS.BRIDGE_STAKE, bridge.toBytes()]);
   }
 
   getChallengePDA(attribution: PublicKey): [PublicKey, number] {
-    return PublicKey.findProgramAddressSync(
-      [SEEDS.CHALLENGE, attribution.toBuffer()],
-      this.programId
-    );
+    return this.findPda([SEEDS.CHALLENGE, attribution.toBytes()]);
   }
 
   // ============== Account Fetching ==============
@@ -171,7 +157,7 @@ export class NjordClient {
   // ============== Utility Functions ==============
 
   generateNonce(): Uint8Array {
-    return Keypair.generate().publicKey.toBytes().slice(0, 16);
+    return crypto.getRandomValues(new Uint8Array(16));
   }
 
   hashCustomer(identifier: string): Uint8Array {

@@ -10,10 +10,24 @@ export default defineConfig({
   },
   test: {
     globals: true,
-    environment: "node",
-    // @njord/react hooks need a DOM (window/localStorage).
-    environmentMatchGlobs: [["packages/react/**", "jsdom"]],
-    include: ["packages/*/src/**/*.test.ts", "packages/*/src/**/*.test.tsx"],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "node",
+          include: ["packages/*/src/**/*.test.{ts,tsx}"],
+          exclude: ["packages/react/**"],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "react",
+          environment: "jsdom",
+          include: ["packages/react/src/**/*.test.{ts,tsx}"],
+        },
+      },
+    ],
     exclude: ["**/node_modules/**", "**/dist/**"],
     coverage: {
       provider: "v8",

@@ -8,4 +8,4 @@ export * from "./types";
 
 // Re-export commonly used types from dependencies
 export { PublicKey, Connection, Keypair } from "@solana/web3.js";
-export { BN } from "@coral-xyz/anchor";
+export { default as BN } from "bn.js";

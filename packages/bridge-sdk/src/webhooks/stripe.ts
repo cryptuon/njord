@@ -147,7 +147,7 @@ export class StripeWebhookHandler implements WebhookHandler {
     productName?: string;
   }): Promise<Stripe.Checkout.Session> {
     return this.stripe.checkout.sessions.create({
-      payment_method_types: ["card"],
+      allowed_payment_method_types: ["card"],
       line_items: [
         {
           price_data: {

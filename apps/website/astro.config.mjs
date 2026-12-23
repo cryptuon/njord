@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config'
 import vue from '@astrojs/vue'
 import sitemap from '@astrojs/sitemap'
-import tailwind from '@astrojs/tailwind'
 
 export default defineConfig({
   site: 'https://njord.cryptuon.com',
@@ -14,7 +13,6 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: 0.7,
     }),
-    tailwind(),
   ],
   vite: {
     resolve: {

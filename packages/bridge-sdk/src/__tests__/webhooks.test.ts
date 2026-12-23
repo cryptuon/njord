@@ -2,37 +2,55 @@ import { describe, it, expect, vi } from "vitest";
 import crypto from "crypto";
 
 // Mock Stripe
+const createSession = vi.hoisted(() => vi.fn());
 vi.mock("stripe", () => {
   return {
-    default: vi.fn().mockImplementation(() => ({
-      webhooks: {
+    default: class {
+      webhooks = {
         constructEvent: vi.fn(),
-      },
-      checkout: {
+      };
+      checkout = {
         sessions: {
-          create: vi.fn().mockResolvedValue({
-            id: "cs_test_123",
-            url: "https://checkout.stripe.com/test",
-          }),
+          create: createSession,
         },
-      },
-    })),
+      };
+    },
   };
 });
 
 // Mock Razorpay
 vi.mock("razorpay", () => {
   return {
-    default: vi.fn().mockImplementation(() => ({
-      orders: {
+    default: class {
+      orders = {
         create: vi.fn().mockResolvedValue({
           id: "order_123",
           amount: 10000,
           currency: "INR",
         }),
-      },
-    })),
+      };
+    },
   };
+});
+
+it("creates a Stripe checkout session without contacting Stripe", async () => {
+  const { StripeWebhookHandler } = await import("../webhooks/stripe");
+  const handler = new StripeWebhookHandler({
+    secretKey: "sk_test",
+    webhookSecret: "whsec_test",
+  });
+  createSession.mockResolvedValueOnce({ id: "cs_test_123" });
+  const session = await handler.createCheckoutSession({
+    campaignId: "campaign_123",
+    affiliateId: "affiliate_456",
+    amount: 10000,
+    successUrl: "https://example.com/success",
+    cancelUrl: "https://example.com/cancel",
+  });
+  expect(createSession).toHaveBeenCalledWith(
+    expect.objectContaining({ allowed_payment_method_types: ["card"] })
+  );
+  expect(session.id).toBe("cs_test_123");
 });
 
 describe("Webhook Signature Verification", () => {
