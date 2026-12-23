@@ -1,6 +1,7 @@
 // Njord Protocol SDK
 // Decentralized Affiliate Marketing on Solana
 
+export { default as NJORD_IDL } from "./idl/njord.json";
 export { NjordClient, NJORD_PROGRAM_ID, hashCustomerId } from "./client";
 export type { NjordClientConfig } from "./client";
 
