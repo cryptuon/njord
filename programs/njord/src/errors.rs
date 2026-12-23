@@ -125,4 +125,6 @@ pub enum NjordError {
     FeeTooHigh,
     #[msg("Challenger does not have the declared role for this attribution")]
     InvalidChallengerType,
+    #[msg("Challenge is not open or its resolution deadline has not passed")]
+    ChallengeNotExpirable,
 }

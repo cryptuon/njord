@@ -4,8 +4,8 @@
     "name": "njord",
     "version": "0.1.0",
     "spec": "0.1.0",
-    "description": "Njord - Decentralized Affiliate Marketing Protocol",
-    "repository": "https://github.com/njord-protocol/njord"
+    "description": "Pay-per-verified-action USDC escrow on Solana (Anchor), built for affiliate marketing. Devnet only, unaudited.",
+    "repository": "https://github.com/cryptuon/njord"
   },
   "instructions": [
     {
@@ -1015,6 +1015,93 @@
           "type": "u64"
         }
       ]
+    },
+    {
+      "name": "expire_challenge",
+      "discriminator": [
+        73,
+        82,
+        20,
+        227,
+        216,
+        66,
+        58,
+        41
+      ],
+      "accounts": [
+        {
+          "name": "attribution",
+          "writable": true
+        },
+        {
+          "name": "challenge",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  104,
+                  97,
+                  108,
+                  108,
+                  101,
+                  110,
+                  103,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "attribution"
+              }
+            ]
+          }
+        },
+        {
+          "name": "challenge_escrow",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  104,
+                  97,
+                  108,
+                  108,
+                  101,
+                  110,
+                  103,
+                  101,
+                  95,
+                  101,
+                  115,
+                  99,
+                  114,
+                  111,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "challenge"
+              }
+            ]
+          }
+        },
+        {
+          "name": "challenger_token_account",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
     },
     {
       "name": "extend_lock",
@@ -2142,6 +2229,10 @@
         },
         {
           "name": "authority",
+          "docs": [
+            "Protocol authority. Must sign: `has_one = authority` on `config` only",
+            "checks the key, so without a signature any caller could resolve challenges."
+          ],
           "signer": true,
           "relations": [
             "config"
@@ -3745,6 +3836,11 @@
       "code": 6054,
       "name": "InvalidChallengerType",
       "msg": "Challenger does not have the declared role for this attribution"
+    },
+    {
+      "code": 6055,
+      "name": "ChallengeNotExpirable",
+      "msg": "Challenge is not open or its resolution deadline has not passed"
     }
   ],
   "types": [
