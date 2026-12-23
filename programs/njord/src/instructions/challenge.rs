@@ -3,7 +3,7 @@ use anchor_spl::token::{self, Token, TokenAccount, Transfer};
 use crate::state::{
     Challenge, ChallengeStatus, ChallengeOutcome, ChallengerType, ChallengeStats,
     Attribution, AttributionStatus, Campaign, AffiliateProfile, AffiliateRegistration,
-    Bridge, ProtocolConfig
+    AffiliateStatus, Bridge, ProtocolConfig
 };
 use crate::errors::NjordError;
 
@@ -60,6 +60,8 @@ pub struct CreateChallenge<'info> {
     pub token_program: Program<'info, Token>,
     pub system_program: Program<'info, System>,
     pub rent: Sysvar<'info, Rent>,
+
+    pub challenger_registration: Option<Account<'info, AffiliateRegistration>>,
 }
 
 pub fn create_challenge(
@@ -71,6 +73,32 @@ pub fn create_challenge(
     let config = &ctx.accounts.config;
     let attribution = &mut ctx.accounts.attribution;
     let challenge = &mut ctx.accounts.challenge;
+
+    let challenger = ctx.accounts.challenger.key();
+    let authorized = match challenger_type {
+        ChallengerType::Company => ctx.accounts.campaign.company == challenger,
+        ChallengerType::Protocol => config.authority == challenger,
+        ChallengerType::Bridge => {
+            let (bridge, _) =
+                Pubkey::find_program_address(&[b"bridge", challenger.as_ref()], ctx.program_id);
+            attribution.bridge == bridge
+        }
+        ChallengerType::Affiliate => {
+            let registration = ctx
+                .accounts
+                .challenger_registration
+                .as_ref()
+                .ok_or(NjordError::InvalidChallengerType)?;
+            let (profile, _) = Pubkey::find_program_address(
+                &[b"affiliate_profile", challenger.as_ref()],
+                ctx.program_id,
+            );
+            registration.affiliate == profile
+                && registration.campaign == attribution.campaign
+                && registration.status == AffiliateStatus::Active
+        }
+    };
+    require!(authorized, NjordError::InvalidChallengerType);
 
     // Calculate minimum bond
     let min_bond = Challenge::calculate_min_bond(&challenger_type, attribution.commission_amount);
