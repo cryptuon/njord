@@ -1,4 +1,4 @@
-import { Request, Response, Router } from "express";
+import express, { Request, Response, Router } from "express";
 import Stripe from "stripe";
 import { z } from "zod";
 import { PaymentEvent, WebhookHandler } from "../types";
@@ -88,47 +88,30 @@ export class StripeWebhookHandler implements WebhookHandler {
   createRouter(onPayment: (event: PaymentEvent) => Promise<void>): Router {
     const router = Router();
 
-    router.post(
-      "/",
-      // Raw body parser for signature verification
-      (req: Request, _res: Response, next) => {
-        if (req.headers["content-type"] === "application/json") {
-          let data = "";
-          req.setEncoding("utf8");
-          req.on("data", (chunk) => (data += chunk));
-          req.on("end", () => {
-            (req as any).rawBody = data;
-            next();
-          });
-        } else {
-          next();
-        }
-      },
-      async (req: Request, res: Response) => {
-        const signature = req.headers["stripe-signature"] as string;
-        const rawBody = (req as any).rawBody || JSON.stringify(req.body);
+    router.post("/", express.raw({ type: "*/*" }), async (req: Request, res: Response) => {
+      const signature = req.headers["stripe-signature"] as string;
+      const rawBody: Buffer = req.body;
 
-        if (!this.verify(rawBody, signature)) {
-          this.logger?.warn("Invalid Stripe signature");
-          return res.status(400).json({ error: "Invalid signature" });
-        }
-
-        const paymentEvent = this.parse(rawBody, signature);
-        if (!paymentEvent) {
-          // Not a payment event we care about
-          return res.status(200).json({ received: true, processed: false });
-        }
-
-        try {
-          await onPayment(paymentEvent);
-          this.logger?.info({ paymentId: paymentEvent.id }, "Stripe payment processed");
-          res.status(200).json({ received: true, processed: true });
-        } catch (err) {
-          this.logger?.error({ err, paymentId: paymentEvent.id }, "Payment processing failed");
-          res.status(500).json({ error: "Processing failed" });
-        }
+      if (!this.verify(rawBody, signature)) {
+        this.logger?.warn("Invalid Stripe signature");
+        return res.status(400).json({ error: "Invalid signature" });
       }
-    );
+
+      const paymentEvent = this.parse(rawBody, signature);
+      if (!paymentEvent) {
+        // Not a payment event we care about
+        return res.status(200).json({ received: true, processed: false });
+      }
+
+      try {
+        await onPayment(paymentEvent);
+        this.logger?.info({ paymentId: paymentEvent.id }, "Stripe payment processed");
+        res.status(200).json({ received: true, processed: true });
+      } catch (err) {
+        this.logger?.error({ err, paymentId: paymentEvent.id }, "Payment processing failed");
+        res.status(500).json({ error: "Processing failed" });
+      }
+    });
 
     return router;
   }

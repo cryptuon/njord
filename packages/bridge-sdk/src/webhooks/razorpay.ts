@@ -1,4 +1,4 @@
-import { Request, Response, Router } from "express";
+import express, { Request, Response, Router } from "express";
 import Razorpay from "razorpay";
 import type { Orders } from "razorpay/dist/types/orders";
 import crypto from "crypto";
@@ -68,7 +68,7 @@ export class RazorpayWebhookHandler implements WebhookHandler {
     try {
       const expectedSignature = crypto
         .createHmac("sha256", this.webhookSecret)
-        .update(typeof payload === "string" ? payload : payload.toString())
+        .update(payload)
         .digest("hex");
 
       return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature));
@@ -125,9 +125,9 @@ export class RazorpayWebhookHandler implements WebhookHandler {
   createRouter(onPayment: (event: PaymentEvent) => Promise<void>): Router {
     const router = Router();
 
-    router.post("/", async (req: Request, res: Response) => {
+    router.post("/", express.raw({ type: "*/*" }), async (req: Request, res: Response) => {
       const signature = req.headers["x-razorpay-signature"] as string;
-      const rawBody = JSON.stringify(req.body);
+      const rawBody: Buffer = req.body;
 
       if (!this.verify(rawBody, signature)) {
         this.logger?.warn("Invalid Razorpay signature");
