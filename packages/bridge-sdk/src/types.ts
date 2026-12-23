@@ -70,6 +70,7 @@ export interface AttributionEvent {
 }
 
 export interface AttributionResult {
+  alreadyRecorded?: boolean;
   success: boolean;
   transactionSignature?: string;
   attributionId?: string;

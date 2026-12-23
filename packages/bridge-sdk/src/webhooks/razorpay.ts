@@ -102,6 +102,7 @@ export class RazorpayWebhookHandler implements WebhookHandler {
       }
 
       return {
+        // The payment or fallback order ID stays stable across webhook retries.
         id: entity.id,
         amount: entity.amount, // Amount in paise (smallest unit)
         currency: entity.currency.toUpperCase(),

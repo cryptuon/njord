@@ -16,6 +16,11 @@ export function hashCustomerId(identifier: string): Uint8Array {
   return sha256(new TextEncoder().encode(identifier));
 }
 
+/** Stable attribution PDA seed for retries of the same provider payment. */
+export function deriveAttributionNonce(provider: string, eventId: string): Uint8Array {
+  return sha256(new TextEncoder().encode(`${provider}:${eventId}`)).slice(0, 16);
+}
+
 // Program ID - deployed to devnet
 export const NJORD_PROGRAM_ID = new PublicKey("Hm5WfS2KL4UPaUqVJ3vadCuPMCftw2oybqvpDr7fn9Hv");
 

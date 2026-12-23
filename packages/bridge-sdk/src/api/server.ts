@@ -8,7 +8,7 @@ import { hashCustomerId } from "@njord/sdk";
 import { NjordBridge } from "../bridge";
 import { StripeWebhookHandler, StripeWebhookConfig } from "../webhooks/stripe";
 import { RazorpayWebhookHandler, RazorpayWebhookConfig } from "../webhooks/razorpay";
-import { AttributionEvent } from "../types";
+import { AttributionEvent, PaymentEvent, PaymentProviderType } from "../types";
 
 // Request schemas
 const RecordAttributionSchema = z.object({
@@ -214,13 +214,15 @@ export class BridgeServer {
 
     // Webhook routes
     if (this.stripeHandler) {
-      const stripeRouter = this.stripeHandler.createRouter(this.handlePaymentWebhook.bind(this));
+      const stripeRouter = this.stripeHandler.createRouter((event) =>
+        this.handlePaymentWebhook(event, "stripe")
+      );
       app.use("/webhooks/stripe", stripeRouter);
     }
 
     if (this.razorpayHandler) {
-      const razorpayRouter = this.razorpayHandler.createRouter(
-        this.handlePaymentWebhook.bind(this)
+      const razorpayRouter = this.razorpayHandler.createRouter((event) =>
+        this.handlePaymentWebhook(event, "razorpay")
       );
       app.use("/webhooks/razorpay", razorpayRouter);
     }
@@ -238,33 +240,11 @@ export class BridgeServer {
     });
   }
 
-  private async handlePaymentWebhook(event: {
-    id: string;
-    amount: number;
-    currency: string;
-    status: string;
-    metadata: {
-      campaignId: string;
-      affiliateId: string;
-      customerId?: string;
-    };
-    createdAt: Date;
-  }): Promise<void> {
-    const customerHash = hashCustomerId(event.metadata.customerId ?? event.id);
-
-    const nonce = new Uint8Array(16);
-    crypto.getRandomValues(nonce);
-
-    const attribution: AttributionEvent = {
-      campaignId: event.metadata.campaignId,
-      affiliateId: event.metadata.affiliateId,
-      actionValue: event.amount,
-      customerHash,
-      nonce,
-      fraudScore: 0,
-    };
-
-    const result = await this.bridge.processAttribution(attribution);
+  private async handlePaymentWebhook(
+    event: PaymentEvent,
+    provider: PaymentProviderType
+  ): Promise<void> {
+    const result = await this.bridge.handlePaymentWebhook(event, provider);
     if (!result.success) {
       throw new Error(result.error ?? "Attribution failed");
     }

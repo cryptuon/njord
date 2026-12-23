@@ -1,5 +1,5 @@
 import { Connection, Keypair } from "@solana/web3.js";
-import { NjordClient, NJORD_PROGRAM_ID } from "@njord/sdk";
+import { deriveAttributionNonce, NjordClient, NJORD_PROGRAM_ID } from "@njord/sdk";
 import { EventEmitter } from "events";
 import {
   BridgeConfig,
@@ -11,7 +11,11 @@ import {
   FraudCheckResult,
   FraudFlag,
   PaymentEvent,
+  PaymentProviderType,
 } from "./types";
+
+// Solana may include the account address between "account" and "already in use".
+const accountAlreadyInUse = /\baccount(?: Address \{[^}]*\})? already in use\b/i;
 
 export class NjordBridge extends EventEmitter {
   private config: BridgeConfig;
@@ -98,10 +102,19 @@ export class NjordBridge extends EventEmitter {
       }
 
       // Submit to Solana
-      const result = await this.submitAttribution({
-        ...event,
-        fraudScore: fraudCheck.score,
-      });
+      let result: AttributionResult;
+      try {
+        result = await this.submitAttribution({ ...event, fraudScore: fraudCheck.score });
+      } catch (error) {
+        if (error instanceof Error && accountAlreadyInUse.test(error.message)) {
+          return { success: true, alreadyRecorded: true };
+        }
+        throw error;
+      }
+
+      if (!result.success && result.error && accountAlreadyInUse.test(result.error)) {
+        return { success: true, alreadyRecorded: true };
+      }
 
       if (result.success) {
         this.stats.totalAttributions++;
@@ -214,7 +227,10 @@ export class NjordBridge extends EventEmitter {
 
   // ============== Payment Webhook Handling ==============
 
-  async handlePaymentWebhook(event: PaymentEvent): Promise<AttributionResult> {
+  async handlePaymentWebhook(
+    event: PaymentEvent,
+    provider: PaymentProviderType = this.config.paymentProvider
+  ): Promise<AttributionResult> {
     if (event.status !== "completed") {
       return { success: false, error: `Payment not completed: ${event.status}` };
     }
@@ -223,7 +239,7 @@ export class NjordBridge extends EventEmitter {
 
     // Generate customer hash from ID
     const customerHash = this.client.hashCustomer(customerId ?? event.id);
-    const nonce = this.client.generateNonce();
+    const nonce = deriveAttributionNonce(provider, event.id);
 
     return this.processAttribution({
       campaignId,

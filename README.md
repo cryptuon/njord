@@ -87,6 +87,11 @@ The protocol and bridge fees are recorded on the attribution and the bridge acco
 commission is transferred out of the escrow in `settle_attribution`. `@njord/indexer` listens to program logs and
 serves GraphQL, and `apps/dashboard` reads accounts through `@njord/sdk`.
 
+The bridge uses `deriveAttributionNonce(provider, eventId)` from `@njord/sdk` to derive a 16-byte nonce from
+the provider and payment object ID. Retries target the same attribution account within a campaign. If submission
+reports that the account is already in use, the bridge returns `{ success: true, alreadyRecorded: true }` without
+counting another attribution. The current mock does not check on-chain accounts.
+
 ## Features
 
 | Feature | Status | Where |
