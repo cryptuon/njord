@@ -110,6 +110,17 @@ pub fn create_campaign(
 
     msg!("Campaign {} created by {}", campaign.campaign_id, campaign.company);
 
+    emit!(crate::events::CampaignCreated {
+        campaign: campaign.key(),
+        company: campaign.company,
+        mint: campaign.payment_mint,
+        campaign_id: campaign.campaign_id,
+        commission_type: campaign.commission_type,
+        commission_value: campaign.commission_rate_bps,
+        budget: campaign.budget,
+        hold_period: campaign.custom_hold_period,
+        min_affiliate_tier: campaign.min_affiliate_tier,
+    });
     Ok(())
 }
 
@@ -157,6 +168,11 @@ pub fn fund_campaign(ctx: Context<FundCampaign>, amount: u64) -> Result<()> {
 
     msg!("Campaign {} funded with {} tokens", campaign.campaign_id, amount);
 
+    emit!(crate::events::CampaignFunded {
+        campaign: campaign.key(),
+        amount,
+        budget: campaign.budget,
+    });
     Ok(())
 }
 

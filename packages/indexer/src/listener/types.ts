@@ -21,6 +21,7 @@ export enum NjordEventType {
 
   // Attribution events
   AttributionRecorded = "AttributionRecorded",
+  AttributionSettled = "AttributionSettled",
   AttributionReleased = "AttributionReleased",
   AttributionChallenged = "AttributionChallenged",
   AttributionSlashed = "AttributionSlashed",
@@ -54,10 +55,12 @@ export interface CampaignCreatedEvent extends NjordEvent {
     campaign: string;
     company: string;
     mint: string;
-    name: string;
+    campaignId: number;
     commissionType: string;
     commissionValue: number;
     budget: number;
+    holdPeriod: number;
+    minAffiliateTier: string;
   };
 }
 
@@ -67,6 +70,9 @@ export interface AffiliateRegisteredEvent extends NjordEvent {
     affiliate: string;
     campaign: string;
     wallet: string;
+    registration: string;
+    approved: boolean;
+    tier: string;
   };
 }
 
@@ -76,11 +82,14 @@ export interface AttributionRecordedEvent extends NjordEvent {
     attribution: string;
     campaign: string;
     affiliate: string;
-    bridge: string | null;
+    bridge: string;
     customerHash: string;
     actionValue: number;
     commission: number;
     fraudScore: number;
+    releaseTime: number;
+    spent: number;
+    totalAttributions: number;
   };
 }
 
@@ -89,7 +98,7 @@ export interface BridgeRegisteredEvent extends NjordEvent {
   data: {
     bridge: string;
     operator: string;
-    name: string;
+    tier: string;
     stakeAmount: number;
   };
 }
@@ -102,6 +111,7 @@ export interface ChallengeCreatedEvent extends NjordEvent {
     challenger: string;
     challengerType: string;
     bondAmount: number;
+    evidenceUri: string;
   };
 }
 
@@ -109,6 +119,9 @@ export interface ChallengeResolvedEvent extends NjordEvent {
   type: NjordEventType.ChallengeResolved;
   data: {
     challenge: string;
+    campaign: string;
+    attribution: string;
+    spent: number;
     outcome: string;
     resolvedBy: string;
   };
