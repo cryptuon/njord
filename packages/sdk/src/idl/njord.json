@@ -616,6 +616,10 @@
         {
           "name": "rent",
           "address": "SysvarRent111111111111111111111111111111111"
+        },
+        {
+          "name": "challenger_registration",
+          "optional": true
         }
       ],
       "args": [
@@ -3736,6 +3740,11 @@
       "code": 6053,
       "name": "FeeTooHigh",
       "msg": "Fee too high (max 10%)"
+    },
+    {
+      "code": 6054,
+      "name": "InvalidChallengerType",
+      "msg": "Challenger does not have the declared role for this attribution"
     }
   ],
   "types": [

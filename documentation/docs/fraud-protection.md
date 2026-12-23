@@ -62,8 +62,10 @@ Affiliates build trust through track record and, in the current design, an optio
 |-----------|--------------|---------------|
 | **Company** | Their own campaign attributions | 5% of commission (min $5) |
 | **Bridge Operator** | Any attribution they processed | 10% of commission (min $10) |
-| **Other Affiliate** | Same-campaign attributions | 15% of commission (min $15) |
-| **Protocol (auto)** | Any attribution | No bond required |
+| **Affiliate** | Attributions in a campaign where the signer has an active registration | 15% of commission (min $15) |
+| **Protocol authority** | Any attribution | Configured minimum bond |
+
+The signer must qualify for the declared role. Affiliate challengers must supply their own active registration for the campaign. The configured minimum bond applies to every role, including the protocol authority.
 
 ### Challenge Flow
 

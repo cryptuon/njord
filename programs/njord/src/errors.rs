@@ -123,4 +123,6 @@ pub enum NjordError {
     InvalidParameterId,
     #[msg("Fee too high (max 10%)")]
     FeeTooHigh,
+    #[msg("Challenger does not have the declared role for this attribution")]
+    InvalidChallengerType,
 }

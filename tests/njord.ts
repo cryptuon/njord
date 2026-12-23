@@ -102,8 +102,8 @@ describe("njord", () => {
 
       await program.methods
         .initialize(protocolFeeBps, minChallengeBond)
-        .accounts({
-          protocolConfig,
+        .accountsPartial({
+          config: protocolConfig,
           authority: provider.wallet.publicKey,
           treasury: treasury.publicKey,
           njordMint,
@@ -125,8 +125,8 @@ describe("njord", () => {
 
       await program.methods
         .updateConfig(newFeeBps, null, null)
-        .accounts({
-          protocolConfig,
+        .accountsPartial({
+          config: protocolConfig,
           authority: provider.wallet.publicKey,
         })
         .rpc();
@@ -149,7 +149,6 @@ describe("njord", () => {
       [campaignPda] = PublicKey.findProgramAddressSync(
         [
           Buffer.from("campaign"),
-          company.publicKey.toBuffer(),
           campaignId.toArrayLike(Buffer, "le", 8),
         ],
         program.programId
@@ -169,7 +168,7 @@ describe("njord", () => {
         targetAction: { purchase: {} },
         minAffiliateTier: { new: {} },
         customHoldPeriod: new anchor.BN(7 * 24 * 60 * 60), // 7 days
-        startTime: new anchor.BN(Math.floor(Date.now() / 1000)),
+        startTime: new anchor.BN(0),
         endTime: new anchor.BN(
           Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60
         ), // 30 days
@@ -178,32 +177,14 @@ describe("njord", () => {
         metadataUri: "https://example.com/campaign.json",
       };
 
-      // Create company's USDC account and fund it
-      const companyUsdc = await createAccount(
-        connection,
-        company,
-        usdcMint,
-        company.publicKey
-      );
-
-      await mintTo(
-        connection,
-        treasury,
-        usdcMint,
-        companyUsdc,
-        treasury,
-        100_000_000_000 // 100,000 USDC
-      );
-
       await program.methods
         .createCampaign(params)
-        .accounts({
+        .accountsPartial({
           campaign: campaignPda,
           escrow: campaignEscrow,
-          protocolConfig,
+          config: protocolConfig,
           company: company.publicKey,
           paymentMint: usdcMint,
-          companyTokenAccount: companyUsdc,
           tokenProgram: TOKEN_PROGRAM_ID,
           systemProgram: SystemProgram.programId,
         })
@@ -237,7 +218,7 @@ describe("njord", () => {
 
       await program.methods
         .fundCampaign(fundAmount)
-        .accounts({
+        .accountsPartial({
           campaign: campaignPda,
           escrow: campaignEscrow,
           company: company.publicKey,
@@ -255,7 +236,7 @@ describe("njord", () => {
       // Pause
       await program.methods
         .pauseCampaign()
-        .accounts({
+        .accountsPartial({
           campaign: campaignPda,
           company: company.publicKey,
         })
@@ -268,7 +249,7 @@ describe("njord", () => {
       // Resume
       await program.methods
         .resumeCampaign()
-        .accounts({
+        .accountsPartial({
           campaign: campaignPda,
           company: company.publicKey,
         })
@@ -292,8 +273,8 @@ describe("njord", () => {
       [affiliateRegistration] = PublicKey.findProgramAddressSync(
         [
           Buffer.from("affiliate_registration"),
-          affiliateProfile.toBuffer(),
           campaignPda.toBuffer(),
+          affiliateProfile.toBuffer(),
         ],
         program.programId
       );
@@ -302,8 +283,8 @@ describe("njord", () => {
     it("creates an affiliate profile", async () => {
       await program.methods
         .createAffiliateProfile()
-        .accounts({
-          affiliateProfile,
+        .accountsPartial({
+          profile: affiliateProfile,
           wallet: affiliate.publicKey,
           systemProgram: SystemProgram.programId,
         })
@@ -322,9 +303,9 @@ describe("njord", () => {
     it("joins a campaign", async () => {
       await program.methods
         .joinCampaign()
-        .accounts({
-          affiliateRegistration,
-          affiliateProfile,
+        .accountsPartial({
+          registration: affiliateRegistration,
+          profile: affiliateProfile,
           campaign: campaignPda,
           wallet: affiliate.publicKey,
           systemProgram: SystemProgram.programId,
@@ -356,8 +337,9 @@ describe("njord", () => {
 
       await program.methods
         .registerBridge(region, metadataUri)
-        .accounts({
+        .accountsPartial({
           bridge: bridgePda,
+          config: protocolConfig,
           operator: bridgeOperator.publicKey,
           systemProgram: SystemProgram.programId,
         })
@@ -365,35 +347,33 @@ describe("njord", () => {
         .rpc();
 
       const bridge = await program.account.bridge.fetch(bridgePda);
-      expect(bridge.operator.toBase58()).to.equal(
-        bridgeOperator.publicKey.toBase58()
-      );
+      expect(bridge.operator.toBase58()).to.equal(bridgeOperator.publicKey.toBase58());
       expect(bridge.tier).to.deep.equal({ bronze: {} });
+    });
+
+    it("activates the bridge with the minimum stake", async () => {
+      const amount = 10_000_000_000_000;
+      const operator = bridgeOperator.publicKey;
+      const operatorTokenAccount = await createAccount(connection, treasury, njordMint, operator);
+      await mintTo(connection, treasury, njordMint, operatorTokenAccount, treasury, amount);
+      await program.methods
+        .stakeBridge(new anchor.BN(amount))
+        .accountsPartial({ operator, bridge: bridgePda, operatorTokenAccount, njordMint })
+        .signers([bridgeOperator])
+        .rpc();
     });
   });
 
   describe("Attribution", () => {
-    let attributionPda: PublicKey;
-
-    it("records an attribution", async () => {
-      // Generate random customer hash and nonce
-      const customerHash = Buffer.alloc(32);
-      crypto.getRandomValues(customerHash);
-
-      const nonce = Buffer.alloc(16);
-      crypto.getRandomValues(nonce);
-
-      // Derive attribution PDA
-      const attributionCount = (
-        await program.account.campaign.fetch(campaignPda)
-      ).totalAttributions;
-
-      [attributionPda] = PublicKey.findProgramAddressSync(
-        [
-          Buffer.from("attribution"),
-          campaignPda.toBuffer(),
-          attributionCount.toArrayLike(Buffer, "le", 8),
-        ],
+    async function recordAttribution() {
+      const customerHash = crypto.getRandomValues(Buffer.alloc(32));
+      const nonce = crypto.getRandomValues(Buffer.alloc(16));
+      const [attributionPda] = PublicKey.findProgramAddressSync(
+        [Buffer.from("attribution"), campaignPda.toBuffer(), nonce],
+        program.programId
+      );
+      const [customerAttribution] = PublicKey.findProgramAddressSync(
+        [Buffer.from("customer_attribution"), campaignPda.toBuffer(), customerHash],
         program.programId
       );
 
@@ -406,25 +386,85 @@ describe("njord", () => {
 
       await program.methods
         .recordAttribution(params)
-        .accounts({
+        .accountsPartial({
           attribution: attributionPda,
           campaign: campaignPda,
           affiliateRegistration,
           bridge: bridgePda,
-          protocolConfig,
+          config: protocolConfig,
+          affiliateProfile,
+          customerAttribution,
           bridgeOperator: bridgeOperator.publicKey,
           systemProgram: SystemProgram.programId,
         })
         .signers([bridgeOperator])
         .rpc();
 
-      const attribution = await program.account.attribution.fetch(
-        attributionPda
-      );
+      return attributionPda;
+    }
+
+    it("records an attribution", async () => {
+      const attributionPda = await recordAttribution();
+      const attribution = await program.account.attribution.fetch(attributionPda);
       expect(attribution.campaign.toBase58()).to.equal(campaignPda.toBase58());
       expect(attribution.actionValue.toNumber()).to.equal(100_000_000);
       expect(attribution.status).to.deep.equal({ pending: {} });
     });
+
+    const roles = [
+      { name: "company", type: { company: {} }, signer: () => company, bond: 5_000_000 },
+      { name: "bridge", type: { bridge: {} }, signer: () => bridgeOperator, bond: 10_000_000 },
+      { name: "affiliate", type: { affiliate: {} }, signer: () => affiliate, bond: 15_000_000 },
+      { name: "protocol", type: { protocol: {} }, signer: () => null, bond: 5_000_000 },
+    ] as const;
+
+    for (const role of roles) {
+      async function challengeAs(signer: Keypair | null) {
+        const attribution = await recordAttribution();
+        const challenger = signer?.publicKey ?? provider.wallet.publicKey;
+        const challengerTokenAccount = await createAccount(
+          connection,
+          treasury,
+          usdcMint,
+          challenger,
+          Keypair.generate()
+        );
+        await mintTo(connection, treasury, usdcMint, challengerTokenAccount, treasury, role.bond);
+        const [challenge] = PublicKey.findProgramAddressSync(
+          [Buffer.from("challenge"), attribution.toBuffer()],
+          program.programId
+        );
+        await program.methods
+          .createChallenge(role.type, "ipfs://evidence")
+          .accountsPartial({
+            challenger,
+            campaign: campaignPda,
+            attribution,
+            challenge,
+            challengerTokenAccount,
+            paymentMint: usdcMint,
+            challengerRegistration: role.name === "affiliate" ? affiliateRegistration : null,
+          })
+          .signers(signer ? [signer] : [])
+          .rpc();
+        return program.account.challenge.fetch(challenge);
+      }
+
+      it(`accepts the authorized ${role.name} and charges its bond`, async () => {
+        const challenge = await challengeAs(role.signer());
+        expect(challenge.bondAmount.toNumber()).to.equal(role.bond);
+      });
+
+      it(`rejects a false ${role.name} claim`, async () => {
+        try {
+          await challengeAs(role.name === "affiliate" ? company : affiliate);
+          expect.fail("unauthorized challenge succeeded");
+        } catch (error) {
+          if (!(error instanceof anchor.AnchorError)) throw error;
+          expect(error.error.errorCode.code).to.equal("InvalidChallengerType");
+        }
+      });
+    }
   });
 
   describe("Governance", () => {
@@ -462,7 +502,7 @@ describe("njord", () => {
           votingPeriod,
           timelockDelay
         )
-        .accounts({
+        .accountsPartial({
           governanceConfig,
           protocolParams,
           authority: provider.wallet.publicKey,
