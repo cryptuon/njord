@@ -115,18 +115,19 @@ export class NjordListener {
       return;
     }
 
+    const slot = Number(tx.slot);
     const events = this.parser.parseFromLogs(
       logInfo.logs,
-      tx.slot,
+      slot,
       logInfo.signature,
-      tx.blockTime ?? null
+      tx.blockTime === null || tx.blockTime === undefined ? null : Number(tx.blockTime)
     );
 
     for (const event of events) {
       await this.emitEvent(event);
     }
 
-    this.lastProcessedSlot = Math.max(this.lastProcessedSlot, tx.slot);
+    this.lastProcessedSlot = Math.max(this.lastProcessedSlot, slot);
   }
 
   /**
@@ -189,9 +190,11 @@ export class NjordListener {
 
     const events = this.parser.parseFromLogs(
       tx.meta.logMessages,
-      sigInfo.slot,
+      Number(sigInfo.slot),
       sigInfo.signature,
-      sigInfo.blockTime ?? null
+      sigInfo.blockTime === null || sigInfo.blockTime === undefined
+        ? null
+        : Number(sigInfo.blockTime)
     );
 
     for (const event of events) {
@@ -226,7 +229,7 @@ export class NjordListener {
     currentSlot: number;
     programId: string;
   }> {
-    const currentSlot = await this.connection.getSlot();
+    const currentSlot = Number(await this.connection.getSlot());
 
     return {
       isRunning: this.isRunning,

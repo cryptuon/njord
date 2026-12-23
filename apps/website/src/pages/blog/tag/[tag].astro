@@ -36,7 +36,7 @@ const { tag, posts } = Astro.props
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
       {posts.map((post: any) => (
-        <a href={`/blog/${post.slug}`} class="card-hover group flex flex-col">
+        <a href={`/blog/${post.id}`} class="card-hover group flex flex-col">
           <div class="flex-1">
             <div class="flex flex-wrap gap-2 mb-3">
               <span class="badge bg-njord-600/20 text-njord-400 text-xs">{post.data.category}</span>

@@ -90,14 +90,14 @@ describe("Account Fetching", () => {
 
   describe("getAffiliateProfile", () => {
     it("returns null when profile does not exist", async () => {
-      const wallet = Keypair.generate().publicKey;
+      const wallet = (await Keypair.generate()).publicKey;
       const result = await client.getAffiliateProfile(wallet);
 
       expect(result).toBeNull();
     });
 
     it("calls getAccountInfo with correct affiliate PDA", async () => {
-      const wallet = Keypair.generate().publicKey;
+      const wallet = (await Keypair.generate()).publicKey;
       await client.getAffiliateProfile(wallet);
 
       const [expectedPda] = client.getAffiliateProfilePDA(wallet);
@@ -110,7 +110,7 @@ describe("Account Fetching", () => {
       });
       const errorClient = new NjordClient({ connection: errorConnection });
 
-      const wallet = Keypair.generate().publicKey;
+      const wallet = (await Keypair.generate()).publicKey;
       const result = await errorClient.getAffiliateProfile(wallet);
       expect(result).toBeNull();
     });
@@ -118,14 +118,14 @@ describe("Account Fetching", () => {
 
   describe("getBridge", () => {
     it("returns null when bridge does not exist", async () => {
-      const operator = Keypair.generate().publicKey;
+      const operator = (await Keypair.generate()).publicKey;
       const result = await client.getBridge(operator);
 
       expect(result).toBeNull();
     });
 
     it("calls getAccountInfo with correct bridge PDA", async () => {
-      const operator = Keypair.generate().publicKey;
+      const operator = (await Keypair.generate()).publicKey;
       await client.getBridge(operator);
 
       const [expectedPda] = client.getBridgePDA(operator);
@@ -138,7 +138,7 @@ describe("Account Fetching", () => {
       });
       const errorClient = new NjordClient({ connection: errorConnection });
 
-      const operator = Keypair.generate().publicKey;
+      const operator = (await Keypair.generate()).publicKey;
       const result = await errorClient.getBridge(operator);
       expect(result).toBeNull();
     });
@@ -146,9 +146,9 @@ describe("Account Fetching", () => {
 
   describe("Multiple concurrent fetches", () => {
     it("handles multiple concurrent account fetches", async () => {
-      const wallet1 = Keypair.generate().publicKey;
-      const wallet2 = Keypair.generate().publicKey;
-      const wallet3 = Keypair.generate().publicKey;
+      const wallet1 = (await Keypair.generate()).publicKey;
+      const wallet2 = (await Keypair.generate()).publicKey;
+      const wallet3 = (await Keypair.generate()).publicKey;
 
       const results = await Promise.all([
         client.getAffiliateProfile(wallet1),
@@ -162,7 +162,7 @@ describe("Account Fetching", () => {
     });
 
     it("handles mixed account type fetches", async () => {
-      const wallet = Keypair.generate().publicKey;
+      const wallet = (await Keypair.generate()).publicKey;
       const campaignId = new BN(1);
 
       const results = await Promise.all([

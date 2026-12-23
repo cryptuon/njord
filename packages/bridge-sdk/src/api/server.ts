@@ -18,7 +18,7 @@ const RecordAttributionSchema = z.object({
   customerId: z.string().optional(),
   customerEmail: z.string().email().optional(),
   customerIp: z.string().optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 const CreateCheckoutSchema = z.object({
@@ -131,7 +131,7 @@ export class BridgeServer {
       if (!parsed.success) {
         return res.status(400).json({
           error: "Invalid request",
-          details: parsed.error.errors,
+          details: parsed.error.issues,
         });
       }
 
@@ -163,7 +163,7 @@ export class BridgeServer {
       if (!parsed.success) {
         return res.status(400).json({
           error: "Invalid request",
-          details: parsed.error.errors,
+          details: parsed.error.issues,
         });
       }
 

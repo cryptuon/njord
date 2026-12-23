@@ -238,7 +238,7 @@ export class NjordBridge extends EventEmitter {
   // ============== Status & Health ==============
 
   async getStatus(): Promise<BridgeStatus> {
-    let solanaConnected = false;
+    let solanaConnected: boolean;
     try {
       await this.connection.getSlot();
       solanaConnected = true;

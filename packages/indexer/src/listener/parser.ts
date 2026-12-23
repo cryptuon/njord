@@ -1,4 +1,4 @@
-import { BorshCoder, EventParser, Idl } from "@coral-xyz/anchor";
+import { BorshCoder, EventParser, Idl, web3 } from "@coral-xyz/anchor";
 import { PublicKey } from "@solana/web3.js";
 import { NjordEvent, NjordEventType } from "./types";
 
@@ -47,7 +47,7 @@ export class NjordEventParser {
     // Initialize event parser with IDL
     try {
       const coder = new BorshCoder(NJORD_IDL_EVENTS);
-      this.eventParser = new EventParser(programId, coder);
+      this.eventParser = new EventParser(new web3.PublicKey(programId.toBytes()), coder);
     } catch {
       // Fall back to manual parsing if IDL parsing fails
       console.warn("Event parser initialization failed, using manual parsing");

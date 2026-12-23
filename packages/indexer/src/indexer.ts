@@ -117,7 +117,7 @@ export class NjordIndexer {
       currentSlot: number;
     };
   }> {
-    let dbConnected = false;
+    let dbConnected: boolean;
     try {
       await this.pool.query("SELECT 1");
       dbConnected = true;
