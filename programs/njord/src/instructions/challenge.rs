@@ -18,14 +18,14 @@ pub struct CreateChallenge<'info> {
     )]
     pub config: Account<'info, ProtocolConfig>,
 
-    pub campaign: Account<'info, Campaign>,
+    pub campaign: Box<Account<'info, Campaign>>,
 
     #[account(
         mut,
         has_one = campaign,
         constraint = attribution.can_challenge(Clock::get()?.unix_timestamp) @ NjordError::ChallengePeriodEnded
     )]
-    pub attribution: Account<'info, Attribution>,
+    pub attribution: Box<Account<'info, Attribution>>,
 
     #[account(
         init,
@@ -34,7 +34,7 @@ pub struct CreateChallenge<'info> {
         seeds = [b"challenge", attribution.key().as_ref()],
         bump
     )]
-    pub challenge: Account<'info, Challenge>,
+    pub challenge: Box<Account<'info, Challenge>>,
 
     #[account(
         mut,
@@ -83,7 +83,7 @@ pub fn create_challenge(
         authority: ctx.accounts.challenger.to_account_info(),
     };
     let cpi_ctx = CpiContext::new(
-        ctx.accounts.token_program.to_account_info(),
+        ctx.accounts.token_program.key(),
         cpi_accounts
     );
     token::transfer(cpi_ctx, min_bond)?;
@@ -181,7 +181,7 @@ pub struct ResolveChallenge<'info> {
         bump = config.bump,
         has_one = authority @ NjordError::UnauthorizedChallengeResolution
     )]
-    pub config: Account<'info, ProtocolConfig>,
+    pub config: Box<Account<'info, ProtocolConfig>>,
 
     /// Protocol authority. Must sign: `has_one = authority` on `config` only
     /// checks the key, so without a signature any caller could resolve challenges.
@@ -189,13 +189,13 @@ pub struct ResolveChallenge<'info> {
     pub authority: Signer<'info>,
 
     #[account(mut)]
-    pub campaign: Account<'info, Campaign>,
+    pub campaign: Box<Account<'info, Campaign>>,
 
     #[account(
         mut,
         has_one = campaign
     )]
-    pub attribution: Account<'info, Attribution>,
+    pub attribution: Box<Account<'info, Attribution>>,
 
     #[account(
         mut,
@@ -203,44 +203,44 @@ pub struct ResolveChallenge<'info> {
         bump = challenge.bump,
         constraint = challenge.can_resolve(Clock::get()?.unix_timestamp) @ NjordError::ChallengePeriodEnded
     )]
-    pub challenge: Account<'info, Challenge>,
+    pub challenge: Box<Account<'info, Challenge>>,
 
     #[account(
         mut,
         address = attribution.affiliate_registration
     )]
-    pub affiliate_registration: Account<'info, AffiliateRegistration>,
+    pub affiliate_registration: Box<Account<'info, AffiliateRegistration>>,
 
     #[account(
         mut,
         address = affiliate_registration.affiliate
     )]
-    pub affiliate_profile: Account<'info, AffiliateProfile>,
+    pub affiliate_profile: Box<Account<'info, AffiliateProfile>>,
 
     #[account(
         mut,
         address = attribution.bridge
     )]
-    pub bridge: Account<'info, Bridge>,
+    pub bridge: Box<Account<'info, Bridge>>,
 
     #[account(
         mut,
         seeds = [b"challenge_escrow", challenge.key().as_ref()],
         bump
     )]
-    pub challenge_escrow: Account<'info, TokenAccount>,
+    pub challenge_escrow: Box<Account<'info, TokenAccount>>,
 
     #[account(
         mut,
         address = campaign.escrow
     )]
-    pub campaign_escrow: Account<'info, TokenAccount>,
+    pub campaign_escrow: Box<Account<'info, TokenAccount>>,
 
     #[account(
         mut,
         constraint = challenger_token_account.owner == challenge.challenger
     )]
-    pub challenger_token_account: Account<'info, TokenAccount>,
+    pub challenger_token_account: Box<Account<'info, TokenAccount>>,
 
     /// CHECK: Treasury
     #[account(
@@ -295,7 +295,7 @@ pub fn resolve_challenge(
                 authority: challenge_account_info.clone(),
             };
             let cpi_ctx = CpiContext::new_with_signer(
-                ctx.accounts.token_program.to_account_info(),
+                ctx.accounts.token_program.key(),
                 cpi_accounts,
                 signer
             );
@@ -342,7 +342,7 @@ pub fn resolve_challenge(
                 authority: challenge_account_info.clone(),
             };
             let cpi_ctx = CpiContext::new_with_signer(
-                ctx.accounts.token_program.to_account_info(),
+                ctx.accounts.token_program.key(),
                 cpi_accounts,
                 signer
             );
@@ -367,7 +367,7 @@ pub fn resolve_challenge(
                 authority: challenge_account_info.clone(),
             };
             let cpi_ctx = CpiContext::new_with_signer(
-                ctx.accounts.token_program.to_account_info(),
+                ctx.accounts.token_program.key(),
                 cpi_accounts,
                 signer
             );

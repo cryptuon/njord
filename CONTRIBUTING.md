@@ -15,7 +15,7 @@ Thanks for your interest in contributing. This project is part of an active deve
 ```sh
 pnpm install --frozen-lockfile
 pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
-anchor build   # Anchor 0.32.1, Agave 2.3.x
+anchor build --ignore-keys   # Anchor 1.0.3, Agave 3.1.10
 ```
 
 Use a local validator or devnet with a throwaway keypair. Never test against mainnet or with a wallet that holds real funds.

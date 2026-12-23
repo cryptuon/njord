@@ -108,14 +108,27 @@ jobs:
     name: Anchor Build
     runs-on: ubuntu-latest
     env:
-      # Keep in sync with Anchor.toml ([toolchain] anchor_version) and the
-      # Solana version recommended in the Anchor 0.32 release notes.
-      ANCHOR_VERSION: 0.32.1
-      SOLANA_VERSION: 2.3.13
+      ANCHOR_VERSION: 1.0.3
+      # Matches the platform-tools v1.52 pin in Anchor CLI 1.0.3.
+      SOLANA_VERSION: 3.1.10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check Anchor CLI and locked crate versions
+        run: |
+          python3 - <<'PY'
+          import os, tomllib
+          from pathlib import Path
+
+          cli = tomllib.loads(Path("Anchor.toml").read_text())["toolchain"]["anchor_version"]
+          packages = tomllib.loads(Path("Cargo.lock").read_text())["package"]
+          for name in ("anchor-lang", "anchor-spl"):
+              versions = {p["version"] for p in packages if p["name"] == name}
+              if versions != {cli} or cli != os.environ["ANCHOR_VERSION"]:
+                  raise SystemExit(f"{name} {versions}, Anchor.toml {cli} and CI must match")
+          PY
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
@@ -137,7 +150,14 @@ jobs:
           avm use "${ANCHOR_VERSION}"
 
       - name: Build Anchor program
-        run: anchor build
+        # CI has no deployment keypair for the declared program ID.
+        shell: bash
+        run: |
+          anchor build --ignore-keys 2>&1 | tee "$RUNNER_TEMP/anchor-build.log"
+          # The SBF compiler can report stack overflows with a successful exit code.
+          if grep -E 'Stack offset .* exceeded max offset|overwrites values in the frame' "$RUNNER_TEMP/anchor-build.log"; then
+            exit 1
+          fi
 
       - name: Upload IDL
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

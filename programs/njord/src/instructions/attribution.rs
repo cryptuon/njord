@@ -33,7 +33,7 @@ pub struct RecordAttribution<'info> {
         mut,
         constraint = campaign.is_active(Clock::get()?.unix_timestamp) @ NjordError::CampaignNotActive
     )]
-    pub campaign: Account<'info, Campaign>,
+    pub campaign: Box<Account<'info, Campaign>>,
 
     #[account(
         mut,
@@ -59,7 +59,7 @@ pub struct RecordAttribution<'info> {
         // attributions; see Bridge::is_fraud_tolerance_exceeded.
         constraint = !bridge.is_fraud_tolerance_exceeded() @ NjordError::BridgeFraudToleranceExceeded
     )]
-    pub bridge: Account<'info, Bridge>,
+    pub bridge: Box<Account<'info, Bridge>>,
 
     #[account(
         init,
@@ -68,7 +68,7 @@ pub struct RecordAttribution<'info> {
         seeds = [b"attribution", campaign.key().as_ref(), &params.nonce],
         bump
     )]
-    pub attribution: Account<'info, Attribution>,
+    pub attribution: Box<Account<'info, Attribution>>,
 
     #[account(
         init_if_needed,
@@ -240,14 +240,14 @@ pub struct SettleAttribution<'info> {
     )]
     pub config: Account<'info, ProtocolConfig>,
 
-    pub campaign: Account<'info, Campaign>,
+    pub campaign: Box<Account<'info, Campaign>>,
 
     #[account(
         mut,
         has_one = campaign,
         constraint = attribution.can_settle(Clock::get()?.unix_timestamp) @ NjordError::HoldPeriodNotElapsed
     )]
-    pub attribution: Account<'info, Attribution>,
+    pub attribution: Box<Account<'info, Attribution>>,
 
     #[account(
         mut,
@@ -284,7 +284,7 @@ pub struct SettleAttribution<'info> {
         mut,
         address = attribution.bridge
     )]
-    pub bridge: Account<'info, Bridge>,
+    pub bridge: Box<Account<'info, Bridge>>,
 
     pub token_program: Program<'info, Token>,
 }
@@ -314,7 +314,7 @@ pub fn settle_attribution(ctx: Context<SettleAttribution>) -> Result<()> {
         authority: ctx.accounts.campaign.to_account_info(),
     };
     let cpi_ctx = CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
+        ctx.accounts.token_program.key(),
         cpi_accounts,
         signer
     );

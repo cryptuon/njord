@@ -125,7 +125,7 @@ pub fn stake_njord(ctx: Context<StakeNjord>, amount: u64) -> Result<()> {
         to: ctx.accounts.stake_vault.to_account_info(),
         authority: ctx.accounts.wallet.to_account_info(),
     };
-    let cpi_program = ctx.accounts.token_program.to_account_info();
+    let cpi_program = ctx.accounts.token_program.key();
     let cpi_ctx = CpiContext::new(cpi_program, cpi_accounts);
     token::transfer(cpi_ctx, amount)?;
 

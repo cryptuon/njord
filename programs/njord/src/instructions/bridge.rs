@@ -139,7 +139,7 @@ pub fn stake_bridge(ctx: Context<StakeBridge>, amount: u64) -> Result<()> {
         to: ctx.accounts.stake_vault.to_account_info(),
         authority: ctx.accounts.operator.to_account_info(),
     };
-    let cpi_program = ctx.accounts.token_program.to_account_info();
+    let cpi_program = ctx.accounts.token_program.key();
     let cpi_ctx = CpiContext::new(cpi_program, cpi_accounts);
     token::transfer(cpi_ctx, amount)?;
 
@@ -292,7 +292,7 @@ pub fn slash_bridge(ctx: Context<SlashBridge>, amount: u64, reason: String) -> R
         authority: stake_account_info,
     };
     let cpi_ctx = CpiContext::new_with_signer(
-        ctx.accounts.token_program.to_account_info(),
+        ctx.accounts.token_program.key(),
         cpi_accounts,
         signer
     );
