@@ -155,6 +155,10 @@ pub mod njord {
         instructions::challenge::resolve_challenge(ctx, outcome)
     }
 
+    pub fn expire_challenge(ctx: Context<ExpireChallenge>) -> Result<()> {
+        instructions::challenge::expire_challenge(ctx)
+    }
+
     // ============== Governance ==============
 
     pub fn initialize_governance(

@@ -395,3 +395,62 @@ pub fn resolve_challenge(
 
     Ok(())
 }
+
+#[derive(Accounts)]
+pub struct ExpireChallenge<'info> {
+    #[account(
+        mut,
+        constraint = attribution.status == AttributionStatus::Challenged @ NjordError::ChallengeNotExpirable
+    )]
+    pub attribution: Account<'info, Attribution>,
+
+    #[account(
+        mut,
+        seeds = [b"challenge", attribution.key().as_ref()],
+        bump = challenge.bump,
+        constraint = challenge.is_expired(Clock::get()?.unix_timestamp) @ NjordError::ChallengeNotExpirable
+    )]
+    pub challenge: Account<'info, Challenge>,
+
+    #[account(
+        mut,
+        seeds = [b"challenge_escrow", challenge.key().as_ref()],
+        bump
+    )]
+    pub challenge_escrow: Account<'info, TokenAccount>,
+
+    #[account(
+        mut,
+        token::authority = challenge.challenger,
+        token::mint = challenge_escrow.mint
+    )]
+    pub challenger_token_account: Account<'info, TokenAccount>,
+
+    pub token_program: Program<'info, Token>,
+}
+
+pub fn expire_challenge(ctx: Context<ExpireChallenge>) -> Result<()> {
+    let challenge = &mut ctx.accounts.challenge;
+    let seeds: &[&[u8]] = &[
+        b"challenge",
+        challenge.attribution.as_ref(),
+        &[challenge.bump],
+    ];
+    token::transfer(
+        CpiContext::new_with_signer(
+            ctx.accounts.token_program.to_account_info(),
+            Transfer {
+                from: ctx.accounts.challenge_escrow.to_account_info(),
+                to: ctx.accounts.challenger_token_account.to_account_info(),
+                authority: challenge.to_account_info(),
+            },
+            &[seeds],
+        ),
+        challenge.bond_amount,
+    )?;
+
+    // No fault: preserve the full commission and original settlement time.
+    challenge.status = ChallengeStatus::Expired;
+    ctx.accounts.attribution.status = AttributionStatus::Pending;
+    Ok(())
+}
