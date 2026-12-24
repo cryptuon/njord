@@ -12,10 +12,11 @@ const payment: PaymentEvent = {
   createdAt: new Date(),
 };
 
-function createBridge() {
+// web3.js 3 generates keypairs asynchronously (WebCrypto).
+async function createBridge() {
   return new NjordBridge({
     solanaRpc: "http://localhost:8899",
-    bridgeKeypair: Keypair.generate(),
+    bridgeKeypair: await Keypair.generate(),
     paymentProvider: "stripe",
     paymentProviderConfig: {},
   });
@@ -25,7 +26,7 @@ describe("payment webhook retries", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("reuses the provider and payment nonce only for matching deliveries", async () => {
-    const bridge = createBridge();
+    const bridge = await createBridge();
     const process = vi.spyOn(bridge, "processAttribution").mockResolvedValue({ success: true });
 
     await bridge.handlePaymentWebhook(payment);
@@ -45,7 +46,7 @@ describe("payment webhook retries", () => {
   it("acknowledges an existing account without counting another attribution", async () => {
     vi.spyOn(Connection.prototype, "getVersion").mockResolvedValue({ "solana-core": "test" });
     vi.spyOn(Connection.prototype, "getAccountInfo").mockResolvedValue(null);
-    const bridge = createBridge();
+    const bridge = await createBridge();
     await bridge.start();
     const errors = vi.fn();
     bridge.on("error", errors);
