@@ -44,7 +44,7 @@
     "@njord/sdk": "workspace:*",
     "@solana/wallet-adapter-react": "^0.15.35",
     "@solana/web3.js": "^3.2.1",
-    "zustand": "^5.0.2"
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@testing-library/react": "^16.1.0",
