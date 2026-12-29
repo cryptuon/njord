@@ -17,6 +17,22 @@ function single<T>(rows: T[]): T {
   return row;
 }
 
+export const MAX_PAGE_SIZE = 100;
+export const DEFAULT_PAGE_SIZE = 20;
+
+export function clampPagination(
+  { limit, offset }: { limit?: number; offset?: number } = {}
+): { limit: number; offset: number } {
+  return {
+    limit:
+      limit !== undefined && Number.isFinite(limit)
+        ? Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(limit)))
+        : DEFAULT_PAGE_SIZE,
+    offset:
+      offset !== undefined && Number.isFinite(offset) ? Math.max(0, Math.floor(offset)) : 0,
+  };
+}
+
 export function createResolvers(db: Database) {
   return {
     Query: {
@@ -35,8 +51,8 @@ export function createResolvers(db: Database) {
         {
           company,
           isActive,
-          limit = 20,
-          offset = 0,
+          limit: rawLimit,
+          offset: rawOffset,
         }: {
           company?: string;
           isActive?: boolean;
@@ -44,6 +60,7 @@ export function createResolvers(db: Database) {
           offset?: number;
         }
       ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const conditions = [];
         if (company) conditions.push(eq(campaigns.company, company));
         if (isActive !== undefined) conditions.push(eq(campaigns.isActive, isActive));
@@ -94,8 +111,9 @@ export function createResolvers(db: Database) {
 
       affiliates: async (
         _: unknown,
-        { tier, limit = 20, offset = 0 }: { tier?: string; limit?: number; offset?: number }
+        { tier, limit: rawLimit, offset: rawOffset }: { tier?: string; limit?: number; offset?: number }
       ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const conditions = [];
         if (tier) conditions.push(eq(affiliates.tier, tier.toLowerCase()));
 
@@ -143,8 +161,8 @@ export function createResolvers(db: Database) {
           status,
           startDate,
           endDate,
-          limit = 20,
-          offset = 0,
+          limit: rawLimit,
+          offset: rawOffset,
         }: {
           campaignId?: string;
           affiliateId?: string;
@@ -156,6 +174,7 @@ export function createResolvers(db: Database) {
           offset?: number;
         }
       ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const conditions = [];
         if (campaignId) conditions.push(eq(attributions.campaignId, campaignId));
         if (affiliateId) conditions.push(eq(attributions.affiliateId, affiliateId));
@@ -213,10 +232,11 @@ export function createResolvers(db: Database) {
         {
           tier,
           isActive,
-          limit = 20,
-          offset = 0,
+          limit: rawLimit,
+          offset: rawOffset,
         }: { tier?: string; isActive?: boolean; limit?: number; offset?: number }
       ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const conditions = [];
         if (tier) conditions.push(eq(bridges.tier, tier.toLowerCase()));
         if (isActive !== undefined) conditions.push(eq(bridges.isActive, isActive));
@@ -262,8 +282,8 @@ export function createResolvers(db: Database) {
           attributionId,
           challenger,
           status,
-          limit = 20,
-          offset = 0,
+          limit: rawLimit,
+          offset: rawOffset,
         }: {
           attributionId?: string;
           challenger?: string;
@@ -272,6 +292,7 @@ export function createResolvers(db: Database) {
           offset?: number;
         }
       ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const conditions = [];
         if (attributionId) conditions.push(eq(challenges.attributionId, attributionId));
         if (challenger) conditions.push(eq(challenges.challenger, challenger));
@@ -310,13 +331,18 @@ export function createResolvers(db: Database) {
           bridgeId,
           startDate,
           endDate,
+          limit: rawLimit,
+          offset: rawOffset,
         }: {
           campaignId?: string;
           bridgeId?: string;
           startDate: string;
           endDate: string;
+          limit?: number;
+          offset?: number;
         }
       ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const conditions = [
           gte(dailyStats.date, new Date(startDate)),
           lte(dailyStats.date, new Date(endDate)),
@@ -328,7 +354,9 @@ export function createResolvers(db: Database) {
           .select()
           .from(dailyStats)
           .where(and(...conditions))
-          .orderBy(dailyStats.date);
+          .orderBy(dailyStats.date)
+          .limit(limit)
+          .offset(offset);
       },
 
       globalStats: async () => {
@@ -384,8 +412,9 @@ export function createResolvers(db: Database) {
     Campaign: {
       affiliates: async (
         parent: { id: string },
-        { limit = 20, offset = 0 }: { limit?: number; offset?: number }
+        { limit: rawLimit, offset: rawOffset }: { limit?: number; offset?: number }
       ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const regs = await db
           .select()
           .from(affiliateRegistrations)
@@ -416,8 +445,9 @@ export function createResolvers(db: Database) {
 
       attributions: async (
         parent: { id: string },
-        { limit = 20, offset = 0 }: { limit?: number; offset?: number }
+        { limit: rawLimit, offset: rawOffset }: { limit?: number; offset?: number }
       ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const [nodes, totalRows] = await Promise.all([
           db
             .select()
@@ -476,17 +506,24 @@ export function createResolvers(db: Database) {
     },
 
     Affiliate: {
-      registrations: async (parent: { id: string }) => {
+      registrations: async (
+        parent: { id: string },
+        { limit: rawLimit, offset: rawOffset }: { limit?: number; offset?: number }
+      ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         return db
           .select()
           .from(affiliateRegistrations)
-          .where(eq(affiliateRegistrations.affiliateId, parent.id));
+          .where(eq(affiliateRegistrations.affiliateId, parent.id))
+          .limit(limit)
+          .offset(offset);
       },
 
       attributions: async (
         parent: { id: string },
-        { limit = 20, offset = 0 }: { limit?: number; offset?: number }
+        { limit: rawLimit, offset: rawOffset }: { limit?: number; offset?: number }
       ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const [nodes, totalRows] = await Promise.all([
           db
             .select()
@@ -542,16 +579,26 @@ export function createResolvers(db: Database) {
         return result;
       },
 
-      challenges: async (parent: { id: string }) => {
-        return db.select().from(challenges).where(eq(challenges.attributionId, parent.id));
+      challenges: async (
+        parent: { id: string },
+        { limit: rawLimit, offset: rawOffset }: { limit?: number; offset?: number }
+      ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
+        return db
+          .select()
+          .from(challenges)
+          .where(eq(challenges.attributionId, parent.id))
+          .limit(limit)
+          .offset(offset);
       },
     },
 
     Bridge: {
       attributions: async (
         parent: { id: string },
-        { limit = 20, offset = 0 }: { limit?: number; offset?: number }
+        { limit: rawLimit, offset: rawOffset }: { limit?: number; offset?: number }
       ) => {
+        const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const [nodes, totalRows] = await Promise.all([
           db
             .select()
