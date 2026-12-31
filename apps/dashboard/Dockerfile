@@ -6,7 +6,7 @@ RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
 WORKDIR /app
 
 # Copy workspace root files
-COPY pnpm-workspace.yaml package.json ./
+COPY pnpm-workspace.yaml package.json pnpm-lock.yaml .pnpmfile.cjs ./
 
 # Copy SDK package (dependency)
 COPY packages/sdk/package.json packages/sdk/
@@ -24,8 +24,8 @@ COPY apps/dashboard/tailwind.config.ts apps/dashboard/
 COPY apps/dashboard/postcss.config.js apps/dashboard/
 COPY apps/dashboard/env.d.ts apps/dashboard/
 
-# Install dependencies
-RUN pnpm install --no-frozen-lockfile --ignore-scripts
+# Install the locked dependency versions for the dashboard and its workspace deps
+RUN pnpm install --frozen-lockfile --ignore-scripts --filter @njord/dashboard...
 
 # Build SDK first, then dashboard
 RUN pnpm --filter @njord/sdk build 2>/dev/null || true
