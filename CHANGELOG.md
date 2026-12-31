@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- `@njord/bridge-sdk` verifies Stripe and Razorpay webhook signatures over the raw request body, so correctly signed webhooks with non-canonical JSON are no longer rejected (#6).
 - Repeated `withdraw_campaign_funds` calls can no longer drain a campaign's escrow.
 - `resolve_challenge` requires the protocol authority's signature.
 - `@njord/bridge-sdk` verifies Razorpay payment signatures with the key secret.
