@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { NJORD_PROGRAM_ID } from "@njord/sdk";
 import { eq } from "drizzle-orm";
 import pino from "pino";
 import {
@@ -15,7 +17,16 @@ import {
   NewChallenge,
   NewEvent,
 } from "../db";
-import { NjordEvent, NjordEventType } from "../listener";
+import {
+  NjordEvent,
+  NjordEventType,
+  CampaignCreatedEvent,
+  AffiliateRegisteredEvent,
+  AttributionRecordedEvent,
+  BridgeRegisteredEvent,
+  ChallengeCreatedEvent,
+  ChallengeResolvedEvent,
+} from "../listener";
 
 export class EventHandler {
   private db: Database;
@@ -40,6 +51,14 @@ export class EventHandler {
       case NjordEventType.CampaignCreated:
         await this.handleCampaignCreated(event);
         break;
+      case NjordEventType.CampaignFunded: {
+        const { campaign, budget } = event.data as { campaign: string; budget: number };
+        await this.db
+          .update(campaigns)
+          .set({ budget, updatedAt: new Date() })
+          .where(eq(campaigns.pubkey, campaign));
+        break;
+      }
       case NjordEventType.CampaignUpdated:
         await this.handleCampaignUpdated(event);
         break;
@@ -62,6 +81,7 @@ export class EventHandler {
       case NjordEventType.AttributionRecorded:
         await this.handleAttributionRecorded(event);
         break;
+      case NjordEventType.AttributionSettled:
       case NjordEventType.AttributionReleased:
         await this.handleAttributionReleased(event);
         break;
@@ -97,7 +117,7 @@ export class EventHandler {
       slot: event.slot,
       signature: event.signature,
       eventType: event.type,
-      programId: "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS", // NJORD_PROGRAM_ID
+      programId: NJORD_PROGRAM_ID.toBase58(),
       accounts: event.accounts,
       data: event.data as Record<string, unknown>,
       timestamp: event.timestamp,
@@ -114,27 +134,15 @@ export class EventHandler {
    * Handle campaign creation
    */
   private async handleCampaignCreated(event: NjordEvent): Promise<void> {
-    const data = event.data as {
-      campaign: string;
-      company: string;
-      mint: string;
-      name: string;
-      commissionType: string;
-      commissionValue: number;
-      maxCommission?: number;
-      budget: number;
-      holdPeriod: number;
-      minAffiliateTier: string;
-    };
+    const data = event.data as CampaignCreatedEvent["data"];
 
     const newCampaign: NewCampaign = {
       pubkey: data.campaign,
       company: data.company,
       mint: data.mint,
-      name: data.name,
-      commissionType: data.commissionType,
+      name: `Campaign #${data.campaignId}`,
+      commissionType: data.commissionType === "flat" ? "fixed" : data.commissionType,
       commissionValue: data.commissionValue,
-      maxCommission: data.maxCommission,
       budget: data.budget,
       holdPeriod: data.holdPeriod,
       minAffiliateTier: data.minAffiliateTier,
@@ -180,12 +188,7 @@ export class EventHandler {
    * Handle affiliate registration
    */
   private async handleAffiliateRegistered(event: NjordEvent): Promise<void> {
-    const data = event.data as {
-      affiliate: string;
-      registration: string;
-      campaign: string;
-      wallet: string;
-    };
+    const data = event.data as AffiliateRegisteredEvent["data"];
 
     // Upsert affiliate profile
     const [existingAffiliate] = await this.db
@@ -202,7 +205,7 @@ export class EventHandler {
         .values({
           pubkey: data.affiliate,
           wallet: data.wallet,
-          tier: "new",
+          tier: data.tier,
         })
         .returning({ id: affiliates.id });
       if (!newAffiliate) throw new Error(`Failed to insert affiliate ${data.affiliate}`);
@@ -230,7 +233,7 @@ export class EventHandler {
         pubkey: data.registration,
         affiliateId,
         campaignId: campaignRecord.id,
-        status: "pending",
+        status: data.approved ? "approved" : "pending",
       })
       .onConflictDoNothing();
 
@@ -281,17 +284,7 @@ export class EventHandler {
    * Handle attribution recorded
    */
   private async handleAttributionRecorded(event: NjordEvent): Promise<void> {
-    const data = event.data as {
-      attribution: string;
-      campaign: string;
-      affiliate: string;
-      bridge?: string;
-      customerHash: string;
-      actionValue: number;
-      commission: number;
-      fraudScore: number;
-      releaseTime: number;
-    };
+    const data = event.data as AttributionRecordedEvent["data"];
 
     // Get campaign ID
     const [campaignRecord] = await this.db
@@ -343,7 +336,7 @@ export class EventHandler {
     await this.db
       .update(campaigns)
       .set({
-        spent: campaignRecord.id ? data.commission : 0, // This would need SQL increment
+        spent: data.spent,
         updatedAt: new Date(),
       })
       .where(eq(campaigns.pubkey, data.campaign));
@@ -352,7 +345,7 @@ export class EventHandler {
     await this.db
       .update(affiliates)
       .set({
-        totalAttributions: affiliateRecord.id ? 1 : 0, // This would need SQL increment
+        totalAttributions: data.totalAttributions,
         updatedAt: new Date(),
       })
       .where(eq(affiliates.pubkey, data.affiliate));
@@ -392,18 +385,12 @@ export class EventHandler {
    * Handle bridge registration
    */
   private async handleBridgeRegistered(event: NjordEvent): Promise<void> {
-    const data = event.data as {
-      bridge: string;
-      operator: string;
-      name: string;
-      stakeAmount: number;
-      tier: string;
-    };
+    const data = event.data as BridgeRegisteredEvent["data"];
 
     const newBridge: NewBridge = {
       pubkey: data.bridge,
       operator: data.operator,
-      name: data.name,
+      name: data.operator,
       tier: data.tier,
       stakeAmount: data.stakeAmount,
     };
@@ -466,14 +453,7 @@ export class EventHandler {
    * Handle challenge creation
    */
   private async handleChallengeCreated(event: NjordEvent): Promise<void> {
-    const data = event.data as {
-      challenge: string;
-      attribution: string;
-      challenger: string;
-      challengerType: string;
-      bondAmount: number;
-      evidenceHash: string;
-    };
+    const data = event.data as ChallengeCreatedEvent["data"];
 
     // Get attribution ID
     const [attributionRecord] = await this.db
@@ -499,7 +479,7 @@ export class EventHandler {
       challenger: data.challenger,
       challengerType: data.challengerType,
       bondAmount: data.bondAmount,
-      evidenceHash: data.evidenceHash,
+      evidenceHash: createHash("sha256").update(data.evidenceUri).digest("hex"),
       status: "pending",
     };
 
@@ -511,17 +491,34 @@ export class EventHandler {
    * Handle challenge resolution
    */
   private async handleChallengeResolved(event: NjordEvent): Promise<void> {
-    const data = event.data as {
-      challenge: string;
-      outcome: string;
-      resolvedBy: string;
-    };
+    const data = event.data as ChallengeResolvedEvent["data"];
+
+    const outcome =
+      data.outcome === "fraudConfirmed"
+        ? "upheld"
+        : data.outcome === "challengeRejected"
+          ? "rejected"
+          : data.outcome;
+
+    await this.db
+      .update(attributions)
+      .set({ status: outcome === "upheld" ? "slashed" : "held", updatedAt: new Date() })
+      .where(eq(attributions.pubkey, data.attribution));
+    await this.db
+      .update(campaigns)
+      .set({ spent: data.spent, updatedAt: new Date() })
+      .where(eq(campaigns.pubkey, data.campaign));
 
     await this.db
       .update(challenges)
       .set({
-        status: `resolved_${data.outcome === "upheld" ? "valid" : "invalid"}`,
-        outcome: data.outcome,
+        status:
+          outcome === "inconclusive"
+            ? "resolved_inconclusive"
+            : outcome === "upheld"
+              ? "resolved_valid"
+              : "resolved_invalid",
+        outcome,
         resolvedBy: data.resolvedBy,
         resolvedAt: event.timestamp,
         updatedAt: new Date(),

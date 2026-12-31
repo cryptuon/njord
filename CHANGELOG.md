@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The program emits Anchor events and `@njord/indexer` decodes them with the generated IDL, exported as `NJORD_IDL` from `@njord/sdk` (#5).
 - `record_attribution` enforces the bridge fraud tolerance (#37).
 - `@njord/bridge-sdk` and `@njord/indexer` type-check and build.
 

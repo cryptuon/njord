@@ -59,6 +59,12 @@ pub fn register_bridge(
 
     msg!("Bridge registered for operator {}", bridge.operator);
 
+    emit!(crate::events::BridgeRegistered {
+        bridge: bridge.key(),
+        operator: bridge.operator,
+        stake_amount: bridge.staked_amount,
+        tier: bridge.tier,
+    });
     Ok(())
 }
 

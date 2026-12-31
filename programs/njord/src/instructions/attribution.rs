@@ -226,6 +226,19 @@ pub fn record_attribution(
         attribution.settles_at
     );
 
+    emit!(crate::events::AttributionRecorded {
+        attribution: attribution.key(),
+        campaign: attribution.campaign,
+        affiliate: affiliate_profile.key(),
+        bridge: attribution.bridge,
+        customer_hash: attribution.customer_hash,
+        action_value: attribution.action_value,
+        commission: attribution.commission_amount,
+        fraud_score: attribution.fraud_score,
+        release_time: attribution.settles_at,
+        spent: campaign.spent,
+        total_attributions: affiliate_profile.total_attributions,
+    });
     Ok(())
 }
 
@@ -348,5 +361,10 @@ pub fn settle_attribution(ctx: Context<SettleAttribution>) -> Result<()> {
         attribution.net_commission
     );
 
+    emit!(crate::events::AttributionSettled {
+        attribution: attribution.key(),
+        net_commission: attribution.net_commission,
+        settled_at: attribution.settled_at,
+    });
     Ok(())
 }
