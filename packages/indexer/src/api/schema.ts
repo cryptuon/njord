@@ -4,17 +4,23 @@ export const typeDefs = gql`
   type Query {
     # Campaign queries
     campaign(id: ID, pubkey: String): Campaign
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     campaigns(company: String, isActive: Boolean, limit: Int, offset: Int): CampaignConnection!
 
     # Affiliate queries
     affiliate(id: ID, pubkey: String, wallet: String): Affiliate
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     affiliates(tier: AffiliateTier, limit: Int, offset: Int): AffiliateConnection!
 
     # Attribution queries
     attribution(id: ID, pubkey: String): Attribution
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     attributions(
       campaignId: ID
       affiliateId: ID
@@ -28,12 +34,16 @@ export const typeDefs = gql`
 
     # Bridge queries
     bridge(id: ID, pubkey: String, operator: String): Bridge
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     bridges(tier: BridgeTier, isActive: Boolean, limit: Int, offset: Int): BridgeConnection!
 
     # Challenge queries
     challenge(id: ID, pubkey: String): Challenge
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     challenges(
       attributionId: ID
       challenger: String
@@ -43,8 +53,17 @@ export const typeDefs = gql`
     ): ChallengeConnection!
 
     # Analytics queries
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
-    dailyStats(campaignId: ID, bridgeId: ID, startDate: String!, endDate: String!, limit: Int, offset: Int): [DailyStat!]!
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
+    dailyStats(
+      campaignId: ID
+      bridgeId: ID
+      startDate: String!
+      endDate: String!
+      limit: Int
+      offset: Int
+    ): [DailyStat!]!
 
     # Global stats
     globalStats: GlobalStats!
@@ -72,9 +91,13 @@ export const typeDefs = gql`
     updatedAt: String!
 
     # Relations
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     affiliates(limit: Int, offset: Int): AffiliateConnection!
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     attributions(limit: Int, offset: Int): AttributionConnection!
     stats: CampaignStats!
   }
@@ -108,9 +131,13 @@ export const typeDefs = gql`
     updatedAt: String!
 
     # Relations
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     registrations(limit: Int, offset: Int): [AffiliateRegistration!]!
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     attributions(limit: Int, offset: Int): AttributionConnection!
   }
 
@@ -148,7 +175,9 @@ export const typeDefs = gql`
     updatedAt: String!
 
     # Relations
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     challenges(limit: Int, offset: Int): [Challenge!]!
   }
 
@@ -175,7 +204,9 @@ export const typeDefs = gql`
     updatedAt: String!
 
     # Relations
-    """Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0."""
+    """
+    Paginated list. limit defaults to 20 and is clamped to a maximum of 100; offset defaults to 0 and negative values are clamped to 0.
+    """
     attributions(limit: Int, offset: Int): AttributionConnection!
     stats: BridgeStats!
   }

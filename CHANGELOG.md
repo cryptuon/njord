@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `resolve_challenge` requires the protocol authority's signature.
 - `@njord/bridge-sdk` verifies Razorpay payment signatures with the key secret.
 - `@njord/sdk` hashes customer identifiers with SHA-256 instead of XOR folding.
+- `@njord/indexer` clamps GraphQL `limit` and `offset` and paginates `dailyStats`, `Attribution.challenges` and `Affiliate.registrations`, so one query can no longer request every row (#24).
 
 ### Planned
 

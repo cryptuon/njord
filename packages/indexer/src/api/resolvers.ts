@@ -20,16 +20,16 @@ function single<T>(rows: T[]): T {
 export const MAX_PAGE_SIZE = 100;
 export const DEFAULT_PAGE_SIZE = 20;
 
-export function clampPagination(
-  { limit, offset }: { limit?: number; offset?: number } = {}
-): { limit: number; offset: number } {
+export function clampPagination({ limit, offset }: { limit?: number; offset?: number } = {}): {
+  limit: number;
+  offset: number;
+} {
   return {
     limit:
       limit !== undefined && Number.isFinite(limit)
         ? Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(limit)))
         : DEFAULT_PAGE_SIZE,
-    offset:
-      offset !== undefined && Number.isFinite(offset) ? Math.max(0, Math.floor(offset)) : 0,
+    offset: offset !== undefined && Number.isFinite(offset) ? Math.max(0, Math.floor(offset)) : 0,
   };
 }
 
@@ -111,7 +111,11 @@ export function createResolvers(db: Database) {
 
       affiliates: async (
         _: unknown,
-        { tier, limit: rawLimit, offset: rawOffset }: { tier?: string; limit?: number; offset?: number }
+        {
+          tier,
+          limit: rawLimit,
+          offset: rawOffset,
+        }: { tier?: string; limit?: number; offset?: number }
       ) => {
         const { limit, offset } = clampPagination({ limit: rawLimit, offset: rawOffset });
         const conditions = [];
